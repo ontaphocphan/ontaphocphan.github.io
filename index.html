@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thuộc lý thuyết ôn thi</title>
+<meta name="claude:search" content="Trang học thuộc lý thuyết theo kiểu Duolingo cho hai môn: 5 câu tự luận phần II Quản trị đa văn hoá và 6 câu tự luận Kinh doanh số (B2C, B2B, trở ngại, hệ sinh thái, IoT, Blockchain, VR/AR, chia phần lý thuyết và ví dụ), mỗi câu chia thành nhiều bài nhỏ. Mỗi bài cho đọc thẻ lý thuyết có từ khoá tô đậm, rồi nhận diện, ghép câu, gõ từ khoá và tự điền lại cả đoạn; đạt 90% là qua. Có lộ trình 3 ngày và chế độ ôn nhanh ưu tiên đoạn hay sai.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#131f24);--soft:light-dark(#f4f1ea,#1b2a31);--ink:light-dark(#3c3c3c,#f1f7fb);--mute:light-dark(#777,#9fb3bd);--line:light-dark(#e5e5e5,#37464f);--pri:#1cb0f6;--pri2:#1899d6;--ok:#58a700;--okbg:light-dark(#d7ffb8,#1f3a12);--bad:#ea2b2b;--badbg:light-dark(#ffdfe0,#4a1d1f);--sel:light-dark(#ddf4ff,#1d3b4d);--selb:#1cb0f6;--gold:#ffc800;--kw:light-dark(#d94f24,#ff9a76)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;font-weight:700;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;border:2px solid var(--line);border-bottom-width:4px;border-radius:14px;background:var(--bg);min-height:46px;padding:10px 16px;text-align:left}
+button:active:not(:disabled){transform:translateY(2px);border-bottom-width:2px}
+button:disabled{cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--selb);outline-offset:2px}
+.big{display:block;width:100%;text-align:center;font-weight:900;font-size:17px;letter-spacing:.03em;text-transform:uppercase;border:0;border-bottom:4px solid var(--pri2);background:var(--pri);color:#fff}
+.big:disabled{background:var(--line);border-bottom-color:var(--line);color:var(--mute)}
+.hide{display:none!important}
+mark{background:none;color:var(--kw);font-weight:900}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#home{max-width:820px;margin:0 auto;padding:0 18px 60px}
+.top{display:flex;align-items:center;gap:14px;padding:16px 0;border-bottom:2px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:2}
+.top h1{flex:1;margin:0;font-size:clamp(19px,4vw,25px);font-weight:900;line-height:1.1}
+.pill{font-weight:900;white-space:nowrap}
+.plan{margin:20px 0;border-radius:18px;background:var(--pri);color:#fff;padding:18px 20px}
+.plan b.h{display:block;font-size:clamp(21px,4vw,27px);font-weight:900;line-height:1.15}
+.plan p{margin:4px 0 12px;font-size:15px}
+.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.day{background:rgba(255,255,255,.16);border-radius:14px;padding:10px 12px;font-size:14px}
+.day strong{display:block;font-size:16px;font-weight:900}
+.day .bar{height:8px;border-radius:5px;background:rgba(255,255,255,.3);margin-top:8px;overflow:hidden}
+.day .bar i{display:block;height:100%;background:#fff}
+@media(max-width:600px){.days{grid-template-columns:1fr}}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.quick button{background:#fff;color:#1a6f99;border:0;border-bottom:4px solid rgba(0,0,0,.2);font-weight:900;text-align:center}
+.unit{margin-top:26px}
+.uhead{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:16px;color:#fff}
+.uhead b{flex:1;font-size:18px;font-weight:900;line-height:1.2}
+.uhead small{display:block;font-weight:800;opacity:.9;font-size:13px}
+.uhead button{background:rgba(255,255,255,.2);border:0;color:inherit;font-weight:900;font-size:14px;min-height:40px;padding:6px 12px;text-align:center}
+.lessons{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:10px}
+.les{display:flex;gap:12px;align-items:center;font-weight:800;line-height:1.25}
+.les .n{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff}
+.les small{display:block;color:var(--mute);font-weight:800;font-size:13px}
+.les.pass .n{box-shadow:0 0 0 3px var(--gold)}
+.les.final{border-style:dashed}
+.subj{display:flex;gap:8px;margin-top:16px}
+.subj button{flex:1;text-align:center;font-weight:900}
+.subj button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sec{margin:14px 0 0;font-size:15px;font-weight:900;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+</style>
+<section id="home">
+  <div class="top">
+    <h1 id="h1">Thuộc lý thuyết</h1>
+    <span class="pill">🔥 <span id="streak">0</span></span>
+    <span class="pill">⚡ <span id="xp">0</span></span>
+    <span class="pill" id="sync" style="font-size:12px;font-weight:700"></span>
+  </div>
+  <div class="subj" id="subj" role="tablist"><button data-s="qtdvh">Quản trị đa văn hoá</button><button data-s="kds">Kinh doanh số</button><button data-s="scm">Chuỗi cung ứng</button></div>
+  <div class="plan">
+    <b class="h" id="planH">Lộ trình 3 ngày · 5 câu tự luận</b>
+    <p id="planP">Mỗi bài 5–10 phút. Đạt từ 90% là qua; bài “Tổng ôn” là tự nhớ lại cả câu như lúc viết bài thi.</p>
+    <div class="days" id="days"></div>
+    <div class="quick"><button id="qReview">Ôn nhanh đoạn hay sai</button><button id="qAll">Đọc toàn bộ lý thuyết</button></div>
+  </div>
+  <div id="units"></div>
+</section>
+
+<style>
+#read{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:14px;z-index:9}
+.sheet{background:var(--bg);border-radius:20px;max-width:680px;width:100%;max-height:92vh;display:flex;flex-direction:column;overflow:hidden}
+.sheet header{padding:18px 22px 8px;display:flex;gap:10px;align-items:flex-start}
+.sheet header h2{flex:1;margin:0;font-size:22px;font-weight:900;line-height:1.2}
+.sheet .body{padding:4px 22px 22px;overflow:auto;font-weight:600;font-size:16.5px;line-height:1.6}
+.sheet h3{font-size:17px;font-weight:900;margin:16px 0 4px}
+.sheet p{margin:0 0 10px}
+.exm{color:var(--mute);font-size:15px}
+</style>
+<div id="read" class="hide" role="dialog" aria-modal="true"><div class="sheet"><header><h2 id="rdT"></h2><button id="rdX" style="text-align:center">Đóng</button></header><div class="body" id="rdB"></div></div></div>
+
+<style>
+#play{max-width:780px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+button,input,[role=button]{touch-action:manipulation}
+input{font-size:max(16px,1em)}
+.ptop{display:flex;align-items:center;gap:14px;padding:18px 18px 8px}
+.x{border:0;background:none;font-size:26px;color:var(--mute);min-height:44px;padding:0 6px}
+.prog{flex:1;height:16px;border-radius:9px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--ok);border-radius:9px;transition:width .3s}
+.combo{font-weight:900;color:#ff6b3d;min-width:56px;text-align:right}
+.stage{flex:1;padding:12px 18px 24px}
+.kind{color:var(--mute);font-size:14px;font-weight:900;text-transform:uppercase;letter-spacing:.06em}
+.retry{color:#ff6b3d}
+.q{font-size:clamp(19px,3.2vw,24px);font-weight:900;line-height:1.3;margin:6px 0 16px}
+.card{background:var(--soft);border-radius:18px;padding:20px 22px;font-size:clamp(18px,2.6vw,21px);line-height:1.65;font-weight:700}
+.card h3{margin:0 0 8px;font-size:15px;font-weight:900;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.sent{font-size:clamp(18px,2.8vw,22px);font-weight:700;line-height:1.75}
+.opts{display:grid;gap:12px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{display:flex;gap:12px;align-items:center;font-weight:800}
+.opt .k{flex:none;width:28px;height:28px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;font-size:14px;color:var(--mute)}
+.opt.on{background:var(--sel);border-color:var(--selb)}
+.good{background:var(--okbg)!important;border-color:var(--ok)!important}
+.wrong{background:var(--badbg)!important;border-color:var(--bad)!important}
+.tf{text-align:center;font-size:20px;font-weight:900;min-height:66px}
+.blank{display:inline-block;min-width:100px;border-bottom:3px solid var(--ink);text-align:center;padding:0 6px;color:var(--selb);font-weight:900}
+.gap{display:inline-block;vertical-align:baseline}
+.gap input{font:inherit;font-weight:900;color:var(--selb);border:0;border-bottom:3px solid var(--line);background:var(--soft);border-radius:6px 6px 0 0;text-align:center;padding:0 4px;font-size:inherit;width:var(--w,8em)}
+.gap input.good{color:var(--ok)}.gap input.wrong{color:var(--bad)}
+.gap .fx{display:block;font-size:13px;line-height:1.2;color:var(--ok);text-align:center}
+.lead{font-size:19px;font-weight:900;margin-bottom:6px}
+.ans{min-height:110px;border-top:2px solid var(--line);border-bottom:2px solid var(--line);padding:12px 0;display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start;margin-bottom:20px}
+.bank{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.ans.col,.bank.col{flex-direction:column;flex-wrap:nowrap}
+.chip{font-weight:800;padding:8px 14px;min-height:44px}
+.chip.ghost{visibility:hidden}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mcol{display:grid;gap:12px;align-content:start}
+.mitem{font-weight:800;font-size:15px;min-height:58px}
+.mitem.on{background:var(--sel);border-color:var(--selb)}
+.mitem.done{opacity:.5;background:var(--okbg);border-color:var(--ok)}
+.mitem.shake{background:var(--badbg);border-color:var(--bad);animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.srt{display:grid;gap:10px}
+.srow{border:2px solid var(--line);border-radius:14px;padding:10px 12px}
+.srow p{margin:0 0 8px;font-weight:800}
+.bk{display:flex;flex-wrap:wrap;gap:8px}
+.bk button{min-height:40px;padding:5px 12px;font-size:15px;font-weight:800}
+.bk button.on{background:var(--sel);border-color:var(--selb)}
+.spot{display:flex;flex-wrap:wrap;gap:8px}
+.spot button{font-size:18px;font-weight:800;padding:6px 12px}
+.spot button.on{background:var(--sel);border-color:var(--selb)}
+.hint{margin-top:14px;text-align:center;font-weight:900;font-size:15px;color:var(--pri2)}
+.foot2{border-top:2px solid var(--line);padding:16px 18px 22px;position:sticky;bottom:0;background:var(--bg)}
+.foot2.good{background:var(--okbg);border-color:transparent}.foot2.bad{background:var(--badbg);border-color:transparent}
+.fb{display:none;margin-bottom:12px;max-height:38vh;overflow:auto}
+.foot2.good .fb,.foot2.bad .fb{display:block}
+.fb b{display:block;font-size:21px;font-weight:900}
+.foot2.good .fb b{color:var(--ok)}.foot2.bad .fb b{color:var(--bad)}
+.fb span{display:block;font-size:16px;line-height:1.5;white-space:pre-line}
+.foot2.good .big{background:var(--ok);border-bottom-color:#478700}
+.foot2.bad .big{background:var(--bad);border-bottom-color:#b81f1f}
+.frow{display:flex;gap:12px}
+.frow .skip{flex:none;text-align:center;font-weight:900;text-transform:uppercase;font-size:15px;color:var(--mute)}
+.frow .big{flex:1}
+</style>
+<section id="play" class="hide">
+  <div class="ptop"><button class="x" id="quit" aria-label="Thoát bài">✕</button><div class="prog"><i id="pbar"></i></div><div class="combo" id="combo"></div></div>
+  <div class="stage" id="stage"></div>
+  <div class="foot2" id="foot">
+    <div class="fb"><b id="fbT"></b><span id="fbS"></span></div>
+    <div class="frow"><button class="skip" id="skip">Bỏ qua</button><button class="big" id="check" disabled>Kiểm tra</button></div>
+  </div>
+</section>
+
+<style>
+#end{max-width:640px;margin:0 auto;padding:40px 18px 60px;text-align:center}
+#end h2{font-size:clamp(28px,6vw,38px);font-weight:900;margin:8px 0 4px}
+#end .sub{color:var(--mute);margin:0 0 20px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.res{border:2px solid var(--line);border-radius:16px;overflow:hidden}
+.res small{display:block;padding:6px;font-weight:900;font-size:13px;color:#fff;text-transform:uppercase}
+.res b{display:block;padding:12px 6px;font-size:26px;font-weight:900}
+.endbtn{display:grid;gap:12px}
+.medal{font-size:64px;line-height:1}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20}
+.confetti i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:fall 2.4s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+</style>
+<section id="end" class="hide">
+  <div class="medal" id="medal"></div>
+  <h2 id="endT"></h2>
+  <p class="sub" id="endS"></p>
+  <div class="cards" id="endCards"></div>
+  <div class="endbtn"><button class="big" id="nextL">Bài tiếp theo</button><button id="again" style="text-align:center;font-weight:900">Học lại bài này</button><button id="home2" style="text-align:center;font-weight:900">Về trang chính</button></div>
+</section>
+
+<script>
+{
+/* Lý thuyết: {từ khoá} sẽ được đem ra hỏi. ex = ví dụ chỉ để đọc. */
+const UNITS = [
+{id:'u1', color:'#ff6b3d', title:'Câu 1 · Văn hoá tổ chức & 3 cấp độ', ex:'Ví dụ Google: Googleplex có không gian mở, cầu trượt, phòng game, đồ ăn miễn phí, ăn mặc tự do, sếp không có phòng riêng (cấp 1); “Do the right thing”, chính sách “20% thời gian”, họp TGIF hằng tuần (cấp 2); tin nhân viên tự giác, trung thực; thất bại là bài học để đổi mới; dữ liệu khách quan quan trọng hơn cấp bậc (cấp 3).',
+ lessons:[
+ {title:'Khái niệm văn hoá tổ chức', cards:[
+  {h:'Khái niệm',t:'Văn hoá tổ chức là {hệ thống} những {giá trị}, những {niềm tin}, những {quy phạm} được {chia sẻ} bởi các {thành viên} trong tổ chức và {hướng dẫn} {hành vi} của những người lao động trong tổ chức.'}],
+  x:[{t:'multi',q:'Văn hoá tổ chức là hệ thống những gì? Chọn đủ 3 thành phần.',opts:['Những giá trị','Những niềm tin','Những quy phạm','Những mệnh lệnh','Những sản phẩm'],a:[0,1,2]},
+     {t:'mcq',q:'Văn hoá tổ chức có vai trò gì với hành vi của người lao động?',opts:['Hướng dẫn hành vi','Trừng phạt hành vi','Ghi chép hành vi','Không liên quan đến hành vi'],a:0}]},
+ {title:'Khung 3 cấp độ (Schein)', cards:[
+  {h:'Ba cấp độ',t:'Ba cấp độ của văn hoá tổ chức theo {Edgar Schein}: cấp 1 – các {vật thể hữu hình}; cấp 2 – các {giá trị được tuyên bố}; cấp 3 – các {giá trị ngầm định}.'},
+  {h:'Quan hệ giữa 3 cấp độ',t:'Ba cấp độ gắn với nhau: giá trị ngầm định (cấp 3) là {gốc rễ}, quyết định những gì doanh nghiệp {tuyên bố} (cấp 2) và {biểu hiện ra bên ngoài} (cấp 1).'}],
+  x:[{t:'order',q:'Sắp xếp 3 cấp độ từ dễ nhìn thấy nhất đến sâu nhất',items:['Các vật thể hữu hình','Các giá trị được tuyên bố','Các giá trị ngầm định']},
+     {t:'match',q:'Nối cấp độ với tên gọi',pairs:[['Cấp độ 1','Các vật thể hữu hình'],['Cấp độ 2','Các giá trị được tuyên bố'],['Cấp độ 3','Các giá trị ngầm định']]}]},
+ {title:'Cấp độ 1 · Vật thể hữu hình', cards:[
+  {h:'Cấp độ 1',t:'Cấp độ 1 – Các vật thể hữu hình: cách thức {bố trí} và {trang trí} nơi làm việc, {biểu tượng vật chất}, {trang phục} của nhân viên, {điều kiện} và {môi trường làm việc}. Đây là phần {dễ nhìn thấy nhất}.'}],
+  x:[{t:'multi',q:'Chọn TẤT CẢ thành phần của cấp độ 1',opts:['Cách bố trí, trang trí nơi làm việc','Biểu tượng vật chất','Trang phục của nhân viên','Điều kiện và môi trường làm việc','Triết lý kinh doanh','Giả định mặc nhiên'],a:[0,1,2,3]}]},
+ {title:'Cấp độ 2 · Giá trị được tuyên bố', cards:[
+  {h:'Cấp độ 2',t:'Cấp độ 2 – Các giá trị được tuyên bố: thể hiện qua {phong cách giao tiếp}, {cách ứng xử} của người lao động, {triết lý kinh doanh} của doanh nghiệp, {phong cách lãnh đạo}.'}],
+  x:[{t:'multi',q:'Chọn TẤT CẢ thành phần của cấp độ 2',opts:['Phong cách giao tiếp','Cách ứng xử của người lao động','Triết lý kinh doanh của doanh nghiệp','Phong cách lãnh đạo','Trang phục của nhân viên','Biểu tượng vật chất'],a:[0,1,2,3]},
+     {t:'sort',q:'Thuộc cấp độ 1 hay cấp độ 2?',buckets:['Cấp 1','Cấp 2'],items:[['Cách bố trí nơi làm việc',0],['Trang phục của nhân viên',0],['Biểu tượng vật chất',0],['Phong cách giao tiếp',1],['Triết lý kinh doanh',1],['Phong cách lãnh đạo',1]]}]},
+ {title:'Cấp độ 3 · Giá trị ngầm định', cards:[
+  {h:'Cấp độ 3',t:'Cấp độ 3 – Các giá trị ngầm định: là những {niềm tin}, {giả định mặc nhiên}, {khó thay đổi}, ảnh hưởng đến {phong cách làm việc} và {hành vi} của nhân viên trong tổ chức.'}],
+  x:[{t:'match',q:'Nối cấp độ với mô tả',pairs:[['Cấp độ 1','Bố trí nơi làm việc, trang phục, biểu tượng vật chất'],['Cấp độ 2','Phong cách giao tiếp, triết lý kinh doanh, phong cách lãnh đạo'],['Cấp độ 3','Niềm tin, giả định mặc nhiên, khó thay đổi']]},
+     {t:'sort',q:'Thuộc cấp độ nào?',buckets:['Cấp 1','Cấp 2','Cấp 3'],items:[['Điều kiện và môi trường làm việc',0],['Cách ứng xử của người lao động',1],['Giả định mặc nhiên, khó thay đổi',2],['Biểu tượng vật chất',0],['Phong cách lãnh đạo',1],['Ảnh hưởng đến phong cách làm việc và hành vi',2]]}]}
+ ]},
+{id:'u2', color:'#1cb0f6', title:'Câu 2 · Khái niệm UNESCO & 8 đặc điểm', ex:'',
+ lessons:[
+ {title:'Khái niệm UNESCO · vế 1', cards:[
+  {h:'UNESCO 2001',t:'Theo {UNESCO} (2001): văn hoá nên được đề cập đến như là một {tập hợp} của những {đặc trưng} về {tâm hồn}, {vật chất}, {tri thức} và {xúc cảm} của một {xã hội} hay một {nhóm người} trong xã hội.'}],
+  x:[{t:'multi',q:'Văn hoá là tập hợp những đặc trưng về những gì? Chọn đủ 4.',opts:['Tâm hồn','Vật chất','Tri thức','Xúc cảm','Kinh tế','Chính trị'],a:[0,1,2,3]}]},
+ {title:'Khái niệm UNESCO · vế 2', cards:[
+  {h:'UNESCO 2001 (tiếp)',t:'Và nó chứa đựng, ngoài {văn học} và {nghệ thuật}, cả {cách sống}, {phương thức chung sống}, {hệ thống giá trị}, {truyền thống} và {đức tin}.'}],
+  x:[{t:'multi',q:'Ngoài văn học và nghệ thuật, văn hoá còn chứa đựng những gì? Chọn đủ 5.',opts:['Cách sống','Phương thức chung sống','Hệ thống giá trị','Truyền thống','Đức tin','Pháp luật','Khí hậu'],a:[0,1,2,3,4]}]},
+ {title:'Tên 8 đặc điểm', cards:[
+  {h:'8 đặc điểm',t:'Tám đặc điểm của văn hoá: mang tính {tập quán}, mang tính {cộng đồng}, mang tính {dân tộc}, có tính {chủ quan}, có tính {khách quan}, có tính {kế thừa}, có thể {học hỏi} được, luôn {tiến hoá}.'}],
+  x:[{t:'sort',q:'Mẹo nhớ: 3 “mang tính”, 3 “có tính”, 2 cách khác',buckets:['Mang tính…','Có tính…','Khác'],items:[['tập quán',0],['cộng đồng',0],['dân tộc',0],['chủ quan',1],['khách quan',1],['kế thừa',1],['Có thể học hỏi được',2],['Luôn tiến hoá',2]]},
+     {t:'multi',q:'Chọn đủ 8 đặc điểm của văn hoá',opts:['Mang tính tập quán','Mang tính cộng đồng','Mang tính dân tộc','Có tính chủ quan','Có tính khách quan','Có tính kế thừa','Có thể học hỏi được','Luôn tiến hoá','Di truyền tự nhiên','Bất biến'],a:[0,1,2,3,4,5,6,7]}]},
+ {id:'u2-tq', title:'Đặc điểm 1 · Mang tính tập quán', cards:[
+  {h:'Mang tính tập quán',t:'Mang tính tập quán: văn hoá quy định những hành vi được {chấp nhận} hay không được chấp nhận trong một {xã hội cụ thể}; tập quán đẹp, lâu đời khẳng định nét {độc đáo} của nền văn hoá này so với nền văn hoá kia.'}], x:[]},
+ {id:'u2-cd', title:'Đặc điểm 2 · Mang tính cộng đồng', cards:[
+  {h:'Mang tính cộng đồng',t:'Mang tính cộng đồng: văn hoá như một {quy ước chung}, các thành viên cùng tuân theo một cách {tự nhiên} mà không cần {ép buộc}; văn hoá không có tính cụ thể trong từng {cá thể} riêng lẻ.'}], x:[]},
+ {id:'u2-dt', title:'Đặc điểm 3 · Mang tính dân tộc', cards:[
+  {h:'Mang tính dân tộc',t:'Mang tính dân tộc: văn hoá tạo nên {nếp suy nghĩ} và {cảm nhận} chung của từng dân tộc mà người dân tộc khác {không dễ gì hiểu được}.'}], x:[]},
+ {id:'u2-cq', title:'Đặc điểm 4 · Có tính chủ quan', cards:[
+  {h:'Có tính chủ quan',t:'Có tính chủ quan: con người ở các nền văn hoá khác nhau có cách {suy nghĩ}, {đánh giá} khác nhau về {cùng một sự việc}, hiện tượng.'}], x:[]},
+ {id:'u2-kq', title:'Đặc điểm 5 · Có tính khách quan', cards:[
+  {h:'Có tính khách quan',t:'Có tính khách quan: văn hoá có cả một quá trình hình thành mang tính {lịch sử}, {xã hội}, được chia sẻ và {truyền từ đời này sang đời khác}, không phụ thuộc vào {ý muốn chủ quan} của mỗi người; các thành viên có thể {học hỏi}, {chấp nhận} chứ không thể tự {biến đổi} theo ý mình.'}], x:[]},
+ {id:'u2-kt', title:'Đặc điểm 6 · Có tính kế thừa', cards:[
+  {h:'Có tính kế thừa',t:'Có tính kế thừa: văn hoá là sự {tích luỹ}, được truyền từ {thế hệ trước} sang {thế hệ sau}; những cái cũ không còn phù hợp dần bị {loại trừ} để thay bằng cái mới phù hợp hơn.'}], x:[]},
+ {id:'u2-hh', title:'Đặc điểm 7 · Có thể học hỏi được', cards:[
+  {h:'Có thể học hỏi được',t:'Có thể học hỏi được: văn hoá không {di truyền} tự nhiên mà có được qua {tiếp thu}, {học hỏi}, {trải nghiệm}; thực hiện dưới hai dạng là {truyền đạt} lại những {khuôn mẫu} và học hỏi thông qua {bắt chước}.'}], x:[]},
+ {id:'u2-th', title:'Đặc điểm 8 · Luôn tiến hoá', cards:[
+  {h:'Luôn tiến hoá',t:'Luôn tiến hoá: văn hoá dựa trên khả năng {thay đổi} của con người để {thích ứng} với môi trường sống, luôn điều chỉnh theo {trình độ phát triển} của xã hội và có thể tiếp thu giá trị {tinh tuý} của nền văn hoá khác.'}], x:[]},
+ {id:'u2-on', title:'Ôn tập gộp 8 đặc điểm', mix:['u2-tq','u2-cd','u2-dt','u2-cq','u2-kq','u2-kt','u2-hh','u2-th'], cards:[], x:[
+  {t:'match',pairs:[['Tính tập quán','Quy định hành vi được chấp nhận hay không'],['Tính cộng đồng','Quy ước chung, tuân theo tự nhiên'],['Tính dân tộc','Nếp suy nghĩ, cảm nhận chung của từng dân tộc'],['Tính chủ quan','Đánh giá khác nhau về cùng một sự việc']]},
+  {t:'match',pairs:[['Tính khách quan','Không phụ thuộc ý muốn chủ quan của mỗi người'],['Tính kế thừa','Tích luỹ, cái cũ không phù hợp bị loại trừ'],['Có thể học hỏi','Không di truyền, có được qua tiếp thu'],['Luôn tiến hoá','Thay đổi để thích ứng với môi trường']]},
+  {t:'sort',q:'Ý này thuộc tính chủ quan hay khách quan?',buckets:['Chủ quan','Khách quan'],items:[['Đánh giá khác nhau về cùng một sự việc',0],['Hình thành mang tính lịch sử, xã hội',1],['Không phụ thuộc ý muốn của mỗi người',1],['Suy nghĩ khác nhau giữa các nền văn hoá',0],['Chỉ học hỏi, chấp nhận, không tự biến đổi',1]]}]}
+ ]},
+{id:'u3', color:'#8a5cf6', title:'Câu 3 · Phong cách lãnh đạo', ex:'Ví dụ (đọc thêm): độc đoán – Steve Jobs (Apple), Lee Kun-hee (Samsung); gia trưởng – Toyota, Tata Group.',
+ lessons:[
+ {title:'Khái niệm & 4 phong cách', cards:[
+  {h:'Khái niệm',t:'Theo {Newstrom} và {Davis} (1993), phong cách lãnh đạo là {phương thức} và {cách tiếp cận} của một nhà lãnh đạo để đề ra các {phương hướng}, thực hiện các {kế hoạch} và tạo {động lực} cho nhân viên.'},
+  {h:'Khái niệm (tiếp)',t:'Dưới góc nhìn của nhân viên, phong cách đó thường được thể hiện qua các {hành động} hoặc {rõ ràng} hoặc {ngầm ý} từ lãnh đạo của họ.'}],
+  x:[{t:'multi',q:'Chọn 4 phong cách lãnh đạo chủ yếu trong bài mẫu',opts:['Độc đoán','Gia trưởng','Dân chủ','Tự do','Quan liêu','Gia đình'],a:[0,1,2,3]}]},
+ {title:'Phong cách độc đoán', cards:[
+  {h:'Khái niệm',t:'Độc đoán là phong cách lấy {công việc} làm trung tâm, người lãnh đạo nắm {mọi quyền lực} và ra quyết định nhằm đảm bảo {hoàn thành nhiệm vụ}; {kiểm soát độc lập} mọi quyết định và {hiếm khi} chấp nhận ý kiến đóng góp của thành viên.'},
+  {h:'Ưu điểm',t:'Ưu điểm của độc đoán: tạo sự {phân chia rõ ràng} quyền hành giữa lãnh đạo và thành viên; phù hợp khi công việc {khẩn cấp} cần quyết định {nhanh chóng}; ngăn doanh nghiệp, dự án {trì trệ} vì tổ chức kém; yêu cầu cá nhân hoàn thành nhiệm vụ {đúng thời hạn}.'},
+  {h:'Nhược điểm',t:'Nhược điểm của độc đoán: lạm dụng dễ bị coi là {bảo thủ}, {độc tài}, gây bất đồng và phẫn nộ; bỏ qua đề xuất mới nên thành viên thấy {không được tôn trọng}; loại bỏ các giải pháp {sáng tạo}, làm tổn hại thành công chung.'}],
+  x:[{t:'sort',q:'Độc đoán: ưu điểm hay nhược điểm?',buckets:['Ưu điểm','Nhược điểm'],items:[['Phân chia rõ ràng quyền hành',0],['Phù hợp khi khẩn cấp, cần quyết định nhanh',0],['Ngăn dự án trì trệ vì tổ chức kém',0],['Hoàn thành nhiệm vụ đúng thời hạn',0],['Dễ bị coi là bảo thủ, độc tài',1],['Thành viên thấy không được tôn trọng',1],['Loại bỏ giải pháp sáng tạo',1]]}]},
+ {title:'Phong cách gia trưởng', cards:[
+  {h:'Khái niệm',t:'Gia trưởng là phong cách tập trung vào {công việc} kết hợp với việc {quan tâm}, {bảo vệ} nhân viên; dựa trên 3 trụ cột là sự {uy quyền}, {lòng nhân từ} và {tính đạo đức} của người đứng đầu.'},
+  {h:'Ưu điểm',t:'Ưu điểm của gia trưởng: tạo ra sự {cam kết} đối với nhân viên, giúp họ {gắn bó} với mục tiêu và tầm nhìn của tổ chức; tạo {động lực} cho cá nhân phát triển vì họ được {đánh giá}, {nhìn nhận}.'},
+  {h:'Nhược điểm',t:'Nhược điểm của gia trưởng: nhân viên dễ {phụ thuộc}, {thụ động} chờ chỉ đạo; quyền quyết định vẫn {tập trung vào một người} nên hạn chế {sáng tạo}.'}],
+  x:[{t:'multi',q:'Chọn 3 trụ cột của phong cách gia trưởng',opts:['Sự uy quyền','Lòng nhân từ','Tính đạo đức','Sự dân chủ','Tính sáng tạo'],a:[0,1,2]}]},
+ {title:'Phong cách dân chủ', cards:[
+  {h:'Khái niệm',t:'Dân chủ còn gọi là lãnh đạo {có sự tham gia}; các thành viên {đóng góp} nhiều hơn trong quá trình đưa ra ý tưởng. Lãnh đạo vẫn là người {quyết định cuối cùng} nhưng mọi thành viên đều có cơ hội tham gia, {trao đổi tự do} và {thảo luận}.'},
+  {h:'Ưu điểm',t:'Ưu điểm của dân chủ: quyết định dựa trên {giá trị} và {tầm nhìn} của tổ chức, tạo sự {tin tưởng} và {tôn trọng}; thành viên được {truyền cảm hứng}; tạo {gắn kết}, {năng suất} cao hơn, {giữ chân} nhân viên.'},
+  {h:'Nhược điểm',t:'Nhược điểm của dân chủ: dễ {trì trệ} khi dự án cần quyết định {ngay lập tức}; thành viên có thể {nản chí} khi ý tưởng tâm đắc không được chọn, ảnh hưởng {tinh thần làm việc nhóm}.'}],
+  x:[{t:'sort',q:'Dân chủ: ưu điểm hay nhược điểm?',buckets:['Ưu điểm','Nhược điểm'],items:[['Tạo sự tin tưởng và tôn trọng',0],['Thành viên được truyền cảm hứng',0],['Giữ chân nhân viên',0],['Dễ trì trệ khi cần quyết định ngay',1],['Nản chí khi ý tưởng không được chọn',1]]}]},
+ {title:'Phong cách tự do', cards:[
+  {h:'Khái niệm',t:'Tự do: nhà lãnh đạo chỉ là người {cung cấp thông tin}, {rất ít} tham gia hoạt động tập thể; nhân viên được quyền {tham gia quyết định} nhưng nhà lãnh đạo vẫn {chịu trách nhiệm}.'},
+  {h:'Ưu điểm',t:'Ưu điểm của tự do: khai thác tính {sáng tạo}, có nhiều {phương án} lựa chọn; tạo cho nhân viên sự {thoải mái}, không bị {gò bó} nên hiệu quả công việc cao.'},
+  {h:'Nhược điểm',t:'Nhược điểm của tự do: dễ {dân chủ quá trớn}, mỗi người một ý, {không thống nhất}; có thể dẫn tới {tuỳ tiện}, {lơ là} công việc.'}],
+  x:[{t:'sort',q:'Tự do: ưu điểm hay nhược điểm?',buckets:['Ưu điểm','Nhược điểm'],items:[['Khai thác tính sáng tạo',0],['Nhiều phương án lựa chọn',0],['Nhân viên thoải mái, không gò bó',0],['Dân chủ quá trớn, mỗi người một ý',1],['Tuỳ tiện, lơ là công việc',1]]}]},
+ {title:'Phân biệt 4 phong cách', cards:[], x:[
+  {t:'match',q:'Nối phong cách với khái niệm',pairs:[['Độc đoán','Lấy công việc làm trung tâm, nắm mọi quyền lực'],['Gia trưởng','Công việc + quan tâm, bảo vệ nhân viên'],['Dân chủ','Lãnh đạo có sự tham gia, vẫn quyết định cuối cùng'],['Tự do','Chỉ cung cấp thông tin, vẫn chịu trách nhiệm']]},
+  {t:'sort',q:'Nhược điểm này của phong cách nào?',buckets:['Độc đoán','Gia trưởng','Dân chủ','Tự do'],items:[['Bị coi là bảo thủ, độc tài',0],['Nhân viên phụ thuộc, thụ động',1],['Trì trệ khi cần quyết định ngay',2],['Mỗi người một ý, không thống nhất',3],['Thành viên thấy không được tôn trọng',0],['Quyền quyết định tập trung vào một người',1],['Nản chí khi ý tưởng không được chọn',2],['Tuỳ tiện, lơ là công việc',3]]},
+  {t:'sort',q:'Ưu điểm này của phong cách nào?',buckets:['Độc đoán','Gia trưởng','Dân chủ','Tự do'],items:[['Phù hợp khi khẩn cấp',0],['Tạo cam kết, gắn bó với tầm nhìn',1],['Tạo tin tưởng, tôn trọng, giữ chân nhân viên',2],['Nhân viên thoải mái, không gò bó',3],['Hoàn thành nhiệm vụ đúng hạn',0],['Động lực vì được đánh giá, nhìn nhận',1],['Thành viên được truyền cảm hứng',2],['Nhiều phương án lựa chọn',3]]},
+  {t:'tf',s:'Trong phong cách dân chủ, nhân viên là người ra quyết định cuối cùng.',a:false,why:'Lãnh đạo vẫn là người quyết định cuối cùng.'},
+  {t:'tf',s:'Trong phong cách tự do, nhân viên được tham gia quyết định nhưng nhà lãnh đạo vẫn chịu trách nhiệm.',a:true,why:'Đúng nguyên văn khái niệm phong cách tự do.'}]}
+ ]},
+{id:'u4', color:'#58a700', title:'Câu 4 · 8 khía cạnh của văn hoá', ex:'Ví dụ (đọc thêm): ký hiệu “OK” mỗi nước một nghĩa; đạo Hồi kiêng thịt lợn, rượu; Trung Quốc coi trọng tuổi tác; ăn trầu, gói bánh chưng; người Nhật trao danh thiếp rồi cúi chào; màu trắng phương Tây – phương Đông; giáo dục Nhật chú trọng trải nghiệm; nước kỹ thuật cao cần sản phẩm nhiều tiện ích.',
+ lessons:[
+ {title:'Tên 8 khía cạnh', cards:[
+  {h:'8 khía cạnh',t:'Tám khía cạnh của văn hoá: {ngôn ngữ}; {tôn giáo và tín ngưỡng}; {giá trị và thái độ}; {phong tục tập quán}; {thói quen và cách ứng xử}; {thẩm mỹ}; {giáo dục}; {yếu tố vật chất}.'}],
+  x:[{t:'multi',q:'Chọn đủ 8 khía cạnh của văn hoá',opts:['Ngôn ngữ','Tôn giáo và tín ngưỡng','Giá trị và thái độ','Phong tục tập quán','Thói quen và cách ứng xử','Thẩm mỹ','Giáo dục','Yếu tố vật chất','Pháp luật','Khí hậu'],a:[0,1,2,3,4,5,6,7]}]},
+ {id:'u4-nn', title:'Khía cạnh 1 · Ngôn ngữ', cards:[
+  {h:'Ngôn ngữ',t:'Ngôn ngữ là hệ thống các {ký hiệu} có {ý nghĩa chuẩn} được con người sử dụng để {giao tiếp}; là {tấm gương phản chiếu} văn hoá vì là phương tiện {quan trọng nhất} để {chuyển giao văn hoá} qua các thế hệ.'}],
+  x:[{t:'mcq',q:'Vì sao ngôn ngữ là tấm gương phản chiếu văn hoá?',opts:['Vì là phương tiện quan trọng nhất để chuyển giao văn hoá qua các thế hệ','Vì mỗi nước chỉ có một ngôn ngữ','Vì ngôn ngữ không bao giờ thay đổi','Vì ngôn ngữ do nhà nước quy định'],a:0}]},
+ {id:'u4-tg', title:'Khía cạnh 2 · Tôn giáo và tín ngưỡng', cards:[
+  {h:'Tôn giáo và tín ngưỡng',t:'Tôn giáo và tín ngưỡng là {niềm tin sâu sắc} chi phối {đời sống}, {giá trị}, {thái độ} và {cách ứng xử} của con người, kể cả của nhà kinh doanh; là yếu tố {nhạy cảm} của văn hoá.'}], x:[]},
+ {id:'u4-gt', title:'Khía cạnh 3 · Giá trị và thái độ', cards:[
+  {h:'Giá trị và thái độ',t:'Giá trị là {quan niệm} làm căn cứ để đánh giá {đúng sai}, {tốt xấu}; thái độ là sự {đánh giá}, {cảm nhận}, {phản ứng} trước sự vật dựa trên {giá trị}.'}],
+  x:[{t:'sort',q:'Định nghĩa của giá trị hay thái độ?',buckets:['Giá trị','Thái độ'],items:[['Quan niệm làm căn cứ đánh giá đúng sai, tốt xấu',0],['Sự đánh giá, cảm nhận, phản ứng trước sự vật',1]]}]},
+ {id:'u4-pt', title:'Khía cạnh 4 · Phong tục tập quán', cards:[
+  {h:'Phong tục tập quán',t:'Phong tục tập quán là những {hành vi ứng xử}, {thói quen}, {nếp sinh hoạt} tương đối {ổn định} của các thành viên trong nhóm xã hội, được {lưu truyền} từ thế hệ này qua thế hệ khác.'}], x:[]},
+ {id:'u4-tq', title:'Khía cạnh 5 · Thói quen và cách ứng xử', cards:[
+  {h:'Thói quen và cách ứng xử',t:'Thói quen là {hành động}, {nếp sống} {lặp đi lặp lại} nhiều lần; cách cư xử là {hành vi} được xem là {đúng đắn} trong một {xã hội riêng biệt}.'}],
+  x:[{t:'sort',q:'Định nghĩa của thói quen hay cách cư xử?',buckets:['Thói quen','Cách cư xử'],items:[['Hành động, nếp sống lặp đi lặp lại nhiều lần',0],['Hành vi được xem là đúng đắn trong một xã hội riêng biệt',1]]}]},
+ {id:'u4-tm', title:'Khía cạnh 6 · Thẩm mỹ', cards:[
+  {h:'Thẩm mỹ',t:'Thẩm mỹ là sự {hiểu biết} và {thưởng thức} {cái đẹp}, liên quan đến {cảm thụ nghệ thuật}, {thị hiếu} của nền văn hoá.'}], x:[]},
+ {id:'u4-gd', title:'Khía cạnh 7 · Giáo dục', cards:[
+  {h:'Giáo dục',t:'Giáo dục là quá trình hoạt động {có ý thức}, {có mục đích}, {có kế hoạch} nhằm {bồi dưỡng} {phẩm chất}, {tri thức}, {kỹ năng}; định hướng {lối tư duy} và {phong cách làm việc}.'}], x:[]},
+ {id:'u4-vc', title:'Khía cạnh 8 · Yếu tố vật chất', cards:[
+  {h:'Yếu tố vật chất',t:'Yếu tố vật chất là toàn bộ {giá trị sáng tạo} của con người thể hiện trong {của cải vật chất} do con người tạo ra.'}], x:[]},
+ {id:'u4-5', title:'Ôn tập gộp 8 khía cạnh', mix:['u4-nn','u4-tg','u4-gt','u4-pt','u4-tq','u4-tm','u4-gd','u4-vc'], cards:[], x:[
+  {t:'match',q:'Nối khía cạnh với định nghĩa',pairs:[['Ngôn ngữ','Hệ thống ký hiệu có ý nghĩa chuẩn để giao tiếp'],['Tôn giáo, tín ngưỡng','Niềm tin sâu sắc, yếu tố nhạy cảm'],['Giá trị','Quan niệm làm căn cứ đánh giá đúng sai, tốt xấu'],['Phong tục tập quán','Nếp sinh hoạt ổn định, lưu truyền qua thế hệ']]},
+  {t:'match',q:'Nối khía cạnh với định nghĩa',pairs:[['Thói quen','Hành động, nếp sống lặp đi lặp lại'],['Thẩm mỹ','Hiểu biết và thưởng thức cái đẹp'],['Giáo dục','Hoạt động có ý thức, mục đích, kế hoạch'],['Yếu tố vật chất','Giá trị sáng tạo trong của cải vật chất']]},
+  {t:'tf',s:'Phương tiện quan trọng nhất để chuyển giao văn hoá qua các thế hệ là giáo dục.',a:false,why:'Đó là ngôn ngữ – vì vậy ngôn ngữ là tấm gương phản chiếu văn hoá.'},
+  {t:'mcq',q:'Khía cạnh nào được gọi là “yếu tố nhạy cảm” của văn hoá?',opts:['Tôn giáo và tín ngưỡng','Thẩm mỹ','Giáo dục','Yếu tố vật chất'],a:0}]}
+ ]},
+{id:'u5', color:'#e2a100', title:'Câu 5 · 4 mô hình văn hoá doanh nghiệp', ex:'Ví dụ (đọc thêm): gia đình – Samsung; tháp Eiffel – doanh nghiệp Đức; tên lửa dẫn đường – NASA (140 kỹ sư); lò ấp trứng – Facebook, start-up ở Thung lũng Silicon.',
+ lessons:[
+ {title:'Tác giả, 2 trục & 4 mô hình', cards:[
+  {h:'Cơ sở phân loại',t:'Theo {Fons Trompenaars} và {Charles Hampden-Turner}, dựa trên hai trục {bình đẳng – thứ bậc} và {định hướng con người – định hướng nhiệm vụ}, có 4 mô hình văn hoá tổ chức chủ yếu.'},
+  {h:'Bốn mô hình',t:'Bốn mô hình: {gia đình} (định hướng {quyền lực}); {tháp Eiffel} (định hướng {nguyên tắc}); {tên lửa dẫn đường} (định hướng {dự án}); {lò ấp trứng} (định hướng {hoàn thiện cá nhân}).'}],
+  x:[{t:'match',q:'Nối mô hình với định hướng',pairs:[['Gia đình','Quyền lực'],['Tháp Eiffel','Nguyên tắc'],['Tên lửa dẫn đường','Dự án'],['Lò ấp trứng','Hoàn thiện cá nhân']]},
+     {t:'match',q:'Nối mô hình với vị trí trên hai trục',pairs:[['Gia đình','Con người + thứ bậc'],['Tháp Eiffel','Nhiệm vụ + thứ bậc'],['Tên lửa dẫn đường','Nhiệm vụ + bình đẳng'],['Lò ấp trứng','Con người + bình đẳng']]}]},
+ {title:'Mô hình gia đình', cards:[
+  {h:'Đặc điểm',t:'Mô hình gia đình là mô hình {nhân văn}, quan hệ {trực tiếp}, {gần gũi} nhưng có {thứ bậc} trên dưới như trong gia đình; quyền lực tập trung vào {người đứng đầu}, người lãnh đạo như “{người cha}”.'},
+  {h:'Đặc điểm (tiếp)',t:'Thiên về {trực giác} hơn trình độ kiến thức; quan tâm {phát triển con người} hơn khai thác năng lực con người; {kinh nghiệm cá nhân} được đánh giá cao hơn kiến thức cá nhân; {người thực hiện} quan trọng hơn công việc được thực hiện. Giá trị cốt lõi là {lòng trung thành}, sự {gắn kết}.'},
+  {h:'Ưu – nhược',t:'Ưu điểm của mô hình gia đình: {gắn kết}, {trung thành} cao, quyết định {nhanh}, môi trường {ấm cúng}. Nhược điểm: dễ {thiên vị}, {phụ thuộc} người lãnh đạo, khó duy trì khi công ty {lớn}.'}],
+  x:[]},
+ {title:'Mô hình tháp Eiffel', cards:[
+  {h:'Đặc điểm',t:'Mô hình tháp Eiffel thiên về {nhiệm vụ} và tôn trọng {thứ bậc}; phân chia lao động theo {vai trò} và {chức năng}; vận hành bằng {văn bản}, {nội quy}, {quy trình chuẩn} và {bản mô tả công việc}.'},
+  {h:'Quyền lực & thăng tiến',t:'Quyền lực thuộc về {vị trí}, {chức danh} chứ không thuộc {cá nhân}; đánh giá, thăng tiến theo tiêu chuẩn {minh bạch}: {thâm niên}, {chuyên môn}, {bằng cấp}.'},
+  {h:'Ưu – nhược',t:'Ưu điểm của tháp Eiffel: {rõ ràng}, {minh bạch}, {công bằng}, {ổn định}, hiệu quả ở {quy mô lớn}. Nhược điểm: {cứng nhắc}, cản {sáng tạo}, phản ứng {chậm}, {quan liêu} giấy tờ.'}],
+  x:[]},
+ {title:'Mô hình tên lửa dẫn đường', cards:[
+  {h:'Đặc điểm',t:'Mô hình tên lửa dẫn đường thiên về {nhiệm vụ} và {bình đẳng}; mọi hoạt động xoay quanh việc hoàn thành {mục tiêu}, {dự án}; nhân sự được tập hợp thành các {nhóm dự án đa chức năng}, xong dự án thì {giải tán}.'},
+  {h:'Đánh giá con người',t:'Giá trị cá nhân đo bằng {đóng góp thực tế} cho dự án, không phải {thâm niên} hay {chức danh}; nhà quản lý đóng vai trò {kết nối nguồn lực}.'},
+  {h:'Ưu – nhược',t:'Ưu điểm của tên lửa dẫn đường: {tốc độ}, {hiệu quả}, {linh hoạt}, phát huy {chuyên gia}, thúc đẩy {sáng tạo} và đổi mới. Nhược điểm: {áp lực} lớn, gắn kết {lỏng lẻo}, {tốn kém} vì phải thuê chuyên gia.'}],
+  x:[]},
+ {title:'Mô hình lò ấp trứng', cards:[
+  {h:'Đặc điểm',t:'Mô hình lò ấp trứng thiên về {con người} và {bình đẳng}; doanh nghiệp như một lò ấp trứng để các thành viên {tự phát huy} khả năng, {tự do thử nghiệm} ý tưởng và {phát triển bản thân}.'},
+  {h:'Cấu trúc & lãnh đạo',t:'Cấu trúc {tối giản}, gần như {không có cấp bậc}; người có ảnh hưởng lớn nhất là người đưa ra {ý tưởng truyền cảm hứng} nhất; lãnh đạo là người “{giữ nhiệt}”.'},
+  {h:'Ưu – nhược',t:'Ưu điểm của lò ấp trứng: {sáng tạo đột phá}, {đam mê}, thu hút {nhân tài}. Nhược điểm: thiếu {kỷ luật}, xung đột {cái tôi}, khó {mở rộng quy mô}.'}],
+  x:[]},
+ {title:'Phân biệt 4 mô hình', cards:[], x:[
+  {t:'sort',q:'Đặc điểm này của mô hình nào?',buckets:['Gia đình','Tháp Eiffel','Tên lửa','Lò ấp trứng'],items:[['Lãnh đạo như “người cha”',0],['Quyền lực thuộc vị trí, chức danh',1],['Nhóm dự án đa chức năng, xong thì giải tán',2],['Lãnh đạo là người “giữ nhiệt”',3],['Người thực hiện quan trọng hơn công việc',0],['Vận hành bằng nội quy, bản mô tả công việc',1],['Giá trị cá nhân đo bằng đóng góp thực tế',2],['Cấu trúc tối giản, gần như không có cấp bậc',3]]},
+  {t:'sort',q:'Nhược điểm này của mô hình nào?',buckets:['Gia đình','Tháp Eiffel','Tên lửa','Lò ấp trứng'],items:[['Dễ thiên vị',0],['Cứng nhắc, quan liêu',1],['Áp lực lớn, tốn kém',2],['Xung đột cái tôi',3],['Phụ thuộc người lãnh đạo',0],['Phản ứng chậm',1],['Gắn kết lỏng lẻo',2],['Thiếu kỷ luật',3]]},
+  {t:'sort',q:'Ưu điểm này của mô hình nào?',buckets:['Gia đình','Tháp Eiffel','Tên lửa','Lò ấp trứng'],items:[['Trung thành cao, môi trường ấm cúng',0],['Rõ ràng, minh bạch, công bằng',1],['Tốc độ, linh hoạt, phát huy chuyên gia',2],['Sáng tạo đột phá, thu hút nhân tài',3]]}]}
+ ]}
+];
+
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rnd = n => Math.floor(Math.random() * n);
+const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const TONES = /[\u0300\u0301\u0303\u0309\u0323]/g;
+const norm = s => s.normalize('NFD').toLowerCase().split(/\s+/).map(w => { w = w.replace(/[^\p{L}\p{N}\u0300-\u036f]/gu, ''); const t = (w.match(TONES) || []).join(''); return w.replace(TONES, '').normalize('NFC') + t; }).filter(Boolean).join(' ');
+const kws = t => [...t.matchAll(/\{([^}]+)\}/g)].map(m => m[1]);
+const plain = t => t.replace(/[{}]/g, '');
+const hl = t => esc(t).replace(/\{([^}]+)\}/g, '<mark>$1</mark>');
+
+const KUNITS = [
+{id:'k1', color:'#ff6b3d', title:'Câu 1 · Mô hình B2C và B2B', lessons:[
+ {id:'k1-1', sec:'lt', title:'B2C · Khái niệm', cards:[
+  {h:'Khái niệm B2C',t:'B2C là mô hình kinh doanh trong đó {doanh nghiệp} sử dụng các {phương tiện điện tử} bán sản phẩm hoặc cung cấp dịch vụ {trực tiếp} cho {người tiêu dùng cuối cùng} để phục vụ {nhu cầu cá nhân}. B2C chủ yếu là mô hình {bán lẻ}.'}], x:[]},
+ {id:'k1-2', sec:'lt', title:'B2C · 4 đặc điểm', cards:[
+  {h:'4 đặc điểm B2C (Cá nhân – Đông – Nhỏ – Nhanh)',t:'(1) Khách hàng là {người tiêu dùng cá nhân}: mua để tiêu dùng, không để sản xuất tiếp hay bán lại; (2) {số lượng khách hàng} rất lớn; (3) {giá trị mỗi giao dịch} thường không lớn; (4) khách hàng {quyết định mua} thường nhanh, dựa trên nhu cầu, giá, thương hiệu, đánh giá, cảm xúc, vì vậy {marketing} có vai trò đặc biệt quan trọng.'}], x:[]},
+ {id:'k1-3', sec:'lt', title:'B2C · Ưu điểm và hạn chế', cards:[
+  {h:'Ưu điểm B2C',t:'Ưu điểm của B2C: doanh nghiệp tiếp cận {trực tiếp} khách hàng; thị trường {rộng}, số lượng khách hàng tiềm năng lớn; dễ {quảng bá} sản phẩm qua web, mạng xã hội, sàn TMĐT; giao dịch {nhanh}, quy trình {đơn giản}.'},
+  {h:'Hạn chế B2C',t:'Hạn chế của B2C: {cạnh tranh} cao do khách có nhiều lựa chọn; chi phí {quảng cáo}, marketing lớn; khách dễ so sánh giá nên chịu áp lực {giảm giá}; khó duy trì {lòng trung thành}; rủi ro {bảo mật} thông tin, {hàng giả}, gian lận giao dịch.'}],
+  x:[{t:'sort',q:'B2C: ưu điểm hay hạn chế?',buckets:['Ưu điểm','Hạn chế'],items:[['Tiếp cận trực tiếp khách hàng',0],['Thị trường rộng',0],['Giao dịch nhanh, quy trình đơn giản',0],['Cạnh tranh cao',1],['Áp lực giảm giá',1],['Khó duy trì lòng trung thành',1]]}]},
+ {id:'k1-4', sec:'lt', title:'B2B · Khái niệm', cards:[
+  {h:'Khái niệm B2B',t:'B2B là mô hình kinh doanh trong đó doanh nghiệp giao dịch qua các {phương tiện điện tử} bán sản phẩm hoặc cung cấp dịch vụ cho {một doanh nghiệp khác}, thay vì bán trực tiếp cho {người tiêu dùng cuối cùng}.'}], x:[]},
+ {id:'k1-5', sec:'lt', title:'B2B · 4 đặc điểm', cards:[
+  {h:'4 đặc điểm B2B',t:'(1) Khách hàng là {tổ chức, doanh nghiệp}; (2) {giá trị giao dịch} thường lớn, quy trình mua hàng {phức tạp}: chào hàng, đàm phán, xét duyệt, ký hợp đồng, thanh toán; (3) {thời gian ra quyết định} dài và {nhiều người} tham gia quyết định mua; (4) quan hệ giữa các doanh nghiệp mang tính {lâu dài}.'}], x:[]},
+ {id:'k1-6', sec:'lt', title:'B2B · Ưu điểm và hạn chế', cards:[
+  {h:'Ưu điểm B2B',t:'Ưu điểm của B2B: đơn hàng có {giá trị lớn}; doanh thu tương đối {ổn định}; khách hàng {gắn bó lâu dài}; có thể {dự báo nhu cầu} tốt hơn; chi phí phục vụ trên mỗi đơn vị có thể {thấp}; dễ xây dựng {hợp tác chiến lược}.'},
+  {h:'Hạn chế B2B',t:'Hạn chế của B2B: thị trường khách hàng {nhỏ hơn} B2C; quy trình bán hàng {kéo dài}; đòi hỏi đội ngũ bán hàng {chuyên nghiệp}; {phụ thuộc} vào một số khách hàng lớn; thanh toán có thể {chậm}; khó xây dựng {khách hàng mới}.'}],
+  x:[{t:'sort',q:'B2B: ưu điểm hay hạn chế?',buckets:['Ưu điểm','Hạn chế'],items:[['Đơn hàng giá trị lớn',0],['Doanh thu ổn định',0],['Dự báo nhu cầu tốt hơn',0],['Thị trường nhỏ hơn B2C',1],['Thanh toán có thể chậm',1],['Phụ thuộc vào vài khách hàng lớn',1]]}]},
+ {id:'k1-7', sec:'lt', title:'So sánh B2B và B2C', cards:[
+  {h:'Giống nhau · đối tượng · đơn hàng',t:'Giống nhau: bên bán đều là {doanh nghiệp}, giao dịch qua {phương tiện điện tử}. Đối tượng: B2B hướng tới {khách hàng doanh nghiệp}, B2C hướng tới {khách hàng cá nhân}. Đơn hàng: B2B chủng loại {ít}, khối lượng {rất lớn}, {mua lặp lại} cao hơn; B2C chủng loại {đa dạng}, mua ít, ít lặp lại.'},
+  {h:'Thanh toán · phương thức giao dịch',t:'Thanh toán: B2B thường {chuyển khoản} giữa các doanh nghiệp; B2C chủ yếu qua {thẻ tín dụng}. Phương thức giao dịch: B2B an toàn, chính xác cao, qua {mạng riêng ảo (VPN)} và {mạng giá trị gia tăng (VAN)}; B2C có nhiều mức an toàn: qua {Internet}, {ATM}, {mobile}.'}],
+  x:[{t:'sort',q:'Đặc điểm này của B2B hay B2C?',buckets:['B2B','B2C'],items:[['Khách hàng doanh nghiệp',0],['Khách hàng cá nhân',1],['Khối lượng rất lớn, mua lặp lại cao',0],['Chủng loại đa dạng, mua ít',1],['Chuyển khoản giữa các doanh nghiệp',0],['Chủ yếu thanh toán thẻ tín dụng',1],['Qua VPN, VAN',0],['Qua Internet, ATM, mobile',1]]}]},
+ {id:'k1-v1', sec:'vd', title:'Vinamilk · B2B', cards:[
+  {h:'Vinamilk bán cho doanh nghiệp',t:'B2B: Vinamilk bán sữa cho {siêu thị}, {nhà phân phối}, {đại lý} qua {hệ thống đặt hàng điện tử}; mỗi đơn {hàng trăm thùng}, ít chủng loại, đặt {lặp lại} đều đặn; có {hợp đồng dài hạn}, nhiều bộ phận cùng duyệt; thanh toán bằng {chuyển khoản}.'}], x:[]},
+ {id:'k1-v2', sec:'vd', title:'Vinamilk · B2C', cards:[
+  {h:'Vinamilk bán cho người tiêu dùng',t:'B2C: Vinamilk bán trực tiếp cho người tiêu dùng qua {website} của hãng và {gian hàng chính hãng} trên sàn TMĐT; khách là {cá nhân}, rất đông; mỗi đơn chỉ {vài hộp}; quyết định mua nhanh theo {khuyến mãi}, đánh giá; thanh toán bằng {thẻ}, {ví điện tử} hoặc tiền mặt khi nhận hàng. Cùng doanh nghiệp, mô hình khác nhau vì {người mua} khác nhau.'}], x:[]},
+ {id:'k1-v3', sec:'vd', title:'Ví dụ B2B, B2C khác', cards:[
+  {h:'Ví dụ khác',t:'Ví dụ B2C khác: mua điện thoại trên website {Thế Giới Di Động}; mua ở gian hàng chính hãng trên {Shopee}, Lazada, Tiki. Ví dụ B2B khác: {nhà máy đường} bán đường cho xưởng bánh kẹo; doanh nghiệp nhập sỉ trên {Alibaba.com}; công ty phần mềm bán {phần mềm kế toán} cho doanh nghiệp.'}],
+  x:[{t:'sort',q:'Ví dụ này là B2B hay B2C?',buckets:['B2B','B2C'],items:[['Vinamilk bán cho siêu thị, đại lý',0],['Vinamilk bán qua website cho người tiêu dùng',1],['Mua điện thoại trên Thế Giới Di Động',1],['Nhà máy đường bán cho xưởng bánh kẹo',0],['Nhập sỉ trên Alibaba.com',0],['Mua ở gian hàng chính hãng trên Shopee',1]]}]}
+]},
+{id:'k2', color:'#1cb0f6', title:'Câu 2 · Trở ngại khi triển khai kinh doanh số', lessons:[
+ {id:'k2-1', sec:'lt', title:'Tên 6 trở ngại', cards:[
+  {h:'6 trở ngại (Chiến – Lãnh – Hạ – Dữ – Động – Văn)',t:'Sáu trở ngại: (1) thiếu {chiến lược} và định hướng; (2) thiếu {lãnh đạo} có khả năng thúc đẩy, đổi mới; (3) thiếu {cơ sở hạ tầng} và {chi phí vận hành} cao; (4) khó thu thập và phân tích {dữ liệu lớn}; (5) thiếu hoặc yếu {năng lực động}; (6) chưa xây dựng được nền tảng {văn hóa doanh nghiệp} phù hợp.'}],
+  x:[{t:'multi',q:'Chọn đủ 6 trở ngại khi triển khai kinh doanh số',opts:['Thiếu chiến lược và định hướng','Thiếu lãnh đạo thúc đẩy, đổi mới','Thiếu hạ tầng, chi phí vận hành cao','Khó thu thập, phân tích dữ liệu lớn','Thiếu năng lực động','Chưa có văn hóa doanh nghiệp phù hợp','Thiếu vốn điều lệ','Thuế quá cao'],a:[0,1,2,3,4,5]}]},
+ {id:'k2-2', sec:'lt', title:'Trở ngại 1 · Thiếu chiến lược', cards:[
+  {h:'Thiếu chiến lược và định hướng',t:'Hệ quả: đầu tư {dàn trải}, lãng phí nguồn lực, chạy theo {xu hướng} khiến chi phí marketing tăng cao; thiếu {liên kết} giữa hoạt động số và {mục tiêu kinh doanh}; mất {lợi thế cạnh tranh}, bị động, chậm đổi mới; khó {đo lường} và tối ưu hiệu quả do thiếu {KPI} phù hợp.'}], x:[]},
+ {id:'k2-3', sec:'lt', title:'Trở ngại 2 · Thiếu lãnh đạo', cards:[
+  {h:'Thiếu lãnh đạo có khả năng thúc đẩy, đổi mới',t:'Người lãnh đạo chính là “{đầu tàu}” của quá trình {chuyển đổi số}; thiếu năng lực này sẽ làm doanh nghiệp mất {lợi thế cạnh tranh}.'}], x:[]},
+ {id:'k2-4', sec:'lt', title:'Trở ngại 3 · Hạ tầng và chi phí', cards:[
+  {h:'Thiếu cơ sở hạ tầng, chi phí vận hành cao',t:'Hạ tầng gồm {công nghệ thông tin}, {viễn thông}, {pháp lý} và {nhân lực kỹ thuật} chưa đáp ứng yêu cầu gây khó khăn cho kinh doanh số; chi phí {đầu tư}, {duy trì} và {nâng cấp} công nghệ số lớn: phần cứng, phần mềm, an ninh mạng, nhân sự, điện toán đám mây.'}], x:[]},
+ {id:'k2-5', sec:'lt', title:'Trở ngại 4 · Dữ liệu lớn', cards:[
+  {h:'Khó thu thập và phân tích dữ liệu lớn',t:'Dữ liệu phát sinh với {tốc độ nhanh}, {khối lượng lớn}, {đa dạng định dạng} nên việc {thu thập}, {lưu trữ} và {phân tích} trở thành thách thức lớn.'}], x:[]},
+ {id:'k2-6', sec:'lt', title:'Trở ngại 5 · Năng lực động', cards:[
+  {h:'Thiếu hoặc yếu năng lực động',t:'Năng lực động là khả năng {nhận diện cơ hội} và {nguy cơ}, {tái cấu hình} nguồn lực và {thích ứng nhanh} với thay đổi của môi trường kinh doanh số. Thiếu năng lực động thì doanh nghiệp {chậm phản ứng}, khó tận dụng cơ hội số, có nguy cơ bị {tụt hậu}.'}], x:[]},
+ {id:'k2-7', sec:'lt', title:'Trở ngại 6 · Văn hóa doanh nghiệp', cards:[
+  {h:'Chưa có văn hóa doanh nghiệp phù hợp',t:'Công nghệ và dữ liệu là {điều kiện cần}, văn hóa doanh nghiệp là {điều kiện đủ} để chuyển đổi số {bền vững}. Biểu hiện: tư duy {bảo thủ}, chống lại thay đổi; thiếu tinh thần {hợp tác}, chia sẻ tri thức số; không đề cao {trải nghiệm khách hàng}; thiếu tinh thần {đổi mới}, sáng tạo.'}], x:[]},
+ {id:'k2-on', sec:'lt', title:'Ôn tập gộp 6 trở ngại', mix:['k2-2','k2-3','k2-4','k2-5','k2-6','k2-7'], cards:[], x:[
+  {t:'match',q:'Nối trở ngại với ý cốt lõi',pairs:[['Chiến lược','Dàn trải, thiếu KPI'],['Lãnh đạo','“Đầu tàu” của chuyển đổi số'],['Hạ tầng','CNTT, viễn thông, pháp lý, nhân lực kỹ thuật'],['Dữ liệu lớn','Nhanh, nhiều, đa dạng định dạng']]},
+  {t:'match',q:'Nối trở ngại với ý cốt lõi',pairs:[['Năng lực động','Nhận diện cơ hội, tái cấu hình, thích ứng nhanh'],['Văn hóa doanh nghiệp','Điều kiện đủ để chuyển đổi số bền vững'],['Công nghệ và dữ liệu','Điều kiện cần']]}]},
+ {id:'k2-v1', sec:'vd', title:'Kodak · trở ngại lãnh đạo', cards:[
+  {h:'Kodak',t:'Kodak thành lập năm {1888}, từng thống trị ngành nhiếp ảnh, thập niên 1970–1990 chiếm {80–90%} thị phần phim ảnh tại Mỹ. Năm {1975} kỹ sư Kodak phát minh {máy ảnh kỹ thuật số} đầu tiên, nhưng lãnh đạo không ủng hộ vì sợ phá hủy mô hình {phim ảnh truyền thống}; đây là tư duy {ngắn hạn}, không dám thay đổi mô hình kinh doanh.'}], x:[]},
+ {id:'k2-v2', sec:'vd', title:'HTX dứa Pu Lau · trở ngại hạ tầng', cards:[
+  {h:'HTX dứa Pu Lau (Điện Biên)',t:'HTX trồng dứa {Pu Lau} mở kênh bán trên {Shopee}, Tiki, Lazada nhưng {internet yếu}, thanh toán số hạn chế, thiếu {kho vận} nên khách không tin tưởng, tỷ lệ {đơn hủy} cao. Phí vận chuyển {35.000đ/kg} so với {20.000đ/kg} ở đồng bằng.'}], x:[]},
+ {id:'k2-v3', sec:'vd', title:'Starbucks và Fivimart', cards:[
+  {h:'Starbucks · dữ liệu lớn',t:'{Starbucks} thu thập thói quen mua đồ uống qua {ứng dụng di động}, chương trình khách hàng thân thiết, thanh toán điện tử, mạng xã hội; mỗi ngày phải xử lý {hàng triệu giao dịch} từ hàng trăm ngàn cửa hàng.'},
+  {h:'Fivimart · văn hóa doanh nghiệp',t:'{Fivimart} mất thị phần, phải bán lại toàn bộ hệ thống cho {VinCommerce} năm {2018}, đổi tên thành {Vinmart}.'}],
+  x:[{t:'match',q:'Nối doanh nghiệp với trở ngại',pairs:[['Kodak','Thiếu lãnh đạo đổi mới'],['HTX dứa Pu Lau','Thiếu hạ tầng, chi phí cao'],['Starbucks','Khó phân tích dữ liệu lớn'],['Fivimart','Văn hóa doanh nghiệp chưa phù hợp']]}]}
+]},
+{id:'k3', color:'#8a5cf6', title:'Câu 3 · Hệ sinh thái kinh doanh số', lessons:[
+ {id:'k3-1', sec:'lt', title:'Khái niệm hệ sinh thái', cards:[
+  {h:'Hệ sinh thái',t:'Hệ sinh thái là một “{hệ thống mở}” có nhiều thành phần {gắn kết}, {tương tác}, {phụ thuộc lẫn nhau}, tạo thành một {chỉnh thể} để cùng tồn tại và phát triển.'}], x:[]},
+ {id:'k3-2', sec:'lt', title:'Khái niệm hệ sinh thái kinh doanh số', cards:[
+  {h:'Hệ sinh thái kinh doanh số',t:'Hệ sinh thái kinh doanh số là một {mạng lưới} các {cá nhân}, {doanh nghiệp} và {nền tảng công nghệ} cùng kết nối và hợp tác trong {môi trường trực tuyến} để {tạo ra}, {chia sẻ} và {trao đổi giá trị} thông qua các {công cụ số}.'}], x:[]},
+ {id:'k3-3', sec:'lt', title:'Tên 5 thành phần', cards:[
+  {h:'5 thành phần',t:'Năm thành phần chính: {doanh nghiệp cốt lõi}; {khách hàng}; {đối tác và nhà cung cấp}; {cơ quan quản lý và chính phủ điện tử}; {nền tảng công nghệ}.'}],
+  x:[{t:'multi',q:'Chọn đủ 5 thành phần của hệ sinh thái kinh doanh số',opts:['Doanh nghiệp cốt lõi','Khách hàng','Đối tác và nhà cung cấp','Cơ quan quản lý và chính phủ điện tử','Nền tảng công nghệ','Đối thủ cạnh tranh','Cổ đông'],a:[0,1,2,3,4]}]},
+ {id:'k3-4', sec:'lt', title:'Vai trò các thành phần', cards:[
+  {h:'DN cốt lõi · khách hàng · đối tác',t:'Doanh nghiệp cốt lõi là {trung tâm}, xây dựng nền tảng và {kết nối} các bên; khách hàng tạo ra {nhu cầu}, doanh thu và {dữ liệu}; đối tác và nhà cung cấp cùng doanh nghiệp cốt lõi {tạo ra và cung cấp giá trị} cho khách hàng.'},
+  {h:'Cơ quan quản lý · nền tảng công nghệ',t:'Cơ quan quản lý ban hành {quy định}, {cấp phép}, {giám sát} hoạt động; nền tảng công nghệ là {hạ tầng kỹ thuật} giúp các bên {kết nối}, giao dịch, {xử lý dữ liệu}.'}],
+  x:[{t:'match',q:'Nối thành phần với vai trò',pairs:[['Doanh nghiệp cốt lõi','Trung tâm, kết nối các bên'],['Khách hàng','Tạo nhu cầu, doanh thu, dữ liệu'],['Cơ quan quản lý','Quy định, cấp phép, giám sát'],['Nền tảng công nghệ','Hạ tầng kỹ thuật để kết nối, giao dịch']]}]},
+ {id:'k3-5', sec:'lt', title:'Khách hàng và thông tin khách hàng', cards:[
+  {h:'Khách hàng',t:'Khách hàng là {tài sản quan trọng nhất} dù giá trị không ghi trong {sổ sách}; thông tin khách hàng là toàn bộ {dữ liệu}, kiến thức, hiểu biết doanh nghiệp thu thập, lưu trữ, phân tích để hiểu {nhu cầu}, {hành vi} và giá trị của khách hàng. Ba nhóm theo hành vi: {người xem hàng}, {người tìm hiểu}, {người mua}.'}], x:[]},
+ {id:'k3-v1', sec:'vd', title:'Grab · DN cốt lõi, khách hàng, đối tác', cards:[
+  {h:'Hệ sinh thái Grab (1)',t:'Doanh nghiệp cốt lõi: {GrabBike}, {GrabCar}, {GrabFood}, GrabMart, GrabExpress, {GrabPay/Moca}. Khách hàng: người {đặt xe}, người {đặt đồ ăn}. Đối tác và nhà cung cấp: {tài xế}, người giao hàng, {nhà hàng} quán ăn, Moca, {ngân hàng}.'}], x:[]},
+ {id:'k3-v2', sec:'vd', title:'Grab · cơ quan quản lý, nền tảng', cards:[
+  {h:'Hệ sinh thái Grab (2)',t:'Cơ quan quản lý: {Bộ Giao thông Vận tải} quản lý xe công nghệ; {Ngân hàng Nhà nước} cấp phép ví Moca; {Bộ Thông tin và Truyền thông} giám sát bảo mật dữ liệu, an ninh mạng. Nền tảng công nghệ: quản lý dữ liệu người dùng, tài xế, đơn hàng bằng {AI}; {GrabMaps}.'}],
+  x:[{t:'sort',q:'Trong hệ sinh thái Grab, đây là thành phần nào?',buckets:['DN cốt lõi','Khách hàng','Đối tác','Cơ quan QL','Nền tảng CN'],items:[['GrabFood, GrabPay/Moca',0],['Người đặt xe, đặt đồ ăn',1],['Tài xế, nhà hàng, ngân hàng',2],['Bộ GTVT, Ngân hàng Nhà nước',3],['AI, GrabMaps',4]]}]},
+ {id:'k3-v3', sec:'vd', title:'Một chuyến GrabFood', cards:[
+  {h:'Sự gắn kết các thành phần',t:'Khách mở {ứng dụng Grab} đặt cơm; {AI và GrabMaps} tìm quán, tài xế gần nhất, tính phí; {nhà hàng} làm món, {tài xế} giao; khách thanh toán qua {ví Moca}; cơ quan nhà nước quản lý vận tải, thanh toán, bảo mật. Thiếu {bất kỳ thành phần nào} thì giao dịch không thực hiện được.'}], x:[]}
+]},
+{id:'k4', color:'#58a700', title:'Câu 4 · Internet vạn vật (IoT)', lessons:[
+ {id:'k4-1', sec:'lt', title:'Khái niệm IoT', cards:[
+  {h:'Khái niệm',t:'IoT là mạng lưới các {thiết bị}, máy móc, phương tiện, {cảm biến} và các vật thể khác có khả năng {kết nối với Internet} và {trao đổi dữ liệu} với nhau mà {không (hoặc ít) cần} sự can thiệp trực tiếp của con người.'}], x:[]},
+ {id:'k4-2', sec:'lt', title:'Tên 6 đặc điểm', cards:[
+  {h:'6 đặc điểm (Nối mạng – Cảm nhận – Tự làm – Bấm từ xa – Ngay lập tức – Chơi theo nhóm)',t:'Sáu đặc điểm của IoT: {kết nối Internet}; có khả năng {thu thập dữ liệu}; {tự động hóa}; {điều khiển từ xa}; hoạt động theo {thời gian thực}; {liên kết nhiều thiết bị}.'}], x:[]},
+ {id:'k4-3', sec:'lt', title:'Đặc điểm 1 – 3', cards:[
+  {h:'Đặc điểm 1 – 3',t:'Kết nối Internet: các thiết bị kết nối và {trao đổi dữ liệu} thông qua Internet. Thu thập dữ liệu: thiết bị dùng {cảm biến} để ghi nhận thông tin từ {môi trường}. Tự động hóa: thiết bị {tự thực hiện} công việc theo {điều kiện đã cài đặt}.'}], x:[]},
+ {id:'k4-4', sec:'lt', title:'Đặc điểm 4 – 6', cards:[
+  {h:'Đặc điểm 4 – 6',t:'Điều khiển từ xa: người dùng {giám sát} và điều khiển ở {bất cứ đâu} qua điện thoại hoặc máy tính. Thời gian thực: dữ liệu được cập nhật và phản hồi gần như {ngay lập tức}. Liên kết nhiều thiết bị: nhiều thiết bị {phối hợp} với nhau trong {cùng một hệ thống}.'}], x:[]},
+ {id:'k4-5', sec:'lt', title:'Quy trình 5 bước', cards:[
+  {h:'Quy trình IoT (Lấy – Gửi – Xử lý – Quyết – Làm)',t:'B1 {thu thập dữ liệu} từ con người, máy móc, môi trường; B2 {truyền dữ liệu} qua Wi-Fi, Bluetooth, mạng di động đến hệ thống xử lý; B3 {lưu trữ và phân tích}, so sánh với {điều kiện đã cài đặt}; B4 đưa ra {thông báo} hoặc {lệnh điều khiển}; B5 {thực hiện và phản hồi}, cảm biến tiếp tục theo dõi, gửi dữ liệu mới.'}],
+  x:[{t:'order',q:'Sắp xếp 5 bước quy trình IoT',items:['Thu thập dữ liệu','Truyền dữ liệu','Lưu trữ và phân tích','Thông báo hoặc lệnh điều khiển','Thực hiện và phản hồi']}]},
+ {id:'k4-6', sec:'lt', title:'Ưu điểm và hạn chế', cards:[
+  {h:'Ưu điểm',t:'Ưu điểm của IoT: {tự động hóa}; tiết kiệm {thời gian và chi phí}; sử dụng năng lượng, tài nguyên hiệu quả, nâng cao {năng suất lao động}; hỗ trợ {ra quyết định} chính xác hơn; cải thiện {chất lượng cuộc sống}.'},
+  {h:'Hạn chế',t:'Hạn chế của IoT: nguy cơ bị {đánh cắp dữ liệu}; phụ thuộc {Internet} và {nguồn điện}, dễ bị tấn công mạng; chi phí {lắp đặt ban đầu} cao; {sự cố kỹ thuật}; nguy cơ bị theo dõi, xâm phạm {quyền riêng tư}.'}],
+  x:[{t:'sort',q:'IoT: ưu điểm hay hạn chế?',buckets:['Ưu điểm','Hạn chế'],items:[['Tự động hóa',0],['Tiết kiệm thời gian, chi phí',0],['Hỗ trợ ra quyết định chính xác',0],['Nguy cơ bị đánh cắp dữ liệu',1],['Phụ thuộc Internet và nguồn điện',1],['Chi phí lắp đặt ban đầu cao',1]]}]},
+ {id:'k4-7', sec:'lt', title:'Ứng dụng và quan hệ IoT – AI', cards:[
+  {h:'Ứng dụng · IoT và AI',t:'Ứng dụng: {nhà thông minh} (đèn, khóa cửa, robot hút bụi, camera) và {giao thông thông minh} (đèn giao thông tự điều chỉnh, cảm biến chỗ đỗ xe, thu phí không dừng). IoT {cung cấp dữ liệu} cho AI; AI {phân tích} dữ liệu do IoT thu thập để {dự đoán} và ra quyết định. IoT là {tai mắt}, AI là {bộ não}.'}], x:[]},
+ {id:'k4-v1', sec:'vd', title:'Hệ thống tưới cây · 6 đặc điểm', cards:[
+  {h:'Tưới cây theo 6 đặc điểm',t:'Cảm biến gửi {độ ẩm đất} đến điện thoại (kết nối Internet); cảm biến đo độ ẩm, nhiệt độ, {ánh sáng} (thu thập dữ liệu); đất khô thì tự {bật máy bơm} (tự động hóa); bật tắt bơm bằng {điện thoại} dù không ở vườn (điều khiển từ xa); đất quá khô thì {lập tức} báo và tưới (thời gian thực); cảm biến, bộ điều khiển, máy bơm, ứng dụng {phối hợp} (liên kết nhiều thiết bị).'}], x:[]},
+ {id:'k4-v2', sec:'vd', title:'Thu phí không dừng ETC · 5 bước', cards:[
+  {h:'ETC (VETC) theo 5 bước',t:'B1 đầu đọc nhận tín hiệu {thẻ định danh} dán trên xe, camera ghi {biển số}; B2 mã thẻ, biển số, vị trí trạm gửi đến {trung tâm xử lý}; B3 xác định {tài khoản} chủ xe, kiểm tra {số dư}, tính phí; B4 {trừ tiền} và gửi lệnh {mở thanh chắn}; B5 xe đi qua {không phải dừng}, hệ thống báo số tiền đã trừ và số dư.'}],
+  x:[{t:'match',q:'Nối bước quy trình với việc xảy ra ở trạm ETC',pairs:[['B1 Thu thập','Đọc thẻ định danh, ghi biển số'],['B2 Truyền','Gửi mã thẻ, biển số đến trung tâm'],['B3 Phân tích','Xác định tài khoản, kiểm tra số dư'],['B4 Lệnh điều khiển','Trừ tiền, mở thanh chắn'],['B5 Thực hiện, phản hồi','Xe qua trạm, báo số dư']]}]},
+ {id:'k4-v3', sec:'vd', title:'Tưới cây và nhà thông minh · 5 bước', cards:[
+  {h:'Tưới cây tự động theo 5 bước',t:'B1 cảm biến phát hiện {đất khô}; B2 gửi dữ liệu độ ẩm qua {Internet}; B3 so sánh với {ngưỡng độ ẩm} đã cài đặt; B4 ra lệnh {bật máy bơm}, gửi thông báo đến điện thoại; B5 cây được tưới, đủ ẩm thì {tự tắt bơm}.'},
+  {h:'Nhà thông minh theo 5 bước',t:'B1 cảm biến phát hiện {có người} và phòng {tối}; B2 gửi dữ liệu đến {bộ điều khiển}; B3 xác định cần {bật đèn}; B4 bộ điều khiển gửi lệnh bật đèn; B5 đèn tự bật, không còn người thì {tự tắt}.'}], x:[]}
+]},
+{id:'k5', color:'#e2a100', title:'Câu 5 · Chuỗi khối (Blockchain)', lessons:[
+ {id:'k5-1', sec:'lt', title:'Khái niệm chuỗi khối', cards:[
+  {h:'Khái niệm',t:'Blockchain là công nghệ {lưu trữ} và {truyền tải} dữ liệu dưới dạng các “{khối}” liên kết với nhau thành “{chuỗi}”; các khối được {mã hóa} và liên kết bằng {thuật toán mật mã} để đảm bảo {tính toàn vẹn}. Dữ liệu đã ghi gần như {không thể sửa đổi} hoặc xóa nếu không có sự {đồng thuận} của mạng lưới.'}], x:[]},
+ {id:'k5-2', sec:'lt', title:'Node (nút mạng)', cards:[
+  {h:'Node',t:'Node (nút mạng) là một {thiết bị} hoặc máy tính tham gia vào mạng blockchain, có nhiệm vụ {lưu trữ}, {truyền tải} hoặc {xác thực} dữ liệu giao dịch; mỗi node nắm giữ {một phần hoặc toàn bộ} dữ liệu blockchain.'}], x:[]},
+ {id:'k5-3', sec:'lt', title:'Tên 6 đặc điểm', cards:[
+  {h:'6 đặc điểm (Phân – Minh – Khó – Bảo – Truy – Đồng)',t:'Sáu đặc điểm của chuỗi khối: tính {phân tán}; tính {minh bạch}; {khó sửa đổi} dữ liệu; tính {bảo mật}; có khả năng {truy xuất}; tính {đồng thuận}.'}], x:[]},
+ {id:'k5-4', sec:'lt', title:'Đặc điểm 1 – 3', cards:[
+  {h:'Đặc điểm 1 – 3',t:'Phân tán: dữ liệu được {sao chép} và lưu giữ trên {nhiều máy tính} trong mạng lưới. Minh bạch: người {được cấp quyền} có thể kiểm tra {lịch sử dữ liệu}. Khó sửa đổi: các khối liên kết bằng {mã hóa}, dữ liệu một khối bị thay đổi thì {liên kết} với các khối khác không còn phù hợp.'}], x:[]},
+ {id:'k5-5', sec:'lt', title:'Đặc điểm 4 – 6', cards:[
+  {h:'Đặc điểm 4 – 6',t:'Bảo mật: dùng các phương pháp {mã hóa} để bảo vệ dữ liệu và {xác minh} người tham gia. Truy xuất: các hoạt động được ghi theo {trình tự thời gian}, giúp kiểm tra lịch sử dữ liệu. Đồng thuận: dữ liệu mới phải được các thành viên {kiểm tra và chấp nhận} trước khi {ghi vào chuỗi khối}.'}], x:[]},
+ {id:'k5-6', sec:'lt', title:'Quy trình 5 bước', cards:[
+  {h:'Quy trình chuỗi khối',t:'B1 {phát sinh giao dịch}; B2 dữ liệu được {gửi đến mạng lưới} các node; B3 {nút mạng kiểm tra và xác nhận}, phải đạt {đồng thuận}; B4 dữ liệu được {tạo thành khối} chứa dữ liệu, {thời gian tạo} và mã liên kết với khối trước; B5 {lưu trữ trên chuỗi khối}, cập nhật trên các nút mạng.'}],
+  x:[{t:'order',q:'Sắp xếp 5 bước quy trình chuỗi khối',items:['Phát sinh giao dịch','Gửi đến mạng lưới','Nút mạng kiểm tra và xác nhận','Tạo thành khối','Lưu trữ trên chuỗi khối']}]},
+ {id:'k5-v1', sec:'vd', title:'Lô rau · 6 đặc điểm', cards:[
+  {h:'Truy xuất nguồn gốc lô rau',t:'Thông tin lưu tại hệ thống của {nông trại}, vận chuyển, nhà phân phối (phân tán); người mua quét {mã QR} biết nơi trồng, ngày thu hoạch (minh bạch); đơn vị bán khó tự ý đổi {ngày thu hoạch} (khó sửa đổi); chỉ đơn vị {được cấp quyền} mới bổ sung thông tin (bảo mật); lô rau lỗi thì biết đến từ {nông trại nào} (truy xuất); giao nhận chỉ ghi khi {hai bên xác nhận} (đồng thuận).'}], x:[]},
+ {id:'k5-v2', sec:'vd', title:'Lô rau · 5 bước', cards:[
+  {h:'Lô măng tây theo 5 bước',t:'B1 nông trại thu hoạch lô {măng tây}, tạo thông tin nơi trồng, ngày thu hoạch; B2 gửi đến node của nông trại, {đơn vị vận chuyển}, nhà phân phối; B3 đơn vị vận chuyển và bên nhận {cùng xác nhận}; B4 thông tin kèm {thời gian} đóng thành khối nối với khối trước; B5 cập nhật trên các node, người mua {quét mã QR} xem toàn bộ hành trình.'}], x:[]},
+ {id:'k5-v3', sec:'vd', title:'Ứng dụng theo ngành', cards:[
+  {h:'3 doanh nghiệp, 3 ngành',t:'Tài chính: {Singapore Exchange} rút ngắn thanh toán từ {T+2} xuống gần thời gian thực. Truyền thông, giải trí: {Sony Music} Entertainment Japan quản lý {bản quyền}, trả tiền đúng cho nghệ sĩ. Bán lẻ: {Amazon} minh bạch chuỗi cung ứng, chống {hàng giả}, dùng {hợp đồng thông minh}.'}],
+  x:[{t:'match',q:'Nối doanh nghiệp với ngành',pairs:[['Singapore Exchange','Tài chính'],['Sony Music Japan','Truyền thông, giải trí'],['Amazon','Bán lẻ']]}]}
+]},
+{id:'k6', color:'#e5487f', title:'Câu 6 · Thực tế ảo (VR) và thực tế tăng cường (AR)', lessons:[
+ {id:'k6-1', sec:'lt', title:'VR · Khái niệm', cards:[
+  {h:'Khái niệm VR',t:'VR là công nghệ tạo ra một {môi trường ảo hoàn toàn} bằng máy tính, nơi người dùng có thể {đắm chìm} và {tương tác} như trong thế giới thật; cần thiết bị như {kính VR}, tai nghe, tay cầm; khi đeo kính, người dùng thường {không nhìn thấy} môi trường thật.'}], x:[]},
+ {id:'k6-2', sec:'lt', title:'VR · 5 đặc điểm', cards:[
+  {h:'5 đặc điểm VR',t:'Môi trường do {máy tính tạo ra}; có tính {mô phỏng} và {nhập vai} cao; tạo ra hình ảnh, âm thanh và không gian {ba chiều}; {tương tác} với vật thể ảo; sử dụng các {thiết bị chuyên dụng}.'}], x:[]},
+ {id:'k6-3', sec:'lt', title:'VR · Quy trình 5 bước', cards:[
+  {h:'Quy trình VR',t:'B1 người dùng {đeo kính VR}; B2 {cảm biến} ghi nhận chuyển động đầu và cơ thể; B3 {máy tính xử lý} dữ liệu; B4 hình ảnh và âm thanh {thay đổi theo chuyển động}; B5 người dùng có {cảm giác hiện diện} trong không gian ảo.'}],
+  x:[{t:'order',q:'Sắp xếp 5 bước quy trình VR',items:['Đeo kính VR','Cảm biến ghi nhận chuyển động','Máy tính xử lý dữ liệu','Hình ảnh, âm thanh thay đổi theo chuyển động','Cảm giác hiện diện trong không gian ảo']}]},
+ {id:'k6-4', sec:'lt', title:'VR · Ưu điểm và hạn chế', cards:[
+  {h:'Ưu điểm VR',t:'Ưu điểm của VR: tạo trải nghiệm {sinh động}, hấp dẫn; mô phỏng môi trường {khó tiếp cận}; hỗ trợ học tập và {huấn luyện an toàn}; giúp dễ {hình dung} nội dung phức tạp; {tiết kiệm chi phí} trong một số hoạt động thử nghiệm.'},
+  {h:'Hạn chế VR',t:'Hạn chế của VR: thiết bị có thể có {giá cao}; cần máy có khả năng {xử lý tốt}; dùng lâu gây {mỏi mắt}, {chóng mặt}; người dùng ít quan sát được {môi trường thật}; nội dung và thiết bị chưa luôn {tương thích}.'}], x:[]},
+ {id:'k6-5', sec:'lt', title:'AR · Khái niệm', cards:[
+  {h:'Khái niệm AR',t:'AR là công nghệ {chồng ghép} các yếu tố ảo (hình ảnh, âm thanh, thông tin) lên {môi trường thật} qua thiết bị như {điện thoại}, {kính AR}; người dùng {vẫn nhìn thấy} thế giới thật nhưng có thêm {lớp thông tin} hoặc đối tượng ảo.'}], x:[]},
+ {id:'k6-6', sec:'lt', title:'AR · 5 đặc điểm', cards:[
+  {h:'5 đặc điểm AR',t:'Người dùng quan sát được {thế giới thật}; nội dung ảo được {bổ sung} vào môi trường thật; sử dụng trên {phương tiện điện tử}; hình ảnh ảo thay đổi theo {vị trí} và {góc nhìn}; {tương tác} với vật thể thật và vật thể ảo.'}], x:[]},
+ {id:'k6-7', sec:'lt', title:'So sánh VR và AR', cards:[
+  {h:'Giống nhau · môi trường · nhìn thế giới thật',t:'Giống nhau: đều tạo {nội dung ảo} bằng máy tính, cho phép {tương tác} với vật thể ảo. Môi trường: VR tạo ra {không gian ảo}, AR {bổ sung nội dung ảo} vào môi trường thật. Nhìn thế giới thật: VR thường {không nhìn thấy}, AR {vẫn nhìn thấy}.'},
+  {h:'Nhập vai · thiết bị · mục đích',t:'Nhập vai: VR {cao}, AR {thấp hơn}. Thiết bị: VR cần {kính VR}, tai nghe, tay cầm; AR dùng {điện thoại}, máy tính bảng hoặc kính AR. Mục đích: VR đưa người dùng vào {thế giới mô phỏng}, AR {bổ sung thông tin} cho thế giới thật.'}],
+  x:[{t:'sort',q:'Thuộc VR hay AR?',buckets:['VR','AR'],items:[['Tạo không gian ảo hoàn toàn',0],['Vẫn nhìn thấy môi trường thật',1],['Mức độ nhập vai cao',0],['Dùng điện thoại, máy tính bảng',1],['Cần kính VR, tai nghe, tay cầm',0],['Bổ sung thông tin cho thế giới thật',1]]}]},
+ {id:'k6-v1', sec:'vd', title:'Ví dụ trong khái niệm', cards:[
+  {h:'Oculus Quest và Pokémon Go',t:'VR: đeo kính {Oculus Quest} tham gia trò chơi bắn súng trong một thế giới {3D}. AR: dùng camera điện thoại chơi {Pokémon Go}, thấy Pokémon xuất hiện ngay trên {đường phố thật}.'}], x:[]},
+ {id:'k6-v2', sec:'vd', title:'VR · huấn luyện sự cố kho', cards:[
+  {h:'Doanh nghiệp logistics theo 5 bước VR',t:'B1 nhân viên kho đeo kính VR, cầm {tay cầm}; B2 cảm biến ghi nhận quay đầu, bước đi, đưa tay về {bình chữa cháy ảo}; B3 máy tính xử lý trong kịch bản “{cháy kệ hàng}”; B4 cảnh kho, khói, {tiếng còi báo cháy} thay đổi theo thao tác; B5 nhân viên thấy như xử lý {sự cố thật}, luyện được {phản xạ}.'}], x:[]},
+ {id:'k6-v3', sec:'vd', title:'AR · ướm thử nội thất', cards:[
+  {h:'Cửa hàng nội thất theo 5 đặc điểm AR',t:'Khách mở ứng dụng, hướng {camera} vào phòng khách (phương tiện điện tử); vẫn thấy {căn phòng thật} (thế giới thật); mô hình 3D {ghế sofa} hiện trên sàn thật (bổ sung nội dung ảo); đi vòng quanh, ghế đổi {kích thước và góc nhìn} (vị trí, góc nhìn); chạm để {xoay}, kéo, đổi màu (tương tác). Lợi ích: hình dung trước khi mua, giảm {đổi trả}.'}], x:[]}
+]}
+];
+
+/* gán id cho thẻ, gom bài tổng ôn */
+const SUNITS = [
+{id:'s0', color:'#0f9d8a', title:'Thẻ công ty · Vinamilk và Viettel Post', lessons:[
+ {id:'s0-1', title:'Vinamilk · Tên, năm, doanh thu', cards:[
+  {h:'Vinamilk là ai',t:'Vinamilk là {Công ty CP Sữa Việt Nam}, thành lập năm {1976}, doanh nghiệp sữa hàng đầu Việt Nam; doanh thu năm 2025 khoảng {63.700 tỷ đồng}, cao nhất từ trước đến nay.'}], x:[]},
+ {id:'s0-2', title:'Vinamilk · Trang trại, nhà máy, sản phẩm', cards:[
+  {h:'Quy mô sản xuất',t:'Vinamilk có {15 trang trại} bò sữa, {16 nhà máy}, hơn {300 sản phẩm}, xuất khẩu khoảng {65 nước}. Nhà máy lớn nhất là {nhà máy Mega} ở {Bình Dương}, công suất {800 triệu lít} sữa mỗi năm.'}], x:[]},
+ {id:'s0-3', title:'Vinamilk · Kho thông minh Mega', cards:[
+  {h:'Kho thông minh tại nhà máy Mega',t:'Kho thông minh chứa khoảng {27.000 pallet}, cao {35 m}, {17 tầng kệ}, {20 cửa} xuất nhập, dùng {robot tự hành LGV} và phần mềm quản lý kho nối với hệ thống {SAP}.'}], x:[]},
+ {id:'s0-4', title:'Vinamilk · Nhà cung cấp, phân phối', cards:[
+  {h:'Hai đầu chuỗi',t:'Nhà cung cấp: bột sữa của {Fonterra} ({New Zealand}); bao bì giấy của {Tetra Pak}; sữa tươi từ {trang trại} của công ty và {nông hộ}. Phân phối: khoảng {220 nhà phân phối}, hơn {250.000 điểm bán} lẻ, các siêu thị như {Co.opmart}.'}],
+  x:[{t:'match',q:'Nối con số với ý nghĩa (dãy 76 – 15 – 16 – 300 – 800 – 27 – 250)',pairs:[['1976','Năm thành lập'],['15 và 16','Trang trại và nhà máy'],['800 triệu lít','Công suất nhà máy Mega/năm'],['27.000 pallet','Sức chứa kho thông minh'],['250.000','Điểm bán lẻ']]}]},
+ {id:'s0-5', title:'Vinamilk · Sơ đồ 3 khối chuỗi cung ứng', cards:[
+  {h:'Sơ đồ chuỗi cung ứng Vinamilk',t:'(1) {Mạng lưới cung ứng}: 15 trang trại, Fonterra, Tetra Pak; (2) {doanh nghiệp tích hợp}: Vinamilk, 16 nhà máy, nhà máy Mega, kho 27.000 pallet; (3) {mạng lưới phân phối}: 220 nhà phân phối, hơn 250.000 điểm bán, {người tiêu dùng}. {Hàng hóa} đi từ (1) sang (3); {thông tin đơn hàng} và {tiền} đi ngược lại.'},
+  {h:'Phương tiện nối các khâu',t:'Vận chuyển nối các khâu bằng {tàu biển} (bột sữa nhập khẩu), {xe bồn lạnh} (sữa tươi), {xe tải} (thành phẩm).'}],
+  x:[{t:'sort',q:'Xếp vào đúng khối của chuỗi Vinamilk',buckets:['(1) Cung ứng','(2) Tích hợp','(3) Phân phối'],items:[['15 trang trại bò sữa',0],['Fonterra',0],['Tetra Pak',0],['Nhà máy Mega',1],['Kho 27.000 pallet',1],['220 nhà phân phối',2],['250.000 điểm bán',2],['Người tiêu dùng',2]]}]},
+ {id:'s0-6', title:'Viettel Post · Là ai, kết quả 2025', cards:[
+  {h:'Viettel Post',t:'Viettel Post là {Tổng Công ty CP Bưu chính Viettel}, thuộc {Tập đoàn Viettel}; làm chuyển phát, kho vận, logistics. Năm 2025 doanh thu khoảng {20.700 tỷ đồng}, lãi sau thuế khoảng {405 tỷ đồng}, tức lãi chỉ khoảng {2%} doanh thu.'}], x:[]},
+ {id:'s0-7', title:'Viettel Post · Bảng giá', cards:[
+  {h:'Bảng giá (16 rưỡi – 28 – 31 – 38 – 10%)',t:'Gói tiết kiệm nội tỉnh {16.500 đ}, đồng giá đến {3 kg}; liên tỉnh gói đến 250 g: tuyến gần {28.000 đ}, tuyến xa nhất {31.000 đ}; gói 3 kg liên tỉnh tuyến gần {45.000 đ}; hỏa tốc nội tỉnh {38.000 đ} cho 2 kg đầu; phụ phí xăng dầu {10%} cước.'}],
+  x:[{t:'match',q:'Nối gói cước với giá',pairs:[['Tiết kiệm nội tỉnh','16.500 đ'],['Liên tỉnh tuyến gần (250 g)','28.000 đ'],['Liên tỉnh tuyến xa nhất','31.000 đ'],['Hỏa tốc nội tỉnh','38.000 đ'],['Gói 3 kg liên tỉnh','45.000 đ']]}]}
+]},
+{id:'s1', color:'#ff6b3d', title:'Câu 1 · Các hình thức trì hoãn', lessons:[
+ {id:'s1-1', sec:'lt', title:'Trì hoãn là gì', cards:[
+  {h:'Khái niệm trì hoãn',t:'Trì hoãn là chủ động {lùi một số công việc} (hoàn thiện sản phẩm, giao hàng) đến khi khách hàng {cam kết mua}, để giảm rủi ro do {dự báo sai}. Đây là kỹ thuật quan trọng của {chuỗi cung ứng phản hồi}.'}], x:[]},
+ {id:'s1-2', sec:'lt', title:'Trì hoãn sản xuất', cards:[
+  {h:'Trì hoãn sản xuất (định hình sản phẩm)',t:'Sản xuất sẵn {sản phẩm cơ bản} với số lượng lớn để có {lợi thế quy mô}; các {khâu cuối} (màu sắc, phụ kiện, đóng gói, dán nhãn) chờ {có đơn} mới làm. Lợi ích: giảm số {chủng loại} phải dự trữ, giảm tồn kho, vẫn đáp ứng {yêu cầu riêng} của khách.'}], x:[]},
+ {id:'s1-3', sec:'lt', title:'Trì hoãn địa lý', cards:[
+  {h:'Trì hoãn địa lý (giao vận)',t:'Giữ thành phẩm tại một vài {kho trung tâm}, có đơn mới {chuyển đi} và giao thật nhanh. Lợi ích: không phải {rải tồn kho} khắp nơi, vẫn sản xuất theo {quy mô lớn}. Hai hình thức có thể {kết hợp}; lựa chọn tùy {khối lượng}, {giá trị hàng}, {thời gian giao}.'}],
+  x:[{t:'sort',q:'Thuộc hình thức trì hoãn nào?',buckets:['Trì hoãn sản xuất','Trì hoãn địa lý'],items:[['Dán nhãn, đóng gói khi có đơn',0],['Giảm số chủng loại phải dự trữ',0],['Giữ hàng ở vài kho trung tâm',1],['Không rải tồn kho khắp nơi',1],['Tiệm sơn chỉ trữ sơn gốc',0]]}]},
+ {id:'s1-v1', sec:'vd', title:'Vinamilk · trì hoãn sản xuất', cards:[
+  {h:'Trì hoãn sản xuất tại Vinamilk',t:'Nhà máy Mega sản xuất {sữa nền} công suất lớn ({800 triệu lít}/năm). Khâu {đóng lốc}, đóng {hộp quà Tết}, dán {nhãn phụ} tiếng nước ngoài cho hàng xuất khẩu sang khoảng {65 nước} chỉ làm khi đã có {đơn} của nhà phân phối hoặc nhà nhập khẩu; không phải trữ sẵn từng loại {bao bì} cho từng thị trường.'}], x:[]},
+ {id:'s1-v2', sec:'vd', title:'Vinamilk · trì hoãn địa lý', cards:[
+  {h:'Trì hoãn địa lý tại Vinamilk',t:'Thành phẩm tập trung tại kho thông minh khoảng {27.000 pallet} ở nhà máy Mega. Chỉ khi {220 nhà phân phối} đặt hàng, hàng mới xuất qua {20 cửa kho} đi các tỉnh; không phải chia sẵn cho hơn {250.000 điểm bán}, giảm tồn kho và giảm {hàng cận hạn}.'}], x:[]},
+ {id:'s1-v3', sec:'vd', title:'Ví dụ ngoài ngành, nhận xét', cards:[
+  {h:'Ví dụ dễ nhớ và nhận xét',t:'Ngoài ngành sữa: {tiệm sơn} chỉ trữ sơn gốc, khách chọn màu mới pha; hãng máy tính {Dell} có đơn mới lắp ráp. Nhận xét: trì hoãn giúp Vinamilk vừa giữ {lợi thế quy mô}, vừa {giảm tồn kho}; điều kiện là thông tin đơn hàng phải {nhanh và chính xác}.'}], x:[]}
+]},
+{id:'s2', color:'#1cb0f6', title:'Câu 2 · Lợi ích kinh tế và dịch vụ của kho', lessons:[
+ {id:'s2-1', sec:'lt', title:'4 lợi ích kinh tế · tên', cards:[
+  {h:'Lợi ích kinh tế',t:'Kho có lợi ích kinh tế khi làm giảm {tổng chi phí} của hệ thống. Bốn lợi ích: (1) {ghép hàng và tách hàng}; (2) {phân loại hàng}; (3) {dự trữ theo mùa}; (4) {hậu cần đảo chiều}.'}], x:[]},
+ {id:'s2-2', sec:'lt', title:'Ghép, tách và phân loại', cards:[
+  {h:'Ghép, tách, phân loại',t:'Ghép là {gom hàng} từ nhiều nguồn thành {một chuyến lớn} để hưởng cước thấp; tách là nhận {một lô lớn} rồi chia ra giao cho {nhiều khách}. Phân loại hàng là {sắp xếp lại} thành phần lô hàng theo đúng yêu cầu của {từng khách}, từng cửa hàng.'}], x:[]},
+ {id:'s2-3', sec:'lt', title:'Dự trữ theo mùa, hậu cần đảo chiều', cards:[
+  {h:'Dự trữ theo mùa, hậu cần đảo chiều',t:'Dự trữ theo mùa: sản xuất {đều quanh năm} nhưng bán {theo mùa} (hoặc ngược lại), kho làm {đệm} giữa cung và cầu. Hậu cần đảo chiều: {thu hồi} hàng trả lại, hàng hỏng, bao bì, pallet để {sửa chữa}, {tái chế} hoặc loại bỏ.'}], x:[]},
+ {id:'s2-4', sec:'lt', title:'3 lợi ích dịch vụ', cards:[
+  {h:'Lợi ích dịch vụ',t:'Kho giúp tăng {doanh thu} nhờ phục vụ khách tốt hơn. (1) {Hàng dự trữ giao ngay}: đặt sẵn hàng {gần thị trường} trước mùa cao điểm; (2) {hàng trọn bộ}: giữ đủ nhiều chủng loại để khách {đặt một lần} là đủ; (3) {dịch vụ giá trị gia tăng}: dán nhãn, đóng gói đặc biệt, đóng bộ, giao tận cửa hàng, xử lý hàng trả lại.'}],
+  x:[{t:'sort',q:'Lợi ích kinh tế hay lợi ích dịch vụ?',buckets:['Kinh tế (giảm chi phí)','Dịch vụ (tăng doanh thu)'],items:[['Ghép hàng và tách hàng',0],['Phân loại hàng',0],['Dự trữ theo mùa',0],['Hậu cần đảo chiều',0],['Hàng dự trữ giao ngay',1],['Hàng trọn bộ',1],['Dịch vụ giá trị gia tăng',1]]}]},
+ {id:'s2-v1', sec:'vd', title:'Kho Mega · lợi ích kinh tế', cards:[
+  {h:'Ghép tách, phân loại tại kho Vinamilk',t:'Thành phẩm từ các dây chuyền gom về một kho, ghép thành {chuyến đầy xe} đi từng nhà phân phối; lô lớn tách thành đơn theo từng khách. Phân loại: một xe chở {nhiều loại} (sữa tươi, sữa chua uống, sữa đặc) theo đúng cơ cấu đơn, chọn từ hơn {300 sản phẩm}.'},
+  {h:'Dự trữ theo mùa, hậu cần đảo chiều tại Vinamilk',t:'Nhà máy chạy đều; kho tích hàng trước {Tết} và {mùa tựu trường}. Hậu cần đảo chiều: thu hồi {pallet rỗng}, hàng {móp méo}, hàng {cận hạn} từ nhà phân phối về để phân loại, xử lý.'}], x:[]},
+ {id:'s2-v2', sec:'vd', title:'Kho Mega · lợi ích dịch vụ', cards:[
+  {h:'Lợi ích dịch vụ tại kho Vinamilk',t:'Giao ngay: trước Tết chuẩn bị sẵn mặt hàng bán chạy, đặt là xuất ngay qua {20 cửa kho}, không để điểm bán {hết hàng}. Trọn bộ: kho giữ đủ hơn 300 sản phẩm, nhà phân phối chỉ cần {một đơn}, {một chuyến xe}. Giá trị gia tăng: đóng lốc, hộp quà Tết, {tem khuyến mãi}, nhãn phụ xuất khẩu; mỗi pallet có {mã} truy xuất lô và hạn dùng.'}], x:[]},
+ {id:'s2-v3', sec:'vd', title:'Nhận xét', cards:[
+  {h:'Nhận xét',t:'Lợi ích kinh tế giúp Vinamilk {giảm chi phí} (chủ yếu vận chuyển và tồn kho); lợi ích dịch vụ giúp {tăng doanh thu} vì hàng luôn có sẵn, đủ loại, đúng yêu cầu. Kho tự động còn giảm {hư hỏng} và {nhầm lẫn}.'}], x:[]}
+]},
+{id:'s3', color:'#8a5cf6', title:'Câu 3 · Yếu tố lập kế hoạch hiệu quả chuỗi cung ứng', lessons:[
+ {id:'s3-1', sec:'lt', title:'Yếu tố 1 · Nhìn thấu chuỗi', cards:[
+  {h:'Khả năng nhìn thấu chuỗi cung ứng',t:'Theo dõi được {vị trí}, {trạng thái} của hàng tồn kho và các nguồn lực trong {toàn chuỗi}, và dùng thông tin đó để {xử lý sớm} các vấn đề.'}], x:[]},
+ {id:'s3-2', sec:'lt', title:'Yếu tố 2 · Sử dụng đồng thời nguồn lực', cards:[
+  {h:'Sử dụng đồng thời các nguồn lực',t:'Xem xét {cùng một lúc} nhu cầu khách hàng với các {giới hạn} về nguyên vật liệu, sản xuất, lưu kho, vận tải; không tính {lần lượt từng khâu}.'}], x:[]},
+ {id:'s3-3', sec:'lt', title:'Yếu tố 3 · Tối ưu hóa nguồn lực', cards:[
+  {h:'Tối ưu hóa nguồn lực',t:'Nhà máy, kho, phương tiện vận tải chiếm {phần lớn tài sản}, nên phải khai thác tối ưu trên {toàn chuỗi} chứ không tối ưu {riêng từng bộ phận}.'}],
+  x:[{t:'match',q:'Nối yếu tố với ý cốt lõi',pairs:[['Nhìn thấu chuỗi','Thấy vị trí, trạng thái tồn kho'],['Sử dụng đồng thời nguồn lực','Xét cùng lúc, không lần lượt từng khâu'],['Tối ưu hóa nguồn lực','Tối ưu toàn chuỗi, không riêng bộ phận']]}]},
+ {id:'s3-v1', sec:'vd', title:'Vinamilk · Nhìn thấu chuỗi', cards:[
+  {h:'Nhìn thấu chuỗi tại Vinamilk',t:'Vinamilk dùng hệ thống quản trị {SAP} nối với {phần mềm quản lý kho}. Tồn kho được theo dõi theo {thời gian thực} từ kho 27.000 pallet đến 220 nhà phân phối, biết ngay mặt hàng nào {sắp hết}, lô nào {sắp hết hạn}.'}], x:[]},
+ {id:'s3-v2', sec:'vd', title:'Vinamilk · Đồng thời và tối ưu', cards:[
+  {h:'Sử dụng đồng thời nguồn lực cho Tết',t:'Khi lập kế hoạch Tết phải cân cùng lúc: {nhu cầu thị trường}; lượng {sữa tươi} mỗi ngày từ 15 trang trại (không để lâu được); thời gian nhập bột sữa {Fonterra} và bao bì Tetra Pak; công suất {16 nhà máy}; {sức chứa kho} và số xe.'},
+  {h:'Tối ưu hóa nguồn lực',t:'Nhà máy Mega chạy {lô lớn} để hạ giá thành; kho cao 35 m, 17 tầng kệ để tận dụng {chiều cao}; {robot} thay người bốc xếp. Đổi lại lô lớn làm tăng tồn kho nên phải cân với {hạn dùng} của sữa.'}], x:[]},
+ {id:'s3-v3', sec:'vd', title:'Nhận xét', cards:[
+  {h:'Nhận xét',t:'Ba yếu tố gắn với nhau: phải {thấy được} thì mới {phối hợp được}, phối hợp được thì mới {tối ưu được}. Nhờ vậy Vinamilk giữ hàng đầy đủ ở hơn 250.000 điểm bán mà không {tồn kho quá nhiều}.'}], x:[]}
+]},
+{id:'s4', color:'#58a700', title:'Câu 4 · Kinh tế nhờ quy mô và nhờ khoảng cách', lessons:[
+ {id:'s4-1', sec:'lt', title:'Kinh tế nhờ quy mô', cards:[
+  {h:'Kinh tế nhờ quy mô',t:'Quy mô lô hàng càng lớn thì chi phí vận chuyển trên {một đơn vị khối lượng} càng giảm, vì {chi phí cố định} của một chuyến (điều xe, lái xe, thủ tục, chờ bốc dỡ) không đổi, được chia cho {nhiều hàng} hơn. Cách làm: {gom hàng nhỏ} thành lô lớn, {đi đầy xe}, dùng phương tiện {tải trọng lớn}.'}], x:[]},
+ {id:'s4-2', sec:'lt', title:'Kinh tế nhờ khoảng cách', cards:[
+  {h:'Kinh tế nhờ khoảng cách (nguyên tắc giảm dần)',t:'Quãng đường càng dài thì chi phí trên một đơn vị hàng cho {mỗi km} càng giảm; ví dụ giáo trình: một chuyến {800 km} rẻ hơn hai chuyến {400 km}, vì chi phí cố định ở {hai đầu} (bốc, dỡ) chia cho quãng đường dài hơn. Cách làm: {đi thẳng một mạch}, giảm số lần {chuyển tải}.'}], x:[]},
+ {id:'s4-3', sec:'lt', title:'Mục tiêu chung', cards:[
+  {h:'Mục tiêu',t:'Mục tiêu: tối đa hóa {lượng hàng} và {quãng đường} của mỗi chuyến, trong khi vẫn đáp ứng {yêu cầu dịch vụ} của khách hàng.'}],
+  x:[{t:'sort',q:'Thuộc nguyên tắc nào?',buckets:['Nhờ quy mô','Nhờ khoảng cách'],items:[['Lô càng lớn, phí/đơn vị khối lượng càng giảm',0],['Gom hàng nhỏ, đi đầy xe',0],['Một chuyến 800 km rẻ hơn hai chuyến 400 km',1],['Đi thẳng một mạch, giảm chuyển tải',1]]}]},
+ {id:'s4-v1', sec:'vd', title:'Vinamilk · khâu cung ứng', cards:[
+  {h:'Bột sữa Fonterra',t:'Quy mô: nhập theo {lô lớn} bằng {tàu container}, một tàu chở hàng nghìn container nên cước trên mỗi tấn rất thấp. Khoảng cách: hàng nghìn km đi {đường biển} một mạch; năm 2025 đường biển chỉ khoảng {5%} khối lượng nhưng hơn {50%} lượng luân chuyển.'},
+  {h:'Sữa tươi từ 15 trang trại',t:'Quy mô: gom sữa cả trang trại vào {xe bồn lạnh} dung tích lớn, không chở từng can nhỏ. Khoảng cách: đặt {nhà máy gần} vùng trang trại để quãng ngắn này tốn ít nhất.'}], x:[]},
+ {id:'s4-v2', sec:'vd', title:'Vinamilk · khâu phân phối', cards:[
+  {h:'Từ nhà máy Mega đến 220 nhà phân phối',t:'Quy mô: gom đơn thành chuyến {đầy xe tải}, đầy container; kho 27.000 pallet là nơi {gom hàng}. Khoảng cách: hàng đi miền Trung, miền Bắc {chạy thẳng} một chuyến dài đến {kho khu vực} rồi mới chia chuyến ngắn.'}], x:[]},
+ {id:'s4-v3', sec:'vd', title:'Chặng cuối · Viettel Post', cards:[
+  {h:'Giả sử giao qua Viettel Post',t:'Quy mô: gói 250 g liên tỉnh {28.000 đ}, gói 3 kg chỉ {45.000 đ}: nặng gấp {12 lần} mà cước chưa gấp đôi. Khoảng cách: nội tỉnh {16.500 đ}, tuyến xa nhất {31.000 đ}: đi xa gấp hàng chục lần mà cước {chưa gấp đôi}.'},
+  {h:'Nhận xét',t:'Vinamilk tận dụng cả hai: sản xuất {tập trung}, gom tại kho lớn, chở chuyến đầy, chạy thẳng tuyến dài, chỉ {chia nhỏ ở chặng cuối}. Giới hạn: sữa có {hạn dùng}, khách cần giao đều nên không thể chờ quá lâu để gom chuyến.'}], x:[]}
+]},
+{id:'s5', color:'#e2a100', title:'Câu 5 · Mô hình phản hồi và mô hình dự báo', lessons:[
+ {id:'s5-1', sec:'lt', title:'Trình tự hai mô hình', cards:[
+  {h:'Trình tự',t:'Mô hình dự báo xuất phát từ {dự đoán nhu cầu}: dự báo → mua nguyên vật liệu → sản xuất → {lưu kho} → bán hàng → giao hàng. Mô hình phản hồi xuất phát từ {đơn hàng thật}: {bán hàng} → mua nguyên vật liệu → sản xuất → giao hàng.'}],
+  x:[{t:'order',q:'Sắp xếp trình tự mô hình dự báo',items:['Dự báo','Mua nguyên vật liệu','Sản xuất','Lưu kho','Bán hàng','Giao hàng']}]},
+ {id:'s5-2', sec:'lt', title:'Mô hình dự báo · ưu, nhược', cards:[
+  {h:'Mô hình dự báo',t:'Ưu: thời gian {chờ hàng ngắn}; {đơn giản}, dễ thực hiện; {kinh tế nhờ quy mô} và {đường cong kinh nghiệm}. Nhược: {tồn kho lớn}; chu kỳ sản xuất dài, chi phí dự trữ cao; {vòng quay vốn chậm}; kém linh hoạt. Phù hợp: hàng {tiêu chuẩn}, nhu cầu {ổn định}, khách cần mua ngay.'}], x:[]},
+ {id:'s5-3', sec:'lt', title:'Mô hình phản hồi · ưu, nhược', cards:[
+  {h:'Mô hình phản hồi',t:'Ưu: {tồn kho} và chi phí tồn kho thấp; tăng {vòng quay vốn}; {phản ứng nhanh} với thị trường. Nhược: đòi hỏi tổ chức {linh hoạt}; phải quản lý tốt {hệ thống thông tin}, tiến độ, thời gian giao hàng. Phù hợp: hàng cần {tùy biến}, giá trị cao, {vòng đời ngắn}.'}],
+  x:[{t:'sort',q:'Thuộc mô hình nào?',buckets:['Dự báo','Phản hồi'],items:[['Thời gian chờ hàng ngắn',0],['Tồn kho lớn, vòng quay vốn chậm',0],['Hàng tiêu chuẩn, nhu cầu ổn định',0],['Tồn kho thấp, tăng vòng quay vốn',1],['Cần quản lý tốt hệ thống thông tin',1],['Hàng tùy biến, vòng đời ngắn',1]]}]},
+ {id:'s5-4', sec:'lt', title:'Khác biệt và xu hướng', cards:[
+  {h:'Vì sao phản hồi ngày càng phổ biến',t:'Khác nhau cơ bản nhất là {thời gian}: mô hình phản hồi dựa vào {trao đổi thông tin nhanh} và {cùng lập kế hoạch} để giảm phụ thuộc dự báo. Phản hồi phổ biến vì {công nghệ thông tin} làm thông tin nhanh và rẻ; khách đòi hỏi {đa dạng}, giao nhanh; doanh nghiệp muốn {giảm tồn kho}. Thực tế phần lớn doanh nghiệp {kết hợp cả hai}.'}], x:[]},
+ {id:'s5-v1', sec:'vd', title:'Vinamilk · mô hình dự báo', cards:[
+  {h:'Sữa nước bán đại trà',t:'Vinamilk dự báo nhu cầu {theo mùa} (Tết, tựu trường), mua trước bột sữa Fonterra và bao bì Tetra Pak, nhà máy Mega chạy công suất lớn, thành phẩm vào {kho} rồi mới bán. Hợp lý vì sữa là hàng {tiêu dùng nhanh}, người mua không chờ được. Rủi ro: dự báo sai thì {tồn kho}, hàng cận hạn.'}], x:[]},
+ {id:'s5-v2', sec:'vd', title:'Vinamilk · mô hình phản hồi', cards:[
+  {h:'Hàng theo đơn',t:'Hàng {xuất khẩu} sang khoảng 65 nước và lô {quà Tết} đặt riêng chỉ đóng gói, dán nhãn khi có đơn; nhà phân phối đặt qua hệ thống, kho xuất theo {đơn thật}. Ví dụ kinh điển: {Dell} – khách đặt cấu hình rồi hãng mới lắp ráp.'},
+  {h:'Giảm nhược điểm, nhận xét',t:'Vinamilk nối {dữ liệu bán hàng} của nhà phân phối với {SAP} để dự báo sát hơn, và áp dụng {trì hoãn} ở khâu đóng gói. Vinamilk dùng mô hình {dự báo làm nền}, bổ sung {phản hồi} ở khâu cần linh hoạt.'}], x:[]}
+]},
+{id:'s6', color:'#e5487f', title:'Câu 6 · Thành phần tham gia vận chuyển', lessons:[
+ {id:'s6-1', sec:'lt', title:'Tên 6 thành phần, cách vẽ', cards:[
+  {h:'6 thành phần (Gửi – Chở – Nhận – Quản – Dân – Mạng)',t:'Sáu thành phần: {người gửi hàng}; {hãng vận tải và đại lý}; {người nhận hàng}; {Chính phủ}; {công chúng}; {mạng Internet}. Cách vẽ: ba ô giữa nối mũi tên hàng hóa (gửi → vận tải → nhận); Chính phủ {ở trên}; công chúng và Internet {ở dưới}; mũi tên {hai chiều} tới ba ô giữa.'}],
+  x:[{t:'multi',q:'Chọn đủ 6 thành phần tham gia vận chuyển',opts:['Người gửi hàng','Hãng vận tải và đại lý','Người nhận hàng','Chính phủ','Công chúng','Mạng Internet','Ngân hàng','Nhà cung cấp nguyên liệu'],a:[0,1,2,3,4,5]}]},
+ {id:'s6-2', sec:'lt', title:'Người gửi, hãng vận tải, người nhận', cards:[
+  {h:'Ba thành phần chính',t:'Người gửi: cần chuyển hàng trong thời gian cho phép; mục tiêu {tổng chi phí logistics thấp nhất} mà vẫn đạt mức dịch vụ. Hãng vận tải và đại lý: sở hữu, vận hành phương tiện; mục tiêu {tối đa doanh thu}, tối thiểu chi phí, {thu hồi vốn nhanh}. Người nhận: yêu cầu hàng đúng nơi, đúng lúc; mục tiêu {chất lượng dịch vụ tương xứng với giá}.'}], x:[]},
+ {id:'s6-3', sec:'lt', title:'Chính phủ, công chúng, Internet', cards:[
+  {h:'Ba thành phần còn lại',t:'Chính phủ: đầu tư, quản lý {hạ tầng giao thông}, ban hành luật; mục tiêu {phát triển kinh tế – xã hội}, hội nhập. Công chúng: quan tâm chi phí, {môi trường}, an toàn; tạo {dư luận xã hội}, gây sức ép. Internet: dịch vụ trực tuyến trong vận tải; nâng cao hiệu quả {kết nối} và vận chuyển.'}],
+  x:[{t:'match',q:'Nối thành phần với mục tiêu',pairs:[['Người gửi hàng','Tổng chi phí logistics thấp nhất'],['Hãng vận tải','Tối đa doanh thu, thu hồi vốn nhanh'],['Người nhận hàng','Dịch vụ tương xứng với giá'],['Chính phủ','Phát triển kinh tế – xã hội'],['Công chúng','Dư luận xã hội, gây sức ép'],['Internet','Nâng cao hiệu quả kết nối']]}]},
+ {id:'s6-v1', sec:'vd', title:'Chuyến sữa · gửi, chở, nhận', cards:[
+  {h:'Ba bên trực tiếp',t:'Người gửi: {Vinamilk}, xuất hàng từ kho Mega, muốn cước thấp, đến kịp {lịch khuyến mãi}. Hãng vận tải: với đơn trực tuyến giả sử là {Viettel Post}, muốn xe {chạy đầy}, có hàng chiều về. Người nhận: nhà phân phối, siêu thị {Co.opmart} hoặc người mua trực tuyến, muốn đúng loại, đủ số lượng, {hạn dùng dài}.'}], x:[]},
+ {id:'s6-v2', sec:'vd', title:'Chuyến sữa · Chính phủ, công chúng, Internet', cards:[
+  {h:'Ba bên gián tiếp',t:'Chính phủ: {Bộ Xây dựng}, chính quyền địa phương, cảnh sát giao thông: xây đường, quy định {tải trọng}, {giờ cấm xe tải}. Công chúng: quan tâm {ùn tắc}, khí thải, an toàn thực phẩm. Internet: hệ thống đặt hàng nối với {SAP}; ứng dụng Viettel Post {theo dõi đơn} theo thời gian thực.'},
+  {h:'Nhận xét',t:'Mục tiêu các bên có chỗ {xung đột}: người gửi muốn cước thấp, hãng vận tải muốn {cước cao}; doanh nghiệp muốn xe chạy mọi giờ, chính quyền và người dân muốn {hạn chế xe tải}. Quản trị vận chuyển là tìm {điểm cân bằng}.'}], x:[]}
+]},
+{id:'s7', color:'#4b6bfb', title:'Câu 7 · Các phương thức vận chuyển', lessons:[
+ {id:'s7-1', sec:'lt', title:'Đường bộ', cards:[
+  {h:'Đường bộ',t:'Đặc điểm: chi phí cố định {thấp}, biến đổi {cao}; {cơ động}, linh hoạt, {giao tận cửa}; hợp lô vừa và nhỏ, cự ly ngắn và trung bình. Việt Nam 2025: {2.275 triệu tấn}, khoảng {75%} khối lượng. Thuận lợi: mạng đường rộng, giao nhanh. Khó khăn: cước cao, phụ thuộc {giá xăng}, ùn tắc, {giờ cấm tải}.'}], x:[]},
+ {id:'s7-2', sec:'lt', title:'Đường thủy', cards:[
+  {h:'Đường thủy (nội địa và biển)',t:'Đặc điểm: {tổng chi phí thấp nhất}; chở hàng cồng kềnh, giá trị thấp, khối lượng rất lớn, tuyến dài; {chậm}, phụ thuộc thời tiết; phổ biến nhất trong {thương mại quốc tế}. Việt Nam 2025: thủy nội địa {598 triệu tấn} (~{20%}); đường biển {148 triệu tấn}, khoảng {5%} khối lượng nhưng hơn {50%} lượng luân chuyển.'}], x:[]},
+ {id:'s7-3', sec:'lt', title:'Đường sắt', cards:[
+  {h:'Đường sắt',t:'Đặc điểm: chi phí cố định {cao}, biến đổi {thấp}; cước thấp, chở nặng, đường dài; kém linh hoạt, tần suất thấp. Việt Nam 2025: chỉ {5,5 triệu tấn} (~{0,2%}); hạ tầng cũ, {khổ đường hẹp}. Thuận lợi: rẻ, ổn định, có {tàu liên vận} sang Trung Quốc. Khó khăn: ít tuyến, không nối trực tiếp {cảng} và khu công nghiệp.'}], x:[]},
+ {id:'s7-4', sec:'lt', title:'Hàng không và đường ống', cards:[
+  {h:'Đường hàng không',t:'{Nhanh nhất}, an toàn hàng hóa tốt; chi phí {cao nhất}, khối lượng hạn chế; hợp hàng {gọn nhẹ}, giá trị lớn, mau hỏng, cần gấp. Việt Nam 2025: chỉ {0,5 triệu tấn} (~0,02%); khó khăn: cước rất cao, sân bay {quá tải}.'},
+  {h:'Đường ống',t:'Chi phí cố định {rất cao}, biến đổi {thấp nhất}; chạy liên tục; chỉ chở {chất lỏng, chất khí}; tuyến cố định. Dùng chuyên cho {xăng dầu, khí đốt}; khó khăn: vốn đầu tư rất lớn, không linh hoạt.'}],
+  x:[{t:'match',q:'Nối phương thức với thị phần khối lượng 2025 (bộ 75 – thủy 20 – biển 5)',pairs:[['Đường bộ','~75%'],['Thủy nội địa','~20%'],['Đường biển','~5%'],['Đường sắt','~0,2%'],['Hàng không','~0,02%']]}]},
+ {id:'s7-5', sec:'lt', title:'Số liệu chung', cards:[
+  {h:'Tổng quan 2025',t:'Năm 2025 cả nước vận chuyển khoảng {3.028 triệu tấn} hàng, tăng {14,1%}. Vận tải Việt Nam {mất cân đối}, quá dựa vào {đường bộ}; hướng đi là {vận tải đa phương thức}: tuyến dài đi biển, sắt hoặc thủy, chặng cuối mới dùng đường bộ.'}], x:[]},
+ {id:'s7-v1', sec:'vd', title:'Vinamilk dùng các phương thức', cards:[
+  {h:'Đường biển và đường bộ',t:'Đường biển: nhập bột sữa {Fonterra} từ New Zealand và xuất khẩu khoảng 65 nước bằng {container}; rẻ nhưng lâu nên phải {đặt hàng sớm}. Đường bộ: {xe bồn lạnh} chở sữa tươi; xe tải chở thành phẩm đến 220 nhà phân phối; là phương thức {chính} vì cần giao tận cửa hàng.'},
+  {h:'Các phương thức còn lại',t:'Đường sắt, thủy nội địa: có thể dùng cho tuyến {Bắc – Nam} cước rẻ hơn, nhưng phải {trung chuyển}. Hàng không: chỉ hợp đơn {gấp} hoặc hàng mẫu. Đường ống: không dùng vận tải sữa, chỉ dùng {nội bộ nhà máy}.'}], x:[]}
+]},
+{id:'s8', color:'#ff9600', title:'Câu 8 · Định giá theo chi phí và theo giá trị dịch vụ', lessons:[
+ {id:'s8-1', sec:'lt', title:'Định giá dựa trên chi phí', cards:[
+  {h:'Dựa trên chi phí dịch vụ',t:'Giá = {chi phí cung cấp dịch vụ} + một {mức lợi nhuận}. Ví dụ slide: chở Hà Nội – Đài Loan tốn {200 USD}, lãi 10%, thu {220 USD}. Áp dụng khi hàng {giá trị thấp} hoặc thị trường {cạnh tranh cao}. Ưu: dễ tính, dễ cạnh tranh. Nhược: {lợi nhuận mỏng}, phải có sản lượng lớn.'}], x:[]},
+ {id:'s8-2', sec:'lt', title:'Định giá dựa trên giá trị', cards:[
+  {h:'Dựa trên giá trị dịch vụ',t:'Giá dựa trên mức {người gửi hàng đánh giá} giá trị dịch vụ, không dựa trên chi phí thật. Ví dụ: chở 1.000 kg {thiết bị điện tử} đắt hơn 1.000 kg {than}. Áp dụng khi hàng {giá trị cao} hoặc thị trường {cạnh tranh thấp}. Ưu: {lợi nhuận cao}. Nhược: khó xác định giá trị khách cảm nhận; khách bỏ đi nếu có {đối thủ rẻ hơn}.'}],
+  x:[{t:'sort',q:'Thuộc chiến lược định giá nào?',buckets:['Theo chi phí','Theo giá trị'],items:[['Chi phí 200 USD, lãi 10%, thu 220 USD',0],['Hàng giá trị thấp, cạnh tranh cao',0],['Lợi nhuận mỏng',0],['Điện tử đắt hơn than cùng khối lượng',1],['Hàng giá trị cao, cạnh tranh thấp',1],['Khó xác định giá trị khách cảm nhận',1]]}]},
+ {id:'s8-3', sec:'lt', title:'Sàn, trần và 7 yếu tố', cards:[
+  {h:'Kết hợp và 7 yếu tố',t:'Hai chiến lược là {sàn} và {trần} của giá: thấp hơn chi phí thì lỗ, cao hơn giá trị thì mất khách; hầu hết doanh nghiệp dùng {định giá kết hợp}. Bảy yếu tố ảnh hưởng: {khoảng cách}, {khối lượng}, {trọng khối}, {hình dạng}, điều kiện {bảo quản xếp dỡ}, {trách nhiệm pháp lý}, {nhân tố thị trường}.'}], x:[]},
+ {id:'s8-v1', sec:'vd', title:'Viettel Post · theo chi phí', cards:[
+  {h:'Gói chuyển phát tiết kiệm',t:'Nội tỉnh {16.500 đ}, liên tỉnh 28.000–31.000 đ, gói 3 kg 45.000 đ: giá tăng theo đúng thứ làm tăng chi phí là {quãng đường}, {khối lượng}; xăng tăng thì cộng {phụ phí 10%}. Bằng chứng giá sát chi phí: lãi khoảng {405 tỷ} trên doanh thu 20.700 tỷ, tức khoảng {2%}.'}], x:[]},
+ {id:'s8-v2', sec:'vd', title:'Viettel Post · theo giá trị', cards:[
+  {h:'Gói hỏa tốc',t:'Hỏa tốc nội tỉnh {38.000 đ} cho 2 kg, gấp khoảng {2,3 lần} gói tiết kiệm cho cùng gói hàng, trong khi chi phí chạy xe không gấp 2,3 lần; khách trả thêm cho giá trị “{giao gấp}”. Hàng giá trị cao còn trả {phí bảo hiểm} theo giá trị khai báo.'},
+  {h:'Nhận xét',t:'Viettel Post dùng định giá {kết hợp}: gói phổ thông theo chi phí để giữ {thị phần}, gói gấp theo giá trị để tăng {lợi nhuận}. Người gửi như Vinamilk giảm cước bằng cách {gom đơn}, đóng gói gọn, chỉ dùng hỏa tốc khi thật cần.'}], x:[]}
+]},
+{id:'s9', color:'#00a3a3', title:'Câu 9 · Hội nhập tạo dựng 3 giá trị', lessons:[
+ {id:'s9-1', sec:'lt', title:'Hội nhập là gì', cards:[
+  {h:'Hội nhập',t:'Hội nhập là sự {liên kết, hợp tác} giữa các doanh nghiệp trong chuỗi. Khách hàng có ít nhất {3 quan điểm} về giá trị: {giá trị kinh tế}, {giá trị thị trường}, {giá trị sự phù hợp}; muốn tạo {đồng thời} cả 3 thì các doanh nghiệp phải hội nhập.'}], x:[]},
+ {id:'s9-2', sec:'lt', title:'Công cụ, khách nhận được, chiến lược', cards:[
+  {h:'Giá trị kinh tế',t:'Giá trị kinh tế: công cụ {tính kinh tế nhờ quy mô}; khách nhận {chất lượng cao, giá thấp}; chiến lược {mua hàng, sản xuất}.'},
+  {h:'Giá trị thị trường',t:'Giá trị thị trường: công cụ {lợi thế kinh tế nhờ phạm vi} (đúng thời gian, địa điểm); khách nhận {tiện lợi} khi phân loại và lựa chọn; chiến lược {marketing, phân phối}.'},
+  {h:'Giá trị sự phù hợp',t:'Giá trị sự phù hợp: công cụ {dịch vụ giá trị gia tăng}, sự khác biệt; khách nhận {gói sản phẩm, dịch vụ khác biệt}; chiến lược {chuỗi cung ứng}.'}],
+  x:[{t:'sort',q:'Thuộc giá trị nào?',buckets:['Kinh tế','Thị trường','Sự phù hợp'],items:[['Kinh tế nhờ quy mô',0],['Chất lượng cao, giá thấp',0],['Lợi thế nhờ phạm vi',1],['Marketing, phân phối',1],['Dịch vụ giá trị gia tăng',2],['Chiến lược chuỗi cung ứng',2]]}]},
+ {id:'s9-v1', sec:'vd', title:'Ngành sữa · Vinamilk', cards:[
+  {h:'3 giá trị trong chuỗi Vinamilk',t:'Kinh tế: sản xuất tập trung (nhà máy Mega, kho tự động), mua lớn từ {nhà cung cấp chiến lược} → sữa đạt chuẩn {giá phổ thông}. Thị trường: hợp tác 220 nhà phân phối, siêu thị để có mặt ở hơn {250.000 điểm bán} → {mua ở đâu cũng có}. Sự phù hợp: hơn 300 sản phẩm theo {đối tượng}, bán trực tuyến, hộp quà → đúng {nhu cầu riêng}.'},
+  {h:'Nhận xét',t:'Một doanh nghiệp đơn lẻ không thể tạo đủ ba giá trị: {nhà máy} tạo giá rẻ, {nhà phân phối và siêu thị} tạo tiện lợi, {cả chuỗi} phối hợp mới tạo ra sự phù hợp. Đó là lý do phải hội nhập.'}], x:[]}
+]},
+{id:'s10', color:'#a05a2c', title:'Câu 10 · Các loại kho theo sở hữu', lessons:[
+ {id:'s10-1', sec:'lt', title:'Ba loại kho là gì', cards:[
+  {h:'Ba loại kho',t:'{Kho tư nhân}: do chính doanh nghiệp {sở hữu hàng hóa} đầu tư, vận hành. {Kho công cộng}: kho của {bên thứ ba}, cho {nhiều công ty} thuê theo nhu cầu. {Kho thuê theo hợp đồng}: kho của bên thứ ba, phục vụ khách {chọn lọc} theo {hợp đồng dài hạn}.'}], x:[]},
+ {id:'s10-2', sec:'lt', title:'Kho tư nhân · ưu, nhược', cards:[
+  {h:'Kho tư nhân',t:'Ưu: {kiểm soát cao}; chủ động, linh hoạt trong vận hành; {tận dụng nguồn lực}; {lợi ích vô hình} (hình ảnh). Nhược: {đầu tư ban đầu cao}; chi phí quản lý tăng; kém linh động khi {đổi quy mô}; rủi ro nếu lượng hàng thấp, không ổn định. Xu hướng: {giảm dần}.'}], x:[]},
+ {id:'s10-3', sec:'lt', title:'Kho công cộng và kho hợp đồng', cards:[
+  {h:'Kho công cộng',t:'Ưu: {đầu tư ban đầu thấp}; linh động về diện tích, số lượng kho; chi phí thấp hơn kho tư nhân; tài chính linh hoạt; {ghép được với khách khác}. Nhược: thiếu {dịch vụ chuyên sâu}; có thể {không còn chỗ}. Xu hướng: ngày càng phổ biến.'},
+  {h:'Kho thuê theo hợp đồng',t:'Ưu: tổng chi phí {thấp hơn kho công cộng}; {chuyên môn hóa}, nghiệp vụ cao; có {dịch vụ tích hợp} (vận tải...). Nhược: rủi ro {không gia hạn được hợp đồng}. Xu hướng: ngày càng phổ biến.'}],
+  x:[{t:'sort',q:'Đặc điểm của loại kho nào?',buckets:['Tư nhân','Công cộng','Hợp đồng'],items:[['Kiểm soát cao',0],['Đầu tư ban đầu cao',0],['Ghép được với khách khác',1],['Có thể không còn chỗ',1],['Có dịch vụ tích hợp',2],['Rủi ro không gia hạn hợp đồng',2]]}]},
+ {id:'s10-v1', sec:'vd', title:'Kho tư nhân · Mega', cards:[
+  {h:'Kho thông minh Mega',t:'Kho do Vinamilk {tự đầu tư}: khoảng 27.000 pallet, cao 35 m, 17 tầng kệ, robot LGV. Ưu: kiểm soát hoàn toàn {chất lượng, hạn dùng}; nối liền {dây chuyền sản xuất}. Nhược: vốn rất lớn, không dời hay thu nhỏ được. Hợp lý vì sản lượng {lớn và ổn định}.'}], x:[]},
+ {id:'s10-v2', sec:'vd', title:'Kho công cộng và kho hợp đồng', cards:[
+  {h:'Kho công cộng · ICD Tân Cảng Sóng Thần',t:'Bột sữa nhập khẩu và hàng xuất khẩu đi qua kho tại cảng cạn, ví dụ {ICD Tân Cảng Sóng Thần} ({50 ha}, khoảng {225.000 m²} kho, có {kho ngoại quan} và hải quan tại chỗ), nhiều chủ hàng cùng thuê (giả định minh họa). Ưu: không cần đầu tư. Nhược: dịch vụ theo chuẩn chung, cao điểm có thể {hết chỗ}.'},
+  {h:'Kho hợp đồng · Unilever và Linfox',t:'Ở tỉnh xa, nhà sản xuất thường thuê kho của công ty logistics theo {hợp đồng dài hạn}. Ví dụ có thật: {Unilever Việt Nam} thuê {Linfox} vận hành trung tâm phân phối {65.000 m²} tại Bình Dương. Nhận xét: chuỗi thường {kết hợp cả ba} loại kho.'}],
+  x:[{t:'match',q:'Nối ví dụ với loại kho',pairs:[['Kho thông minh nhà máy Mega','Kho tư nhân'],['ICD Tân Cảng Sóng Thần','Kho công cộng'],['Unilever thuê Linfox','Kho thuê theo hợp đồng']]}]}
+]}
+];
+
+/* câu 3 & câu 5: tách mỗi phong cách / mô hình thành Khái niệm – Ưu điểm – Nhược điểm + 1 bài ôn gộp */
+const GSPLIT = {u3: {1: ['dd', 'Phong cách độc đoán'], 2: ['gt', 'Phong cách gia trưởng'], 3: ['dc', 'Phong cách dân chủ'], 4: ['td', 'Phong cách tự do']},
+  u5: {1: ['gd', 'Mô hình gia đình'], 2: ['ep', 'Mô hình tháp Eiffel'], 3: ['tl', 'Mô hình tên lửa dẫn đường'], 4: ['la', 'Mô hình lò ấp trứng']}};
+for (const u of UNITS) {
+  const sp = GSPLIT[u.id]; if (!sp) continue;
+  const out = [];
+  u.lessons.forEach((l, li) => {
+    if (!sp[li]) { l.id = l.id || `${u.id}-${li}`; out.push(l); return; }
+    const [k, name] = sp[li], low = name[0].toLowerCase() + name.slice(1), b = `${u.id}-${k}`;
+    let lt, uu, nh;
+    if (u.id === 'u3') { lt = [l.cards[0]]; uu = [l.cards[1]]; nh = [l.cards[2]]; }
+    else { lt = l.cards.slice(0, 2); const [a, z] = l.cards[2].t.split(' Nhược điểm: '); uu = [{h: 'Ưu điểm', t: a}]; nh = [{h: 'Nhược điểm', t: `Nhược điểm của ${low}: ${z}`}]; }
+    const xs = l.x || [];
+    out.push({id: b + '-lt', grp: name, title: (u.id === 'u3' ? 'Khái niệm' : 'Đặc điểm'), cards: lt, x: xs.filter(x => x.t === 'multi')},
+      {id: b + '-uu', grp: name, title: 'Ưu điểm', cards: uu, x: []},
+      {id: b + '-nh', grp: name, title: 'Nhược điểm', cards: nh, x: []},
+      {id: b, grp: name, title: 'Ôn gộp ' + low, mix: [b + '-lt', b + '-uu', b + '-nh'], cards: [], x: xs.filter(x => x.t !== 'multi')});
+  });
+  u.lessons = out;
+}
+UNITS.forEach(u => u.subj = 'qtdvh'); KUNITS.forEach(u => u.subj = 'kds'); SUNITS.forEach(u => u.subj = 'scm');
+const ALLU = UNITS.concat(KUNITS, SUNITS);
+const LES = [];
+ALLU.forEach((u, ui) => {
+  u.pool = [...new Set(u.lessons.flatMap(l => l.cards.flatMap(c => kws(c.t))))];
+  u.lessons.forEach((l, li) => { l.id = l.id || `${u.id}-${li}`; l.cards.forEach((c, ci) => { c.id = `${l.id}.${ci}`; c.lid = l.id; }); l.unit = ui; LES.push(l); });
+  if (u.lessons.some(l => l.sec)) {
+    const f1 = {title: 'Tổng ôn lý thuyết · tự viết lại', final: true, sec: 'lt', id: u.id + '-f', unit: ui, cards: u.lessons.filter(l => l.sec === 'lt').flatMap(l => l.cards), x: []};
+    const f2 = {title: 'Tổng ôn ví dụ · tự viết lại', final: true, sec: 'vd', id: u.id + '-fv', unit: ui, cards: u.lessons.filter(l => l.sec === 'vd').flatMap(l => l.cards), x: []};
+    const lt = u.lessons.filter(l => l.sec === 'lt'), vd = u.lessons.filter(l => l.sec === 'vd');
+    u.lessons = [...lt, f1, ...vd, f2]; u.lessons.forEach(l => LES.includes(l) || LES.push(l));
+    LES.splice(0, LES.length, ...LES.filter(x => x.unit !== ui), ...u.lessons);
+  } else {
+  const fin = {title: 'Tổng ôn · tự viết lại cả câu', final: true, id: u.id + '-f', unit: ui, cards: u.lessons.flatMap(l => l.cards), x: []};
+  u.lessons.push(fin); LES.push(fin);
+  }
+});
+
+const KEY = 'qtdvh-theory-v1';
+let S = {};
+try { S = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
+S.best = S.best || {}; S.err = S.err || {}; S.xp = S.xp || 0; S.days = S.days || [];
+/* chuyển tiến độ từ bản gộp cũ sang các bài tách nhỏ (giữ nguyên điểm đã đạt) */
+if (!S.v2) {
+  const SPLIT = {'u2-3': ['u2-tq', 'u2-cd', 'u2-dt'], 'u2-4': ['u2-cq', 'u2-kq'], 'u2-5': ['u2-kt', 'u2-hh', 'u2-th'], 'u4-1': ['u4-nn', 'u4-tg'], 'u4-2': ['u4-gt', 'u4-pt'], 'u4-3': ['u4-tq', 'u4-tm'], 'u4-4': ['u4-gd', 'u4-vc']};
+  for (const [o, ns] of Object.entries(SPLIT)) if (S.best[o] !== undefined) ns.forEach(n => { if (S.best[n] === undefined) S.best[n] = S.best[o]; });
+  const err = {};
+  for (const [k, v] of Object.entries(S.err)) { const m = k.match(/^(u\d)\.(\d+)\.(\d+)$/); if (!m) { err[k] = v; continue; }
+    const old = m[1] + '-' + m[2]; const nk = SPLIT[old] ? SPLIT[old][+m[3]] + '.0' : old + '.' + m[3]; err[nk] = (err[nk] || 0) + v; }
+  S.err = err; S.v2 = 1; try { localStorage.setItem('qtdvh-theory-v1', JSON.stringify(S)); } catch (e) {}
+}
+if (!S.v3) {
+  /* câu 3, câu 5 tách nhỏ: điểm cũ của mỗi phong cách/mô hình chép sang các bài con */
+  for (const [u, sp] of Object.entries({u3: ['dd', 'gt', 'dc', 'td'], u5: ['gd', 'ep', 'tl', 'la']})) sp.forEach((k, i) => {
+    const o = `${u}-${i + 1}`, b = `${u}-${k}`;
+    if (S.best[o] !== undefined) [b + '-lt', b + '-uu', b + '-nh', b].forEach(n => { if (S.best[n] === undefined) S.best[n] = S.best[o]; });
+    const mv = (from, to) => { if (S.err[from]) { S.err[to] = (S.err[to] || 0) + S.err[from]; } };
+    if (u === 'u3') { mv(o + '.0', b + '-lt.0'); mv(o + '.1', b + '-uu.0'); mv(o + '.2', b + '-nh.0'); }
+    else { mv(o + '.0', b + '-lt.0'); mv(o + '.1', b + '-lt.1'); mv(o + '.2', b + '-uu.0'); mv(o + '.2', b + '-nh.0'); }
+    [0, 1, 2].forEach(c => delete S.err[o + '.' + c]);
+  });
+  S.v3 = 1; try { localStorage.setItem('qtdvh-theory-v1', JSON.stringify(S)); } catch (e) {}
+}
+function MERGE(r) {
+  const tl = S.t || 0, tr = r.t || 0;
+  for (const k in r.best || {}) if (S.best[k] === undefined || r.best[k] > S.best[k]) S.best[k] = r.best[k];
+  if (tr > tl) { S.err = r.err || {}; if (r.subj) S.subj = r.subj; }
+  S.xp = Math.max(S.xp || 0, r.xp || 0); S.days = [...new Set([...S.days, ...(r.days || [])])];
+  S.v2 = S.v2 || r.v2; S.v3 = S.v3 || r.v3; S.t = Math.max(tl, tr);
+}
+function AFTER() { if (!$('home').classList.contains('hide')) home(); }
+/* đồng bộ tiến độ qua tài khoản Claude: học máy nào cũng thấy */
+const CLOUD = (() => {
+  let ref = null, busy = false, again = false, tm = null;
+  const say = t => { const el = document.getElementById('sync'); if (el) el.textContent = t; };
+  const localSave = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+  const pull = async () => { const snap = await ref.get(); if (snap.exists) { let r = null; try { r = JSON.parse(snap.data().json || 'null'); } catch (e) {} if (r) MERGE(r); } };
+  const push = async () => {
+    if (!ref) return; if (busy) { again = true; return; } busy = true; say('☁ Đang lưu…');
+    try { await pull(); localSave(); await ref.set({json: JSON.stringify(S), t: Date.now()}); say('☁ Đã lưu'); }
+    catch (e) { say('⚠ Lưu tạm trên máy'); }
+    busy = false; if (again) { again = false; push(); }
+  };
+  say('☁ …');
+  (async () => {
+    try {
+      if (!window.claude || !window.claude.use) throw 0;
+      const [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
+      if (!db || !user) throw 0;
+      const id = await user.id(); if (!id) throw 0;
+      ref = db.doc(`data/users/${id}/progress`);
+      await Promise.race([pull(), new Promise((_, j) => setTimeout(() => j(new Error('timeout')), 10000))]);
+      localSave(); AFTER(); say('☁ Đã đồng bộ'); push();
+    } catch (e) { if (!ref) say('Chỉ lưu trên máy'); else say('⚠ Chưa tải được'); }
+  })();
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && tm) { clearTimeout(tm); tm = null; push(); } });
+  return {kick() { if (!ref) return; clearTimeout(tm); tm = setTimeout(() => { tm = null; push(); }, 2000); }, localSave};
+})();
+const save = () => { S.t = Date.now(); CLOUD.localSave(); CLOUD.kick(); };
+const dkey = d => d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+function streak() { let n = 0; const d = new Date(); const has = x => S.days.includes(dkey(x)); if (!has(d)) d.setDate(d.getDate() - 1); while (has(d)) { n++; d.setDate(d.getDate() - 1); } return n; }
+
+/* ---------- home ---------- */
+const PLAN = [['Ngày 1', 'Câu 1 + Câu 2', [0, 1]], ['Ngày 2', 'Câu 3 + Câu 4, ôn nhanh', [2, 3]], ['Ngày 3', 'Câu 5 + 5 bài tổng ôn', [4]]];
+function show(id) { ['home', 'play', 'end'].forEach(x => $(x).classList.toggle('hide', x !== id)); window.scrollTo(0, 0); }
+const passed = l => (S.best[l.id] || 0) >= 90;
+const SUBJS = {qtdvh: ['Quản trị đa văn hoá'], kds: ['Kinh doanh số', 'Kinh doanh số · 6 câu tự luận', 'Mỗi câu có 2 phần: Lý thuyết và Ví dụ. Ôn dần từng bài nhỏ, đạt từ 90% là qua; cuối mỗi phần có bài tổng ôn tự viết lại.'], scm: ['Quản trị chuỗi cung ứng', 'Chuỗi cung ứng · thẻ công ty + 10 câu tự luận', 'Thuộc thẻ Vinamilk và Viettel Post trước (số liệu dùng cho mọi câu), rồi học từng câu: phần Lý thuyết và phần Ví dụ riêng, đạt từ 90% là qua.']};
+let SUBJ = SUBJS[location.hash.slice(1)] ? location.hash.slice(1) : (SUBJS[S.subj] ? S.subj : 'qtdvh');
+const SU = () => ALLU.filter(u => u.subj === SUBJ);
+$('subj').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (!b) return; SUBJ = b.dataset.s; S.subj = SUBJ; save(); history.replaceState(null, '', '#' + SUBJ); home(); });
+function home() {
+  $('xp').textContent = S.xp; $('streak').textContent = streak();
+  $('subj').querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.s === SUBJ));
+  $('h1').textContent = 'Thuộc lý thuyết · ' + SUBJS[SUBJ][0];
+  if (SUBJ !== 'qtdvh') {
+    const ls = SU().flatMap(u => u.lessons), p = ls.filter(passed).length;
+    $('planH').textContent = SUBJS[SUBJ][1];
+    $('planP').textContent = SUBJS[SUBJ][2];
+    $('days').innerHTML = `<div class="day" style="grid-column:1/-1"><strong>Tiến độ môn</strong>${p}/${ls.length} bài đã qua<div class="bar"><i style="width:${p / ls.length * 100}%"></i></div></div>`;
+  } else {
+  $('planH').textContent = 'Lộ trình 3 ngày · 5 câu tự luận';
+  $('planP').textContent = 'Mỗi bài 5–10 phút. Đạt từ 90% là qua; bài “Tổng ôn” là tự nhớ lại cả câu như lúc viết bài thi.';
+  $('days').innerHTML = PLAN.map(([d, txt, us], i) => {
+    let ls = us.flatMap(u => UNITS[u].lessons); if (i === 2) ls = ls.concat(UNITS.map(u => u.lessons[u.lessons.length - 1]));
+    ls = [...new Set(ls)]; const p = ls.filter(passed).length;
+    return `<div class="day"><strong>${d}</strong>${txt}<br>${p}/${ls.length} bài<div class="bar"><i style="width:${p / ls.length * 100}%"></i></div></div>`;
+  }).join('');
+  }
+  const lesBtn = (u, l, li) => { const b = S.best[l.id];
+      return `<button class="les ${passed(l) ? 'pass' : ''} ${l.final ? 'final' : ''}" data-les="${l.id}"><span class="n" style="background:${u.color}">${passed(l) ? '✓' : l.final ? '★' : li + 1}</span><span>${esc(l.title)}<small>${b === undefined ? 'Chưa học' : passed(l) ? 'Đã qua · ' + b + '%' : 'Tốt nhất ' + b + '% · cần 90%'}</small></span></button>`; };
+  $('units').innerHTML = SU().map(u => { const ui = ALLU.indexOf(u);
+    const head = `<div class="uhead" style="background:${u.color}"><b>${esc(u.title)}<small>${u.lessons.filter(passed).length}/${u.lessons.length} bài đã qua</small></b><button data-read="${ui}">Đọc ${u.subj === 'qtdvh' ? 'lý thuyết' : 'cả câu'}</button></div>`;
+    if (!u.lessons.some(l => l.sec)) {
+      if (!u.lessons.some(l => l.grp)) return `<div class="unit">${head}<div class="lessons">${u.lessons.map((l, li) => lesBtn(u, l, li)).join('')}</div></div>`;
+      let html = '', cur;
+      u.lessons.forEach((l, li) => { const g = l.grp || (l.final ? 'Tổng ôn' : li ? 'Phân biệt, ôn tập chung' : 'Mở đầu');
+        if (g !== cur) { html += (cur !== undefined ? '</div>' : '') + `<p class="sec">${esc(g)}</p><div class="lessons">`; cur = g; }
+        html += lesBtn(u, l, li); });
+      return `<div class="unit">${head}${html}</div></div>`;
+    }
+    const part = (sec, name) => { const ls = u.lessons.filter(l => l.sec === sec); return `<p class="sec">${name}</p><div class="lessons">${ls.map((l, li) => lesBtn(u, l, li)).join('')}</div>`; };
+    return `<div class="unit">${head}${part('lt', 'Phần 1 · Lý thuyết')}${part('vd', 'Phần 2 · Ví dụ')}</div>`; }).join('');
+  show('home');
+}
+$('units').addEventListener('click', e => {
+  const l = e.target.closest('[data-les]'); if (l) return startLesson(LES.find(x => x.id === l.dataset.les));
+  const r = e.target.closest('[data-read]'); if (r) openRead([ALLU[+r.dataset.read]]);
+});
+function openRead(us) {
+  $('rdT').textContent = us.length > 1 ? (SUBJ === 'qtdvh' ? 'Toàn bộ lý thuyết phần II' : 'Toàn bộ ' + SUBJS[SUBJ][0]) : us[0].title;
+  $('rdB').innerHTML = us.map(u => (us.length > 1 ? `<h3 style="font-size:19px">${esc(u.title)}</h3>` : '') + u.lessons.filter(l => !l.final).map((l, i, arr) => (l.sec && (i === 0 || arr[i - 1].sec !== l.sec) ? `<p class="sec">${l.sec === 'lt' ? 'Lý thuyết' : 'Ví dụ'}</p>` : '') + l.cards.map(c => `<h3>${esc(c.h)}</h3><p>${hl(c.t)}</p>`).join('')).join('') + (u.ex ? `<p class="exm">${esc(u.ex)}</p>` : '')).join('');
+  $('read').classList.remove('hide');
+}
+$('rdX').onclick = () => $('read').classList.add('hide');
+$('qAll').onclick = () => openRead(SU());
+$('qReview').onclick = () => {
+  const cards = SU().flatMap(u => u.lessons.filter(l => !l.final).flatMap(l => l.cards.map(c => ({c, u}))));
+  const seen = cards.filter(o => S.best[o.c.lid] !== undefined);
+  const base = (seen.length >= 5 ? seen : cards);
+  const ranked = shuf(base).sort((a, b) => (S.err[b.c.id] || 0) - (S.err[a.c.id] || 0)).slice(0, 10);
+  const items = ranked.flatMap(({c, u}) => [rnd(2) ? genType(c, u) : genFill(c, u), genCloze(c)]).filter(Boolean);
+  run({id: 'review', title: 'Ôn nhanh đoạn hay sai', unit: ALLU.indexOf(SU()[0])}, items, []);
+};
+
+/* ---------- auto exercises from cards ---------- */
+function distract(u, card, n, like) {
+  const own = new Set(kws(card.t).map(norm));
+  let pool = u.pool.filter(k => !own.has(norm(k)));
+  if (like) { const w = like.split(' ').length; pool.sort((a, b) => Math.abs(a.split(' ').length - w) - Math.abs(b.split(' ').length - w) + (Math.random() - .5) * 2); pool = pool.slice(0, n * 3); }
+  return shuf(pool).slice(0, n);
+}
+function blankText(t, idx, rep) { let i = -1; return t.replace(/\{([^}]+)\}/g, (m, k) => { i++; return i === idx ? rep : k; }); }
+function genFill(c, u) { const K = kws(c.t); if (!K.length) return null; const i = rnd(K.length); const d = distract(u, c, 3, K[i]); if (d.length < 3) return null;
+  return {t: 'fill', card: c.id, s: blankText(c.t, i, '___'), opts: [K[i], ...d], a: 0}; }
+function genType(c, u) { const K = kws(c.t); if (!K.length) return null; const i = rnd(K.length);
+  return {t: 'type', card: c.id, s: blankText(c.t, i, '___'), a: [K[i]]}; }
+function genSpot(c, u) { const K = kws(c.t); if (K.length < 2) return null; const i = rnd(K.length); const d = distract(u, c, 1, K[i])[0]; if (!d) return null;
+  const txt = blankText(c.t, i, '\u2063' + d + '\u2063'); let ch = txt.split(/(?<=[,;:.])\s+/);
+  ch = ch.flatMap(x => { const w = x.split(' '); return w.length > 9 ? [w.slice(0, Math.ceil(w.length / 2)).join(' '), w.slice(Math.ceil(w.length / 2)).join(' ')] : [x]; });
+  const wrong = ch.findIndex(x => x.includes('\u2063')); if (wrong < 0) return null;
+  return {t: 'spot', card: c.id, chunks: ch.map(x => x.replace(/\u2063/g, '')), wrong, fix: K[i], orig: d}; }
+function genTF(c, u) { const segs = c.t.split(/(?<=[;.])\s+/).filter(s => /\{/.test(s)); if (!segs.length) return null; const s = segs[rnd(segs.length)]; const K = kws(s); const truth = rnd(2) === 0;
+  if (truth) return {t: 'tf', card: c.id, s: plain(s), a: true, why: 'Đúng nguyên văn lý thuyết.'};
+  const i = rnd(K.length); const d = distract(u, c, 1, K[i])[0]; if (!d) return null;
+  return {t: 'tf', card: c.id, s: blankText(s, i, d), a: false, why: `Sai ở “${d}” – đúng phải là “${K[i]}”.`}; }
+function genBuild(c, u) {
+  if (plain(c.t).split(' ').length > 60) return null;
+  let ch = c.t.split(/(?<=[,;:.])\s+/).flatMap(seg => seg.split(/\s+(?=\{)/));
+  ch = ch.reduce((o, x) => { if (o.length && plain(o[o.length - 1]).split(' ').length < 2) o[o.length - 1] += ' ' + x; else o.push(x); return o; }, []);
+  const ans = ch.map(plain); if (ans.length < 3) return null;
+  const trap = [];
+  for (const j of shuf(ch.map((_, i) => i))) { if (trap.length >= 2) break; const K = kws(ch[j]); if (!K.length) continue; const k = K[0]; const d = distract(u, c, 1, k)[0]; if (!d) continue;
+    const tc = plain(ch[j].replace('{' + k + '}', d)); if (!ans.includes(tc) && !trap.includes(tc)) trap.push(tc); }
+  return {t: 'build', card: c.id, lead: c.h, ans, extra: trap};
+}
+function genCloze(c) { return kws(c.t).length ? {t: 'cloze', card: c.id, h: c.h, text: c.t} : null; }
+
+function buildLesson(l) {
+  const u = ALLU[l.unit]; const items = [];
+  if (l.final) {
+    return {learn: [], items: l.cards.map(genCloze).filter(Boolean)};
+  }
+  if (l.mix) {
+    const cs = l.mix.flatMap(id => LES.find(x => x.id === id).cards);
+    const its = [];
+    cs.forEach((c, i) => { its.push([genFill, genSpot, genTF][i % 3](c, u) || genFill(c, u)); its.push(genType(c, u)); });
+    return {learn: [], items: [...shuf(its.filter(Boolean)), ...l.x.map(x => Object.assign({}, x))]};
+  }
+  const rec = [], con = [], rcl = [];
+  l.cards.forEach(c => { rec.push(genFill(c, u), genSpot(c, u)); con.push(genBuild(c, u) || genType(c, u)); rcl.push(genType(c, u)); if (l.cards.length === 1) { rec.push(genFill(c, u), genTF(c, u), genSpot(c, u)); rcl.push(genType(c, u)); } });
+  if (l.cards.length) rec.push(genTF(l.cards[rnd(l.cards.length)], u));
+  else { const all = shuf(u.lessons.filter(x => !x.final).flatMap(x => x.cards)).slice(0, 4); all.forEach((c, i) => rec.push(i % 2 ? genTF(c, u) : genFill(c, u))); }
+  const extra = l.x.map(x => Object.assign({}, x));
+  return {learn: l.cards, items: [...shuf(rec.filter(Boolean)), ...extra, ...con.filter(Boolean), ...rcl.filter(Boolean), ...l.cards.map(genCloze).filter(Boolean)]};
+}
+
+/* ---------- engine ---------- */
+const KIND = {learn:'Đọc kỹ thẻ lý thuyết',mcq:'Chọn đáp án đúng',tf:'Đúng hay sai?',fill:'Chọn từ khoá đúng',type:'Gõ từ khoá còn thiếu',build:'Ghép lại đoạn lý thuyết',order:'Sắp xếp theo thứ tự',match:'Nối các cặp tương ứng',sort:'Xếp vào đúng nhóm',multi:'Chọn tất cả đáp án đúng',spot:'Chạm vào phần bị sai',cloze:'Tự điền lại toàn bộ từ khoá'};
+const PRAISE = ['Tuyệt vời!','Chính xác!','Nhớ tốt lắm!','Quá đỉnh!','Đúng rồi!'];
+let G = null;
+function startLesson(l) { const b = buildLesson(l); run(l, b.items, b.learn); }
+function run(l, items, learn) {
+  G = {l, queue: [...learn.map(c => ({ex: {t: 'learn', c}, learn: true})), ...items.map(ex => ({ex, retry: false}))], total: items.length, firstOk: 0, done: 0, combo: 0, t0: Date.now(), wrongCards: new Set()};
+  show('play'); next();
+}
+function next() {
+  if (!G.queue.length) return finish();
+  G.cur = G.queue.shift(); G.state = 'ask'; $('stage').onclick = null;
+  $('pbar').style.width = (G.done / Math.max(1, G.total) * 100) + '%';
+  $('foot').className = 'foot2'; $('skip').classList.toggle('hide', !!G.cur.learn);
+  const ex = G.cur.ex; G.ui = render(ex);
+  $('stage').innerHTML = `<div class="kind">${G.cur.retry ? '<span class="retry">Làm lại câu sai · </span>' : ''}${KIND[ex.t]}</div>` + G.ui.html;
+  G.ui.bind && G.ui.bind();
+  if (G.cur.learn) { $('check').textContent = 'Đã đọc, tiếp tục'; $('check').disabled = false; }
+  else { $('check').textContent = 'Kiểm tra'; $('check').disabled = true; }
+  const inp = $('stage').querySelector('input'); if (inp) inp.focus();
+}
+const ready = v => { if (G.state === 'ask' && !G.cur.learn) $('check').disabled = !v; };
+
+function render(ex) {
+  const st = $('stage');
+  if (ex.t === 'learn') return {html: `<div class="q">Đọc to 2 lần, chú ý các từ tô màu – chúng sẽ được hỏi lại.</div><div class="card"><h3>${esc(ex.c.h)}</h3>${hl(ex.c.t)}</div>`};
+  if (ex.t === 'mcq' || ex.t === 'fill' || ex.t === 'multi') {
+    const order = shuf(ex.opts.map((_, i) => i)); let sel = ex.t === 'multi' ? new Set() : -1;
+    const q = ex.t === 'fill' ? `<div class="q sent">${esc(ex.s).replace('___', '<span class="blank" id="bl">&nbsp;?&nbsp;</span>')}</div>` : `<div class="q">${esc(ex.q)}</div>`;
+    return {html: q + `<div class="opts">${order.map((o, k) => `<button class="opt" data-o="${o}"><span class="k">${k + 1}</span><span>${esc(ex.opts[o])}</span></button>`).join('')}</div>`,
+      bind() { st.querySelectorAll('.opt').forEach(b => b.onclick = () => { if (G.state !== 'ask') return; const o = +b.dataset.o;
+        if (ex.t === 'multi') { sel.has(o) ? sel.delete(o) : sel.add(o); b.classList.toggle('on'); ready(sel.size > 0); }
+        else { sel = o; st.querySelectorAll('.opt').forEach(x => x.classList.toggle('on', x === b)); if (ex.t === 'fill') $('bl').textContent = ex.opts[o]; ready(true); } }); },
+      key(k) { const b = st.querySelectorAll('.opt')[k - 1]; if (b) b.click(); },
+      check() { const good = new Set(ex.t === 'multi' ? ex.a : [ex.a]);
+        const ok = ex.t === 'multi' ? (sel.size === good.size && [...good].every(i => sel.has(i))) : sel === ex.a;
+        st.querySelectorAll('.opt').forEach(b => { const o = +b.dataset.o; b.disabled = true; if (good.has(o)) b.classList.add('good'); else if (b.classList.contains('on')) b.classList.add('wrong'); b.classList.remove('on'); });
+        return {ok, sol: ex.t === 'multi' ? ex.a.map(i => '• ' + ex.opts[i]).join('\n') : ex.t === 'fill' ? ex.s.replace('___', ex.opts[ex.a]) : ex.opts[ex.a]}; }};
+  }
+  if (ex.t === 'tf') {
+    let sel = null;
+    return {html: `<div class="q sent">${esc(ex.s)}</div><div class="opts two"><button class="tf opt" data-v="1">Đúng</button><button class="tf opt" data-v="0">Sai</button></div>`,
+      bind() { st.querySelectorAll('.tf').forEach(b => b.onclick = () => { if (G.state !== 'ask') return; sel = b.dataset.v === '1'; st.querySelectorAll('.tf').forEach(x => x.classList.toggle('on', x === b)); ready(true); }); },
+      key(k) { const b = st.querySelectorAll('.tf')[k - 1]; if (b) b.click(); },
+      check() { st.querySelectorAll('.tf').forEach(b => { b.disabled = true; const v = b.dataset.v === '1'; if (v === ex.a) b.classList.add('good'); else if (b.classList.contains('on')) b.classList.add('wrong'); b.classList.remove('on'); });
+        return {ok: sel === ex.a, sol: (ex.a ? 'Đúng. ' : 'Sai. ') + ex.why}; }};
+  }
+  if (ex.t === 'type') {
+    return {html: `<div class="q sent">${esc(ex.s).replace('___', `<span class="gap"><input id="tin" style="--w:${Math.max(5, ex.a[0].length * .62)}em" autocomplete="off" autocorrect="off" autocapitalize="off" enterkeyhint="go" spellcheck="false" aria-label="Từ khoá còn thiếu"></span>`)}</div><button class="hint" id="hintB">Gợi ý chữ cái đầu</button>`,
+      bind() { $('tin').oninput = () => ready($('tin').value.trim().length > 0); $('hintB').onclick = () => { $('tin').placeholder = ex.a[0].split(' ').map(w => w[0] + '…').join(' '); $('tin').focus(); }; },
+      check() { $('tin').disabled = true; const ok = ex.a.some(a => norm(a) === norm($('tin').value)); $('tin').classList.add(ok ? 'good' : 'wrong'); return {ok, sol: ex.a[0]}; }};
+  }
+  if (ex.t === 'cloze') {
+    let i = -1; const K = kws(ex.text);
+    const html = esc(ex.text).replace(/\{([^}]+)\}/g, (m, k) => { i++; return `<span class="gap"><input data-i="${i}" style="--w:${Math.max(4, k.length * .6)}em" autocomplete="off" autocorrect="off" autocapitalize="off" enterkeyhint="go" spellcheck="false" aria-label="Từ khoá ${i + 1}"></span>`; });
+    return {html: `<div class="q">${esc(ex.h)} · ${K.length} chỗ trống</div><div class="sent">${html}</div><button class="hint" id="hintB">Gợi ý chữ cái đầu</button>`,
+      bind() { const ins = [...$('stage').querySelectorAll('.gap input')];
+        ins.forEach((inp, j) => { inp.oninput = () => ready(ins.every(x => x.value.trim())); inp.onkeydown = e => { if (e.key === 'Enter' && j < ins.length - 1 && !ins.every(x => x.value.trim())) { e.preventDefault(); e.stopPropagation(); ins[j + 1].focus(); } }; });
+        $('hintB').onclick = () => ins.forEach((inp, j) => inp.placeholder = K[j].split(' ').map(w => w[0] + '…').join(' ')); },
+      check() { let bad = 0; [...$('stage').querySelectorAll('.gap input')].forEach((inp, j) => { const ok = norm(inp.value) === norm(K[j]); inp.disabled = true; inp.classList.add(ok ? 'good' : 'wrong'); if (!ok) { bad++; const f = document.createElement('span'); f.className = 'fx'; f.textContent = K[j]; inp.after(f); } });
+        return {ok: bad === 0, sol: `Sai ${bad}/${K.length} chỗ (đáp án hiện màu xanh dưới ô).`}; }};
+  }
+  if (ex.t === 'build' || ex.t === 'order') {
+    const pieces = ex.t === 'build' ? ex.ans.concat(ex.extra || []) : ex.items.slice();
+    let bank = shuf(pieces.map((p, i) => i)); if (ex.t === 'order') while (bank.every((v, i) => v === i)) bank = shuf(bank);
+    const picked = []; const col = ex.t === 'order' ? ' col' : '';
+    const draw = () => { $('ans').innerHTML = picked.map(i => `<button class="chip" data-p="${i}">${esc(pieces[i])}</button>`).join('');
+      $('bank').innerHTML = bank.map(i => `<button class="chip ${picked.includes(i) ? 'ghost' : ''}" data-b="${i}">${esc(pieces[i])}</button>`).join('');
+      ready(ex.t === 'order' ? picked.length === pieces.length : picked.length > 0); };
+    return {html: (ex.t === 'build' ? `<div class="lead">${esc(ex.lead)}</div><div class="q" style="font-size:16px;color:var(--mute)">Có ${(ex.extra || []).length} mảnh bẫy bị tráo từ khoá – đừng chọn.</div>` : `<div class="q">${esc(ex.q)}</div>`) + `<div class="ans${col}" id="ans"></div><div class="bank${col}" id="bank"></div>`,
+      bind() { draw(); st.onclick = e => { if (G.state !== 'ask') return; const p = e.target.closest('[data-p]'), b = e.target.closest('[data-b]');
+        if (p) { picked.splice(picked.indexOf(+p.dataset.p), 1); draw(); } else if (b && !picked.includes(+b.dataset.b)) { picked.push(+b.dataset.b); draw(); } }; },
+      check() { st.onclick = null; st.querySelectorAll('.chip').forEach(c => c.disabled = true);
+        if (ex.t === 'order') { const ok = picked.every((p, i) => p === i) && picked.length === pieces.length; return {ok, sol: ex.items.join(' → ')}; }
+        const got = picked.map(i => pieces[i]), want = ex.ans.slice().sort().join('\u0001');
+        const ok = got.length === ex.ans.length && got.slice().sort().join('\u0001') === want;
+        const exact = ok && got.every((g, i) => g === ex.ans[i]);
+        return {ok, sol: (ok && !exact ? 'Đủ ý, chỉ khác thứ tự. Thứ tự chuẩn:\n' : '') + ex.ans.join(' ')}; }};
+  }
+  if (ex.t === 'match') {
+    const L = shuf(ex.pairs.map((_, i) => i)), R = shuf(ex.pairs.map((_, i) => i)); let sL = null, sR = null, miss = 0, done = 0;
+    return {html: `<div class="q">${esc(ex.q || 'Chạm vào từng cặp tương ứng')}</div><div class="mgrid"><div class="mcol">${L.map(i => `<button class="mitem" data-l="${i}">${esc(ex.pairs[i][0])}</button>`).join('')}</div><div class="mcol">${R.map(i => `<button class="mitem" data-r="${i}">${esc(ex.pairs[i][1])}</button>`).join('')}</div></div>`,
+      bind() { st.onclick = e => { if (G.state !== 'ask') return; const b = e.target.closest('.mitem'); if (!b || b.classList.contains('done')) return;
+        if (b.dataset.l !== undefined) { sL = b; st.querySelectorAll('[data-l]').forEach(x => x.classList.toggle('on', x === b)); } else { sR = b; st.querySelectorAll('[data-r]').forEach(x => x.classList.toggle('on', x === b)); }
+        if (sL && sR) { const a = sL, c = sR; sL = sR = null; a.classList.remove('on'); c.classList.remove('on');
+          if (a.dataset.l === c.dataset.r) { a.classList.add('done'); c.classList.add('done'); a.disabled = c.disabled = true; if (++done === ex.pairs.length) ready(true); }
+          else { miss++; [a, c].forEach(x => { x.classList.add('shake'); setTimeout(() => x.classList.remove('shake'), 400); }); } } }; },
+      check() { st.onclick = null; return {ok: miss === 0 && done === ex.pairs.length, sol: (miss ? `Nối nhầm ${miss} lần.\n` : '') + ex.pairs.map(p => `• ${p[0]} — ${p[1]}`).join('\n')}; }};
+  }
+  if (ex.t === 'sort') {
+    const items = shuf(ex.items.map((_, i) => i)); const val = {};
+    return {html: `<div class="q">${esc(ex.q)}</div><div class="srt">${items.map(i => `<div class="srow" data-i="${i}"><p>${esc(ex.items[i][0])}</p><div class="bk">${ex.buckets.map((b, k) => `<button data-k="${k}">${esc(b)}</button>`).join('')}</div></div>`).join('')}</div>`,
+      bind() { st.onclick = e => { if (G.state !== 'ask') return; const b = e.target.closest('[data-k]'); if (!b) return; const row = b.closest('.srow');
+        val[row.dataset.i] = +b.dataset.k; row.querySelectorAll('[data-k]').forEach(x => x.classList.toggle('on', x === b)); ready(Object.keys(val).length === ex.items.length); }; },
+      check() { st.onclick = null; let ok = true;
+        st.querySelectorAll('.srow').forEach(r => { const i = +r.dataset.i, g = val[i] === ex.items[i][1]; ok = ok && g; r.classList.add(g ? 'good' : 'wrong'); r.querySelectorAll('button').forEach(b => b.disabled = true); });
+        return {ok, sol: ex.buckets.map((b, k) => `${b}: ` + ex.items.filter(x => x[1] === k).map(x => x[0]).join('; ')).join('\n')}; }};
+  }
+  if (ex.t === 'spot') {
+    let sel = -1;
+    return {html: `<div class="q">Đoạn lý thuyết có một từ khoá bị tráo. Chạm vào phần sai.</div><div class="spot">${ex.chunks.map((c, i) => `<button data-c="${i}">${esc(c)}</button>`).join('')}</div>`,
+      bind() { st.onclick = e => { if (G.state !== 'ask') return; const b = e.target.closest('[data-c]'); if (!b) return; sel = +b.dataset.c; st.querySelectorAll('[data-c]').forEach(x => x.classList.toggle('on', x === b)); ready(true); }; },
+      check() { st.onclick = null; st.querySelectorAll('[data-c]').forEach(b => { b.disabled = true; if (+b.dataset.c === ex.wrong) b.classList.add('wrong'); b.classList.remove('on'); });
+        return {ok: sel === ex.wrong, sol: `“${ex.orig}” bị tráo – đúng phải là “${ex.fix}”.`}; }};
+  }
+}
+
+function doCheck() {
+  if (G.cur.learn) return next();
+  if (G.state === 'ask') { if ($('check').disabled) return; const r = G.ui.check(); G.state = 'fb'; grade(r.ok, r.sol); }
+  else next();
+}
+function grade(ok, sol) {
+  const first = !G.cur.retry, ex = G.cur.ex;
+  if (ok) { G.combo++; G.done++; if (first) G.firstOk++;
+    $('foot').className = 'foot2 good'; $('fbT').textContent = PRAISE[rnd(PRAISE.length)];
+    $('fbS').textContent = ex.t === 'tf' || (ex.t === 'build' && sol.startsWith('Đủ ý')) ? sol : '';
+  } else { G.combo = 0;
+    if (first && ex.card) { S.err[ex.card] = (S.err[ex.card] || 0) + 1; }
+    G.queue.push({ex, retry: true});
+    $('foot').className = 'foot2 bad'; $('fbT').textContent = 'Chưa đúng rồi'; $('fbS').textContent = 'Đáp án:\n' + sol + '\nCâu này sẽ quay lại ở cuối bài.'; }
+  $('combo').textContent = G.combo >= 3 ? '🔥 ' + G.combo : '';
+  $('pbar').style.width = (G.done / Math.max(1, G.total) * 100) + '%';
+  $('check').textContent = 'Tiếp tục'; $('check').disabled = false; $('skip').classList.add('hide'); $('check').focus();
+}
+$('check').onclick = doCheck;
+$('skip').onclick = () => { if (G.state !== 'ask' || G.cur.learn) return; G.state = 'fb'; const r = G.ui.check(); grade(false, r.sol); };
+$('quit').onclick = () => home();
+document.addEventListener('keydown', e => {
+  if ($('play').classList.contains('hide') || !G) return;
+  if (e.key === 'Enter') { e.preventDefault(); doCheck(); }
+  else if (/^[1-9]$/.test(e.key) && G.state === 'ask' && G.ui && G.ui.key && document.activeElement.tagName !== 'INPUT') G.ui.key(+e.key);
+});
+
+function finish() {
+  const pct = G.total ? Math.round(G.firstOk / G.total * 100) : 100, pass = pct >= 90, xp = G.firstOk * 10 + (pass ? 20 : 0);
+  S.xp += xp; const t = dkey(new Date()); if (!S.days.includes(t)) S.days.push(t); S.days = S.days.slice(-60);
+  if (G.l.id !== 'review') { const p = S.best[G.l.id]; if (p === undefined || pct > p) S.best[G.l.id] = pct; }
+  save();
+  const sec = Math.round((Date.now() - G.t0) / 1000);
+  $('medal').textContent = pass ? '🏆' : '💪';
+  $('endT').textContent = pass ? 'Qua bài rồi!' : 'Gần được rồi!';
+  $('endS').textContent = G.l.title + (pass ? ' · đạt yêu cầu 90%' : ` · cần 90%, em đạt ${pct}%. Học lại một lượt nữa nhé.`);
+  $('endCards').innerHTML = [['Điểm', pct + '%', pass ? '#58a700' : '#ea2b2b'], ['XP', '+' + xp, '#e2a100'], ['Thời gian', Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'), '#1cb0f6']]
+    .map(([a, b, c]) => `<div class="res" style="border-color:${c}"><small style="background:${c}">${a}</small><b>${b}</b></div>`).join('');
+  const i = LES.indexOf(G.l); $('nextL').classList.toggle('hide', !(i >= 0 && i < LES.length - 1));
+  show('end'); if (pass) confetti();
+}
+function confetti() {
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const c = document.createElement('div'); c.className = 'confetti'; const col = ['#ff6b3d', '#1cb0f6', '#58a700', '#ffc800', '#8a5cf6'];
+  c.innerHTML = Array.from({length: 70}, () => `<i style="left:${Math.random() * 100}%;background:${col[rnd(5)]};animation-delay:${Math.random() * .8}s;animation-duration:${1.8 + Math.random() * 1.4}s"></i>`).join('');
+  document.body.appendChild(c); setTimeout(() => c.remove(), 3800);
+}
+$('nextL').onclick = () => { const i = LES.indexOf(G.l); if (i >= 0 && LES[i + 1]) startLesson(LES[i + 1]); };
+$('again').onclick = () => { if (G.l.id === 'review') $('qReview').click(); else startLesson(G.l); };
+$('home2').onclick = home;
+home();
+}
+</script>
+</body>
+</html>
