@@ -21,12 +21,78 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--selb);outline-o
 .hide{display:none!important}
 mark{background:none;color:var(--kw);font-weight:900}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+#login{position:fixed;inset:0;z-index:200;background:var(--bg);display:grid;place-items:center;padding:20px}
+#lgF{width:min(100%,380px);text-align:center}#lgF .lgM{font-size:56px}#lgF h2{margin:6px 0 4px}
+#lgF input{display:block;width:100%;font:inherit;font-size:17px;padding:13px 14px;margin:10px 0;border:2px solid var(--line);border-radius:14px;background:var(--soft);color:var(--ink)}
+.lgE{color:var(--bad);font-weight:800;min-height:1.3em;margin:4px 0 10px}
+#who{font-size:12px;font-weight:800;cursor:pointer}
 </style>
 </head>
 <body>
 
 <style>
 #home{max-width:820px;margin:0 auto;padding:0 18px 60px}
+#nap{max-width:820px;margin:0 auto;padding:0 18px 80px}
+.napban{display:flex;align-items:center;gap:14px;width:100%;margin:16px 0 4px;padding:16px 18px;border:0;border-bottom:5px solid #b4231d;border-radius:18px;background:linear-gradient(120deg,#ff6b3d,#e8453c 55%,#c2185b);color:#fff}
+.napban .fls{font-size:22px;letter-spacing:2px;flex:none}
+.napban b{display:block;font-size:18px;font-weight:900}.napban small{display:block;opacity:.92;font-size:14px}
+.ntop{display:flex;align-items:center;gap:12px;padding:14px 0;position:sticky;top:0;background:var(--bg);z-index:3;border-bottom:2px solid var(--line)}
+.ntop button{min-height:42px;padding:6px 14px;font-size:20px}.ntop b{display:block;font-size:19px;font-weight:900}.ntop small{color:var(--mute);font-size:14px}
+.mnem{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 6px;margin:16px 0 6px;padding:14px 10px;border-radius:18px;background:var(--soft)}
+.mnem span{display:flex;flex-direction:column;align-items:center;font-size:24px;line-height:1.1}.mnem span b{font-size:12px;font-weight:900;letter-spacing:.06em;margin-top:3px}
+.mnem i{font-style:normal;color:var(--mute);font-weight:900}
+.mtip{margin:0 0 12px;text-align:center;color:var(--mute);font-size:14px}
+.ntabs{display:flex;gap:8px;margin:6px 0 14px}.ntabs button{flex:1;text-align:center;font-weight:900;font-size:15px;padding:10px 6px}
+.ntabs button[aria-selected=true]{background:var(--sel);border-color:var(--selb)}
+.napP{color:var(--mute);margin:4px 0 12px}
+.ngrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}@media (min-width:640px){.ngrid{grid-template-columns:repeat(4,1fr)}}
+.nc{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:14px;border-color:var(--c);border-bottom-color:var(--c)}
+.nc .fl{font-size:40px;line-height:1.1}.nc b{font-size:17px;font-weight:900}.nc small{color:var(--mute);font-size:13px;line-height:1.35}
+.tick{position:absolute;top:8px;right:10px;font-style:normal;background:var(--ok);color:#fff;border-radius:99px;width:24px;height:24px;display:grid;place-items:center;font-size:14px}
+.nhead{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:18px;background:color-mix(in srgb,var(--c) 14%,var(--bg));border:2px solid var(--c)}
+.nhead .big2{font-size:54px;line-height:1}.nhead b{font-size:22px;font-weight:900}.nhead p{margin:2px 0 0;font-size:15px}
+.dots{display:flex;justify-content:space-between;gap:4px;margin:12px 0}.dots span{flex:1;text-align:center;font-size:20px;padding:4px 0;border-radius:10px;background:var(--soft);opacity:.35;transition:opacity .3s}
+.dots span.on{opacity:.75}.dots span.cur{opacity:1;outline:2px solid var(--selb)}
+.steps{display:flex;flex-direction:column;gap:8px}
+.st{display:flex;gap:12px;padding:10px 14px;border-radius:16px;background:var(--soft);font-size:15px;opacity:.75}
+.st .si{font-size:26px;line-height:1.2;flex:none}.st{scroll-margin:80px 0 120px}.st b{font-weight:900}.st p{margin:2px 0 0;font-weight:600;line-height:1.45}
+.st.now{opacity:1;font-size:19px;padding:16px;background:color-mix(in srgb,var(--c) 12%,var(--bg));border:2px solid var(--c);animation:pop2 .35s ease-out}
+.st.now .si{font-size:40px}.st.now p{font-weight:700;line-height:1.55}
+@keyframes pop2{from{transform:translateY(10px) scale(.98);opacity:0}to{transform:none;opacity:1}}
+.st.intro p{font-size:inherit}.st.intro mark{background:color-mix(in srgb,var(--c) 18%,transparent);color:inherit;border-radius:4px;padding:0 2px}
+.sum mark{background:color-mix(in srgb,var(--c) 18%,transparent);color:inherit;border-radius:4px;padding:0 2px}
+.khung{margin:0 0 14px;padding:12px 16px;border-radius:16px;background:var(--soft)}.khung summary{cursor:pointer;font-weight:900}.khung .de{font-style:italic;font-weight:600;margin:10px 0}.khung ol{margin:6px 0;padding-left:20px}.khung li{margin:6px 0;font-weight:600}.khung .tip2{color:var(--mute);font-size:14px;margin:6px 0 0}
+.sum{margin-top:12px;padding:16px;border-radius:18px;border:2px dashed var(--c)}.sum p{margin:4px 0 10px}.sum ul{margin:6px 0 0;padding-left:20px}.sum li{margin:3px 0}
+.nbtn{display:flex;flex-direction:column;gap:8px;margin-top:14px;position:sticky;bottom:10px}.nbtn button:not(.big){text-align:center}
+.ptabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.ptabs button{text-align:center;padding:8px 4px;font-size:14px}
+.ptabs button[aria-pressed=true]{background:var(--sel);border-color:var(--selb)}
+.pth{margin:16px 0 8px;font-size:19px}
+.grp{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.gi{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:var(--soft)}.gi .fls{font-size:24px;letter-spacing:3px;flex:none}
+.rows{display:flex;flex-direction:column;gap:8px}.row{display:flex;gap:12px;padding:10px 12px;border-left:5px solid var(--c);border-radius:10px;background:var(--soft)}
+.row .fl{font-size:28px}.row p{margin:2px 0 0;font-weight:600;font-size:15px}
+.qcard{padding:22px 18px;border-radius:18px;background:var(--sel);border:2px solid var(--selb);text-align:center;margin-bottom:12px}.qcard small{color:var(--mute)}.qcard div{font-size:22px;font-weight:900;margin-top:6px}
+.fgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}@media (min-width:640px){.fgrid{grid-template-columns:repeat(4,1fr)}}
+.fgrid button{display:flex;align-items:center;gap:8px;font-weight:900}.fgrid .fl{font-size:28px}
+.fgrid .gok{background:var(--okbg);border-color:var(--ok)}.fgrid .gbad{background:var(--badbg);border-color:var(--bad)}
+.gmenu{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}@media (min-width:640px){.gmenu{grid-template-columns:repeat(3,1fr)}}
+.gmenu button{display:flex;flex-direction:column;gap:2px;padding:14px}.gmenu .gic{font-size:34px}.gmenu b{font-size:17px;font-weight:900}.gmenu small{color:var(--mute);font-size:13px}.gmenu em{font-style:normal;font-size:13px;color:var(--ok);margin-top:4px}
+.ghead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.ghead button{min-height:40px;padding:6px 12px;font-size:14px}#gStat{font-weight:900;font-size:17px}
+.gend{text-align:center;padding:16px 0}.gend>b{display:block;font-size:44px;color:var(--pri)}.gend p{margin:6px 0}.gend .big{margin-top:14px}
+.gmiss{text-align:left;margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--soft)}.gmiss p{margin:6px 0;font-weight:600;font-size:15px}
+.tfc div{font-size:26px}.tfc .fl{font-size:34px}.tfc p{font-size:20px;margin:10px 0 0}
+.tfb2{display:flex;gap:10px}.tfb2 button{flex:1;text-align:center;font-size:22px;font-weight:900;padding:18px}
+.tfres{min-height:56px;text-align:center;margin-top:10px;font-size:15px}.fy{color:var(--ok);font-weight:900}.fn{color:var(--bad)}
+.gmg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}@media (min-width:640px){.gmg{grid-template-columns:repeat(4,1fr)}}
+.gmg button{min-height:92px;text-align:center;font-size:14px;line-height:1.3;padding:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .3s}
+.gmg .fl{font-size:30px}.gmg .mf{font-weight:900}.gmg .msel{background:var(--sel);border-color:var(--selb)}.gmg .mbad{background:var(--badbg);border-color:var(--bad)}
+.gmg .mdone{opacity:0;pointer-events:none}
+.mem .down{background:linear-gradient(135deg,#ff6b3d,#c2185b);border-color:#a3173f;color:#fff}.mem .qm{font-size:32px;font-weight:900}.mem .up{animation:flipin .3s ease-out}.mem .mdone2{background:var(--okbg);border-color:var(--ok)}
+@keyframes flipin{from{transform:rotateY(80deg)}to{transform:none}}
+.f4{grid-template-columns:repeat(2,1fr)!important}.fgrid .gon{background:var(--sel);border-color:var(--selb)}.fgrid .gmissd{border-color:var(--ok);border-style:dashed}
+#nap.ingame .mnem,#nap.ingame .mtip{display:none}
+.gr{margin-top:12px;padding:14px;border-radius:16px}.gr.y{background:var(--okbg)}.gr.n{background:var(--badbg)}.gr p{margin:6px 0 12px;font-weight:600}
 .top{display:flex;align-items:center;gap:14px;padding:16px 0;border-bottom:2px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:2}
 .top h1{flex:1;margin:0;font-size:clamp(19px,4vw,25px);font-weight:900;line-height:1.1}
 .pill{font-weight:900;white-space:nowrap}
@@ -52,6 +118,16 @@ mark{background:none;color:var(--kw);font-weight:900}
 .les small{display:block;color:var(--mute);font-weight:800;font-size:13px}
 .les.pass .n{box-shadow:0 0 0 3px var(--gold)}
 .les.final{border-style:dashed}
+.unit.gold .les .n{background:linear-gradient(135deg,#ffd84a,#ff9600)!important;box-shadow:0 0 0 3px #ffe9a3}
+.unit.gold .les{border-color:#ffd84a;background:light-dark(#fffaf0,#2a2a1c)}
+.exam{display:flex;gap:12px;align-items:center;width:100%;margin-top:12px;padding:14px 16px;border:2px solid #ffc800;border-bottom-width:5px;border-radius:16px;background:light-dark(#fff8df,#2d2a17);text-align:left;font-weight:800;animation:exin .6s ease-out}
+.exam .n{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:linear-gradient(135deg,#ffd84a,#ff9600)}
+.exam b{display:block;font-size:17px}.exam small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.exam.whole{margin:0 0 18px;border-color:#ff9600;background:linear-gradient(135deg,light-dark(#fff3c4,#3a3216),light-dark(#ffe1b8,#3a2a16))}
+@keyframes exin{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+#wr{width:100%;font:inherit;font-size:17px;padding:12px;border:2px solid var(--line);border-radius:14px;background:var(--soft);color:var(--ink);resize:vertical;margin-top:6px}
+.wrm{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--soft);line-height:1.6}.wrm p{margin:6px 0 0}
+.hk{color:var(--ok);font-weight:900}.mk{color:var(--bad);font-weight:900;text-decoration:underline}
 .subj{display:flex;gap:8px;margin-top:16px}
 .subj button{flex:1;text-align:center;font-weight:900}
 .subj button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -62,9 +138,9 @@ mark{background:none;color:var(--kw);font-weight:900}
     <h1 id="h1">Thuộc lý thuyết</h1>
     <span class="pill">🔥 <span id="streak">0</span></span>
     <span class="pill">⚡ <span id="xp">0</span></span>
-    <span class="pill" id="sync" style="font-size:12px;font-weight:700"></span>
+    <span class="pill" id="sync" style="font-size:12px;font-weight:700"></span><span class="pill" id="who"></span>
   </div>
-  <div class="subj" id="subj" role="tablist"><button data-s="qtdvh">Quản trị đa văn hoá</button><button data-s="kds">Kinh doanh số</button><button data-s="scm">Chuỗi cung ứng</button></div>
+  <div class="subj" id="subj" role="tablist"><button data-s="tmdt">Thương mại điện tử</button><button data-s="scm">Chuỗi cung ứng</button></div>
   <div class="plan">
     <b class="h" id="planH">Lộ trình 3 ngày · 5 câu tự luận</b>
     <p id="planP">Mỗi bài 5–10 phút. Đạt từ 90% là qua; bài “Tổng ôn” là tự nhớ lại cả câu như lúc viết bài thi.</p>
@@ -121,6 +197,32 @@ input{font-size:max(16px,1em)}
 .ans.col,.bank.col{flex-direction:column;flex-wrap:nowrap}
 .chip{font-weight:800;padding:8px 14px;min-height:44px}
 .chip.ghost{visibility:hidden}
+.q.small{font-size:15px;color:var(--mute);margin:14px 0 8px}
+.dragtext,.huntext{line-height:2.1}
+.kwp{color:var(--selb)}
+.slot{display:inline-block;min-width:5.5em;min-height:1.6em;padding:0 8px;margin:0 2px;vertical-align:middle;line-height:1.5;border:2px dashed var(--selb);border-radius:10px;background:var(--sel);font-weight:900;color:var(--selb);text-align:center;cursor:pointer;transition:transform .15s}
+.slot.full{border-style:solid}.slot.over{transform:scale(1.08);box-shadow:0 0 0 4px var(--sel)}.slot.pop{animation:sp .3s}
+.slot.good{border-color:var(--ok);color:var(--ok);background:var(--okbg)}.slot.wrong{border-color:var(--bad);color:var(--bad);background:var(--badbg)}
+@keyframes sp{50%{transform:scale(1.15)}}
+.dbank{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:8px}
+.dchip{font-weight:800;padding:10px 16px;min-height:46px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.dchip.used{opacity:.25;pointer-events:none}.dchip.lift{opacity:.4}
+.ghostdrag{position:fixed;z-index:99;pointer-events:none;transform:translate(-50%,-60%) rotate(-3deg);box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.hole{display:inline-block;min-width:3em;border-bottom:3px solid var(--selb);color:var(--selb);text-align:center;font-weight:900}
+.bubbles{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:10px}
+.bub{border-radius:999px;padding:12px 18px;font-weight:800;animation:bob 2.4s ease-in-out infinite;animation-delay:var(--d)}
+.bub.on{background:var(--sel);border-color:var(--selb);animation-play-state:paused;transform:scale(1.06)}
+.bub.good{background:var(--okbg);border-color:var(--ok);animation:none}.bub.wrong{background:var(--badbg);border-color:var(--bad);animation:none}.bub.missd{border-color:var(--ok);border-style:dashed;animation:none}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.scrA{cursor:pointer;min-width:6em;display:inline-block}.scrA.good{color:var(--ok)}.scrA.wrong{color:var(--bad)}
+.swl{display:flex;gap:6px;justify-content:center;min-height:26px;font-weight:900}.swl .g{color:var(--ok)}.swl .b{color:var(--bad)}
+.swbox{position:relative;min-height:220px;display:flex;align-items:center;justify-content:center;margin:8px 0 14px;overflow:hidden}
+.swcard{width:min(100%,520px);padding:22px 20px;border-radius:20px;border:2px solid var(--line);border-bottom-width:5px;background:var(--bg);touch-action:none;user-select:none;cursor:grab;transition:transform .25s,border-color .2s;box-shadow:0 8px 20px rgba(0,0,0,.08)}
+.swcard small{color:var(--mute);font-weight:800}.swcard p{font-size:19px;font-weight:700;margin:8px 0 12px;line-height:1.5}
+.swcard.yes{border-color:var(--ok)}.swcard.no{border-color:var(--bad)}
+.swhint{display:flex;justify-content:space-between;color:var(--mute);font-size:13px;font-weight:800}
+.swdone{font-weight:900;font-size:18px;text-align:center}
+@media (prefers-reduced-motion:reduce){.bub{animation:none}}
 .mgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .mcol{display:grid;gap:12px;align-content:start}
 .mitem{font-weight:800;font-size:15px;min-height:58px}
@@ -151,8 +253,13 @@ input{font-size:max(16px,1em)}
 .frow .skip{flex:none;text-align:center;font-weight:900;text-transform:uppercase;font-size:15px;color:var(--mute)}
 .frow .big{flex:1}
 </style>
+
+<div id="login" class="hide"><form id="lgF" autocomplete="on"><div class="lgM">📚</div><h2>Thuộc lý thuyết ôn thi</h2><p class="sub">Đăng nhập để lưu tiến trình, học máy nào cũng được.</p>
+<input id="lgU" name="username" placeholder="Tên đăng nhập" autocomplete="username" autocapitalize="off" spellcheck="false" required>
+<input id="lgP" name="password" type="password" placeholder="Mật khẩu" autocomplete="current-password" required>
+<p id="lgE" class="lgE"></p><button class="big" id="lgB">Đăng nhập</button></form></div>
 <section id="play" class="hide">
-  <div class="ptop"><button class="x" id="quit" aria-label="Thoát bài">✕</button><div class="prog"><i id="pbar"></i></div><div class="combo" id="combo"></div></div>
+  <div class="ptop"><button class="x" id="quit" aria-label="Thoát bài">✕</button><div class="prog"><i id="pbar"></i></div><div class="combo" id="combo"></div><button class="x" id="snd" aria-label="Bật tắt âm thanh">🔊</button></div>
   <div class="stage" id="stage"></div>
   <div class="foot2" id="foot">
     <div class="fb"><b id="fbT"></b><span id="fbS"></span></div>
@@ -174,6 +281,15 @@ input{font-size:max(16px,1em)}
 .confetti i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:fall 2.4s linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 </style>
+<section id="nap" class="hide">
+  <div class="ntop"><button id="napBack" aria-label="Quay lại">←</button><div><b>Câu III · 8 quốc gia</b><small>Nạp nhanh trước giờ thi</small></div></div>
+  <div class="mnem" aria-label="8 điểm theo trình tự buổi gặp">
+    <span>🗣️<b>NÓI</b></span><i>→</i><span>👋<b>CHÀO</b></span><i>→</i><span>🪪<b>THIẾP</b></span><i>→</i><span>🎁<b>QUÀ</b></span><i>→</i><span>👔<b>ÁO</b></span><i>→</i><span>⏰<b>GIỜ</b></span><i>→</i><span>🍜<b>ĂN</b></span><i>→</i><span>💬<b>CHUYỆN</b></span>
+  </div>
+  <p class="mtip">Vào phòng thi, ghi 8 chữ này ra nháp trước. Mỗi điểm viết 2–3 ý là đủ 3 điểm.</p>
+  <div class="ntabs" id="napTabs" role="tablist"><button data-t="nuoc">🌏 Từng nước</button><button data-t="so">🔍 So sánh theo điểm</button><button data-t="doan">🎮 Minigame</button></div>
+  <div id="napBody"></div>
+</section>
 <section id="end" class="hide">
   <div class="medal" id="medal"></div>
   <h2 id="endT"></h2>
@@ -708,8 +824,161 @@ for (const u of UNITS) {
   });
   u.lessons = out;
 }
-UNITS.forEach(u => u.subj = 'qtdvh'); KUNITS.forEach(u => u.subj = 'kds'); SUNITS.forEach(u => u.subj = 'scm');
-const ALLU = UNITS.concat(KUNITS, SUNITS);
+const TUNITS = [
+{id:'t1', color:'#ff6b3d', title:'Câu 1 · Đặc điểm của thương mại điện tử', lessons:[
+ {id:'t1-1', sec:'lt', title:'Khái niệm TMĐT', cards:[
+  {h:'Nghĩa hẹp',t:'Nghĩa hẹp: TMĐT là các {giao dịch thương mại} về hàng hóa và dịch vụ được thực hiện thông qua các {phương tiện điện tử} (Diễn đàn đối thoại xuyên Đại Tây Dương, {1997}).'},
+  {h:'Nghĩa rộng (UNCTAD)',t:'Nghĩa rộng ({UNCTAD}): TMĐT là việc thực hiện {toàn bộ hoạt động kinh doanh} bao gồm {marketing}, {bán hàng}, {phân phối} và {thanh toán} ({MSDP}) thông qua các phương tiện điện tử.'},
+  {h:'Phương tiện điện tử',t:'Phương tiện điện tử hoạt động dựa trên công nghệ {điện}, {điện tử}, {kỹ thuật số}, {từ tính}, {truyền dẫn không dây}, {quang học}, điện từ hoặc công nghệ tương tự; gồm điện thoại, máy fax, truyền hình, các mạng máy tính và {mạng Internet}.'}], x:[]},
+ {id:'t1-2', sec:'lt', title:'Tên 4 đặc điểm', cards:[
+  {h:'4 đặc điểm (Mạng – Mọi lúc mọi nơi – Ba người – Nhanh)',t:'Bốn đặc điểm của TMĐT: (1) phát triển mô hình {kinh doanh trực tuyến}; (2) {không gian} và {thời gian} giao dịch không giới hạn; (3) {chủ thể tham gia}; (4) {tốc độ giao dịch} nhanh.'}],
+  x:[{t:'multi',q:'Chọn đủ 4 đặc điểm của TMĐT',opts:['Phát triển mô hình kinh doanh trực tuyến','Không gian và thời gian giao dịch không giới hạn','Chủ thể tham gia (tối thiểu 3)','Tốc độ giao dịch nhanh','Bắt buộc gặp mặt để ký kết','Chỉ dùng tiền mặt'],a:[0,1,2,3]}]},
+ {id:'t1-3', sec:'lt', title:'Đặc điểm 1 · Kinh doanh trực tuyến', cards:[
+  {h:'Phát triển mô hình kinh doanh trực tuyến',t:'Giao dịch TMĐT là {hoàn toàn qua mạng}. Các bên {không phải gặp gỡ nhau trực tiếp} mà vẫn có thể {đàm phán}, giao dịch với nhau thông qua phương tiện điện tử kết nối {mạng toàn cầu} (chủ yếu {Internet}).'}], x:[]},
+ {id:'t1-4', sec:'lt', title:'Đặc điểm 2 · Không gian, thời gian', cards:[
+  {h:'Không gian và thời gian không giới hạn',t:'Không gian: phạm vi {trên khắp toàn cầu}, không phải {di chuyển} tới bất kì địa điểm nào mà vẫn giao dịch được bằng cách truy cập {website thương mại} hoặc {trang mạng xã hội}. Thời gian: giao dịch suốt {24 giờ}/{7 ngày} trong vòng {365 ngày} liên tục ở bất cứ nơi nào có mạng viễn thông và phương tiện điện tử kết nối.'}], x:[]},
+ {id:'t1-5', sec:'lt', title:'Đặc điểm 3 · Chủ thể tham gia', cards:[
+  {h:'Tối thiểu 3 chủ thể',t:'Phải có tối thiểu {ba chủ thể}: {người mua}; {người bán}; {bên thứ ba} là người tạo môi trường cho các giao dịch TMĐT ({cơ quan cung cấp dịch vụ mạng}, {cơ quan chứng thực} lưu giữ các thông tin của bên mua hoặc bán…).'}], x:[]},
+ {id:'t1-6', sec:'lt', title:'Đặc điểm 4 · Tốc độ nhanh', cards:[
+  {h:'Tốc độ giao dịch nhanh',t:'Nhờ áp dụng {công nghệ thông tin} và {số hóa} nên các giao dịch TMĐT đạt tốc độ {nhanh hơn} giao dịch truyền thống, tạo nên {tính cách mạng} trong giao dịch thương mại trên thế giới.'}], x:[]},
+ {id:'t1-7', sec:'lt', title:'Kết luận · lợi ích và mặt trái', cards:[
+  {h:'Lợi ích và mặt trái',t:'Lợi ích cho doanh nghiệp: {mở rộng thị trường}, vượt giới hạn thời gian, {giảm chi phí}; cho người tiêu dùng: vượt giới hạn không gian và thời gian, {nhiều lựa chọn}. Mặt trái: vì không gặp trực tiếp và có bên thứ ba nên phát sinh vấn đề {lòng tin}, {an ninh} và {bảo mật}.'},
+  {h:'TMĐT khác thương mại truyền thống',t:'Ba khác biệt: {công nghệ} (liên kết công nghệ truyền thông và CNTT); {tiến trình mua bán} (10 bước, giấy tờ chuyển thành điện tử: catalogue trực tuyến, email, {EDI}, đơn hàng điện tử…); {thị trường} (quảng cáo có mục tiêu, {tương tác 1-1}, phạm vi rộng hơn, trung gian kiểu mới).'}], x:[]},
+ {id:'t1-v1', sec:'vd', title:'An mua giày Biti\'s trên Shopee', cards:[
+  {h:'Đặc điểm 1 và 2',t:'Kinh doanh trực tuyến: An xem mẫu, {hỏi size qua chat}, đặt hàng và thanh toán trên ứng dụng {Shopee}, không gặp nhân viên Biti\'s lần nào. Không gian, thời gian: An ở {Cà Mau}, không có cửa hàng Biti\'s gần nhà vẫn mua được; An đặt lúc {11 giờ đêm} khi các cửa hàng đã đóng cửa.'},
+  {h:'Đặc điểm 3 và 4',t:'Chủ thể: người mua là {An}; người bán là {Biti\'s}; bên thứ ba là {sàn Shopee}, {nhà mạng}, {ngân hàng} và ví điện tử. Tốc độ: từ lúc chọn giày đến lúc thanh toán chỉ mất {vài phút}; đơn hàng điện tử được tạo {tự động} và chuyển ngay xuống kho.'}],
+  x:[{t:'match',q:'Nối đặc điểm với chi tiết trong ví dụ',pairs:[['Kinh doanh trực tuyến','Hỏi size qua chat, không gặp nhân viên'],['Không giới hạn không gian, thời gian','Ở Cà Mau, đặt lúc 11 giờ đêm'],['Chủ thể tham gia','An, Biti\'s, sàn Shopee và ngân hàng'],['Tốc độ nhanh','Vài phút từ chọn giày đến thanh toán']]}]}
+]},
+{id:'t2', color:'#1cb0f6', title:'Câu 2 · Phân loại hợp đồng điện tử', lessons:[
+ {id:'t2-1', sec:'lt', title:'Khái niệm hợp đồng điện tử', cards:[
+  {h:'Khái niệm HĐĐT',t:'Hợp đồng điện tử ({E-contracts}) là một loại hình cơ bản của {giao dịch điện tử}. Luật mẫu về TMĐT của {UNCITRAL} {1996}: HĐĐT là hợp đồng được hình thành thông qua việc sử dụng các {phương tiện truyền dữ liệu điện tử}.'},
+  {h:'Theo luật Việt Nam',t:'{Luật Giao dịch điện tử} Việt Nam {2005}: HĐĐT là hợp đồng thiết lập dưới dạng {thông điệp dữ liệu}. Thông điệp dữ liệu là thông tin được {tạo ra}, {gửi đi}, {được nhận} và {lưu trữ} bằng phương tiện điện tử.'}], x:[]},
+ {id:'t2-2', sec:'lt', title:'Tên 4 loại', cards:[
+  {h:'4 loại (Scan – Tự động – Email – Chữ ký số)',t:'Bốn loại HĐĐT phổ biến: hợp đồng {truyền thống được đưa lên web}; HĐĐT hình thành qua {giao dịch tự động}; HĐĐT hình thành qua {thư điện tử}; HĐĐT có sử dụng {chữ ký số}. Xếp từ {đơn giản} đến {an toàn nhất}.'}],
+  x:[{t:'order',q:'Xếp 4 loại HĐĐT từ đơn giản đến an toàn nhất',items:['Truyền thống đưa lên web','Giao dịch tự động','Thư điện tử','Chữ ký số']}]},
+ {id:'t2-3', sec:'lt', title:'Loại 1 · Truyền thống đưa lên web', cards:[
+  {h:'Hợp đồng truyền thống đưa lên web',t:'Mẫu hợp đồng truyền thống đã {chuẩn hóa về nội dung}, do {một bên soạn thảo} và đưa lên website qua việc {quét tài liệu} hoặc chuyển sang file {PDF}; bên còn lại chọn {Đồng ý} hoặc Không đồng ý. Dùng cho {viễn thông}, internet, điện thoại, {du lịch}, vận tải. Ưu: {đơn giản, tiện lợi}. Hạn chế: bên soạn thảo {mất thời gian} vì {đánh máy thủ công}.'}], x:[]},
+ {id:'t2-4', sec:'lt', title:'Loại 2 · Giao dịch tự động', cards:[
+  {h:'HĐĐT hình thành qua giao dịch tự động',t:'Không mất thời gian soạn thảo thủ công; dựa trên {thông tin khách hàng cung cấp}, {máy tính tự động} tổng hợp, xử lý và tạo hợp đồng để khách hàng {xác nhận}. Phổ biến trong giao dịch {B2C} (Amazon, Tiki, Thegioididong). Ưu: {nhanh chóng}, {linh hoạt}, tiết kiệm thời gian. Hạn chế: chủ yếu chỉ thực hiện {đơn hàng lẻ B2C}.'}], x:[]},
+ {id:'t2-5', sec:'lt', title:'Loại 3 · Thư điện tử', cards:[
+  {h:'HĐĐT hình thành qua thư điện tử',t:'Hai bên ký kết thông qua {email}; giao dịch, đàm phán, ký kết tương tự hợp đồng truyền thống nhưng {không trực tiếp}. Phổ biến trong giao dịch {B2B}. Ưu: tốc độ nhanh, {nhiều thông tin}, phạm vi rộng, {tối ưu chi phí}. Hạn chế: {bảo mật thấp}, dễ {lộ thông tin}, {giá trị pháp lý} chưa được đảm bảo.'}], x:[]},
+ {id:'t2-6', sec:'lt', title:'Loại 4 · Chữ ký số', cards:[
+  {h:'HĐĐT có sử dụng chữ ký số',t:'Các bên phải có {chữ ký số} để ký vào các thông điệp dữ liệu; bên cung cấp chữ ký số là {bên thứ ba}, không phải người mua hay người bán. Áp dụng cho {tổ chức, doanh nghiệp}. Ưu: {bảo mật}, an toàn cao. Hạn chế: {xử lý lâu hơn}, {chi phí đắt}, đối tượng hẹp là giao dịch {giá trị cao}.'}],
+  x:[{t:'sort',q:'Loại HĐĐT nào phổ biến ở đâu?',buckets:['Viễn thông, du lịch','B2C','B2B','Tổ chức, DN'],items:[['Truyền thống đưa lên web',0],['Giao dịch tự động',1],['Thư điện tử',2],['Chữ ký số',3]]}]},
+ {id:'t2-on', sec:'lt', title:'Ôn gộp 4 loại', mix:['t2-3','t2-4','t2-5','t2-6'], cards:[], x:[
+  {t:'match',q:'Nối loại HĐĐT với hạn chế',pairs:[['Truyền thống đưa lên web','Đánh máy thủ công, mất thời gian'],['Giao dịch tự động','Chủ yếu đơn hàng lẻ B2C'],['Thư điện tử','Bảo mật thấp, pháp lý chưa đảm bảo'],['Chữ ký số','Xử lý lâu, chi phí đắt']]},
+  {t:'match',q:'Nối loại HĐĐT với ưu điểm',pairs:[['Truyền thống đưa lên web','Đơn giản, tiện lợi'],['Giao dịch tự động','Nhanh, linh hoạt'],['Thư điện tử','Nhiều thông tin, tối ưu chi phí'],['Chữ ký số','Bảo mật, an toàn cao']]}]},
+ {id:'t2-7', sec:'lt', title:'Kết luận và 5 đặc điểm HĐĐT', cards:[
+  {h:'Chọn loại theo giao dịch',t:'Bán lẻ cho người tiêu dùng dùng hợp đồng {tự động}; giao dịch với đối tác dùng {email}; giao dịch giá trị lớn, cần an toàn pháp lý dùng {chữ ký số}.'},
+  {h:'5 đặc điểm của HĐĐT (viết thêm)',t:'Tính {phi biên giới}; tính {vô hình}, phi vật chất; tính {hiện đại}, chính xác; tính {rủi ro}; có {luật điều chỉnh riêng} (Luật Giao dịch điện tử).'}], x:[]},
+ {id:'t2-v1', sec:'vd', title:'Ví dụ cho 4 loại', cards:[
+  {h:'Loại 1 và loại 2',t:'Truyền thống đưa lên web: hợp đồng dịch vụ viễn thông của {VNPT} áp dụng cho cá nhân. Giao dịch tự động: khách chọn giày trên {bitis.com.vn}, điền tên, địa chỉ, cách thanh toán; hệ thống tự tổng hợp thành đơn, khách tích ô {đồng ý điều khoản} rồi bấm {Đặt hàng}.'},
+  {h:'Loại 3 và loại 4',t:'Thư điện tử: Biti\'s gửi email hỏi giá {10.000 hộp giấy} cho một công ty bao bì, hai bên trao đổi giá, thời hạn giao rồi {xác nhận đơn qua email}. Chữ ký số: Biti\'s ký hợp đồng mua {dây chuyền máy móc} trị giá hàng tỷ đồng, hai bên ký bằng chữ ký số do {tổ chức chứng thực} cấp.'}],
+  x:[{t:'match',q:'Nối ví dụ với loại HĐĐT',pairs:[['Hợp đồng viễn thông VNPT','Truyền thống đưa lên web'],['Đặt giày trên bitis.com.vn','Giao dịch tự động'],['Hỏi giá hộp giấy qua email','Thư điện tử'],['Mua dây chuyền hàng tỷ đồng','Chữ ký số']]}]}
+]},
+{id:'t3', color:'#8a5cf6', title:'Câu 3 · Giao kết hợp đồng điện tử', lessons:[
+ {id:'t3-1', sec:'lt', title:'Khái niệm giao kết', cards:[
+  {h:'Khái niệm',t:'Luật Giao dịch điện tử {2005}: giao kết HĐĐT là việc sử dụng {thông điệp dữ liệu} để tiến hành {một phần hoặc toàn bộ} giao dịch trong quá trình giao kết hợp đồng. Đó là quá trình {đàm phán}, {thương thảo}, {tạo lập} và {ký kết} hợp đồng thông qua trao đổi dữ liệu điện tử.'}], x:[]},
+ {id:'t3-2', sec:'lt', title:'Chào hàng điện tử', cards:[
+  {h:'Chào hàng (đề nghị giao kết)',t:'Chào hàng là một {đề nghị ký kết hợp đồng}: thể hiện rõ {ý định giao kết} và chịu {sự ràng buộc} của bên đề nghị ({bên bán}) đối với bên đã được xác định cụ thể. Hiệu lực: do {bên chào hàng ấn định}, hoặc sau khi bên được chào hàng {nhận được chào hàng}. Hình thức: {quảng cáo trên website}, quảng cáo bán hàng bằng {email}.'}], x:[]},
+ {id:'t3-3', sec:'lt', title:'Chấp nhận chào hàng', cards:[
+  {h:'Chấp nhận chào hàng',t:'Là việc chấp nhận {toàn bộ nội dung} của chào hàng trong {thời hạn hiệu lực} của chào hàng. Có hiệu lực khi {người chào hàng nhận được chấp nhận}. Hình thức: {email}; {quy trình tự động}.'}],
+  x:[{t:'tf',s:'Hợp đồng điện tử được giao kết khi người bán gửi đề nghị.',a:false,why:'Sai: hợp đồng giao kết khi bên chào hàng NHẬN ĐƯỢC chấp nhận chào hàng.'}]},
+ {id:'t3-4', sec:'lt', title:'Thời gian, địa điểm, chủ thể, phương tiện', cards:[
+  {h:'Thời gian và địa điểm',t:'Thời gian giao kết: khi {bên chào hàng nhận được chấp nhận} chào hàng. Địa điểm: do các bên {thỏa thuận}; nếu không có thì là {nơi cư trú} của cá nhân hoặc {trụ sở} của pháp nhân đã {đưa ra đề nghị} giao kết (Điều 17, 19 Luật Giao dịch điện tử).'},
+  {h:'Chủ thể và phương tiện',t:'Ba chủ thể: {bên đề nghị} giao kết; {bên được đề nghị}; {nhà cung cấp dịch vụ mạng} và {cơ quan chứng thực chữ ký điện tử}. Phương tiện: máy tính, laptop, máy tính bảng, điện thoại hoạt động trên công nghệ điện tử, {truyền dẫn không dây}, kỹ thuật số.'}], x:[]},
+ {id:'t3-5', sec:'lt', title:'Gửi và nhận thông điệp dữ liệu', cards:[
+  {h:'Thời điểm, địa điểm gửi',t:'Thời điểm gửi: khi thông điệp {nhập vào hệ thống thông tin} nằm {ngoài sự kiểm soát} của người khởi tạo (Điều 17). Địa điểm gửi: {trụ sở} của người khởi tạo nếu là tổ chức, {nơi cư trú} nếu là cá nhân; {không phụ thuộc nơi đặt máy chủ}.'},
+  {h:'Đã nhận và hình thức',t:'Người nhận được xem là {đã nhận} khi thông điệp được nhập vào hệ thống do người đó {chỉ định} và có thể truy cập, {kể cả khi chưa mở ra đọc} (Điều 18). Thư điện tử, {fax}, điện tín, điện báo đều là thông điệp dữ liệu (Điều 10).'}], x:[]},
+ {id:'t3-6', sec:'lt', title:'Thực hiện hợp đồng B2C · 8 bước', cards:[
+  {h:'Sau giao kết là thực hiện',t:'Ký kết (khách hàng → website → sản phẩm → HĐĐT) rồi tổ chức thực hiện ({sản xuất} + {phân phối} + {vận chuyển}). B2C gồm 8 bước: kiểm tra {thanh toán}; kiểm tra {hàng trong kho}; tổ chức {vận tải}; mua {bảo hiểm}; {sản xuất} hàng; mua sắm và {kho vận}; {liên hệ khách hàng}; xử lý {hàng trả lại}.'}], x:[]},
+ {id:'t3-v1', sec:'vd', title:'Chị Lan đặt giày trên bitis.com.vn', cards:[
+  {h:'Chào hàng và chấp nhận',t:'Chào hàng: Biti\'s đăng mẫu giày kèm {giá, size, điều kiện giao hàng} trên website. Chấp nhận: chị Lan chọn {size 37}, điền địa chỉ, {tích ô đồng ý điều khoản} và bấm Đặt hàng, tức chấp nhận toàn bộ chào hàng bằng {quy trình tự động}.'},
+  {h:'Thời điểm, chủ thể, thực hiện',t:'Thời điểm giao kết: khi {hệ thống của Biti\'s nhận được đơn} của chị Lan; website báo và gửi {email xác nhận}. Chủ thể: bên đề nghị {Biti\'s}, bên được đề nghị {chị Lan}, bên thứ ba là nhà mạng và {cổng thanh toán}. Thực hiện: kiểm tra thanh toán, kho, giao vận chuyển, xử lý {đổi size}.'}], x:[]},
+ {id:'t3-v2', sec:'vd', title:'Tình huống Digiland và Kodak', cards:[
+  {h:'Digiland (Singapore, 2003)',t:'Máy in laser giá {3.854 S$} bị ghi nhầm thành {66 S$}; sau 1 tuần có {1.008 đơn hàng}. Digiland từ chối thực hiện; kết quả: hợp đồng {không có hiệu lực} vì {lỗi vô ý} của người bán; người mua cố tình không nghi ngờ nhầm lẫn bị coi là {gian lận}.'},
+  {h:'Kodak (Anh)',t:'Website đã chấp nhận đơn và {gửi email xác nhận} đơn hàng cho khách nên Kodak {chấp nhận thiệt hại} khoảng {2 triệu USD}. So sánh hai vụ: việc {xác nhận đơn hàng} quyết định hợp đồng đã được giao kết hay chưa.'}],
+  x:[{t:'match',q:'Nối tình huống với kết quả',pairs:[['Digiland','Hợp đồng không có hiệu lực'],['Kodak','Chịu thiệt hại khoảng 2 triệu USD'],['Lý do Kodak thua','Đã gửi email xác nhận đơn']]}]}
+]},
+{id:'t4', color:'#58a700', title:'Câu 4 · Thẻ ghi nợ', lessons:[
+ {id:'t4-1', sec:'lt', title:'Khái niệm thẻ ghi nợ', cards:[
+  {h:'Thẻ thanh toán và thẻ ghi nợ',t:'Thẻ thanh toán là phương tiện thanh toán điện tử {phổ biến, tiện dụng nhất}, gồm {thẻ ghi nợ} và {thẻ tín dụng}. Thẻ ghi nợ ({Debit card}) là thẻ chi tiêu dựa trên {số dư tài khoản} thẻ hay {tài khoản tiền gửi}; tiền trong tài khoản người mua {ngay lập tức} được rút ra sau khi giao dịch được ấn định.'}], x:[]},
+ {id:'t4-2', sec:'lt', title:'Các bên tham gia', cards:[
+  {h:'6 bên trong sơ đồ',t:'{Chủ thẻ} → website của người bán ({đơn vị chấp nhận thẻ}) → {cổng thanh toán} (ví dụ OnePAY) → {ngân hàng thanh toán} → {tổ chức thẻ quốc tế} → {ngân hàng phát hành}.'}],
+  x:[{t:'order',q:'Xếp các bên theo đường đi của thông tin thẻ',items:['Chủ thẻ','Website người bán','Cổng thanh toán','Ngân hàng thanh toán','Tổ chức thẻ quốc tế','Ngân hàng phát hành']}]},
+ {id:'t4-3', sec:'lt', title:'Quy trình · bước 1 – 2', cards:[
+  {h:'Bước 1 · Nhập',t:'Người mua nhập thông tin thẻ ghi nợ ({số thẻ}, {mã số an toàn}, {thời hạn} của thẻ, {họ tên chủ sở hữu}, {địa chỉ thanh toán}) lên {website của người bán}.'},
+  {h:'Bước 2 · Gửi qua cổng',t:'Thông tin thẻ thông qua {cổng thanh toán} được gửi thẳng tới {ngân hàng thanh toán} (hoặc bên cung cấp dịch vụ thanh toán) mà {không lưu tại máy chủ của người bán}.'}], x:[]},
+ {id:'t4-4', sec:'lt', title:'Quy trình · bước 3 – 5', cards:[
+  {h:'Bước 3 · Tra soát',t:'Thông tin thẻ gửi tới {tổ chức phát hành thẻ} và {ngân hàng phát hành thẻ} để {tra soát tính hợp lý} của thẻ.'},
+  {h:'Bước 4 · Duyệt',t:'Ngân hàng thanh toán gửi thông tin {chấp nhận thanh toán} (hoặc {từ chối}) cho {đơn vị chấp nhận thẻ}; đồng thời gửi phản hồi tới {ngân hàng phát hành} thẻ.'},
+  {h:'Bước 5 · Báo',t:'Ngân hàng phát hành kết hợp {tổ chức phát hành thẻ quốc tế} thông qua cổng thanh toán {phản hồi trên website} và {thông tin lại chủ thẻ}.'}],
+  x:[{t:'order',q:'Sắp xếp 5 bước thanh toán bằng thẻ ghi nợ (Nhập – Gửi – Soát – Duyệt – Báo)',items:['Nhập thông tin thẻ lên website','Gửi qua cổng thanh toán tới ngân hàng thanh toán','Tra soát tại ngân hàng phát hành','Chấp nhận hoặc từ chối thanh toán','Phản hồi trên website, báo chủ thẻ']}]},
+ {id:'t4-5', sec:'lt', title:'Phân biệt với thẻ tín dụng', cards:[
+  {h:'Thẻ ghi nợ và thẻ tín dụng',t:'Thẻ ghi nợ: chi tiêu theo {số dư tài khoản}, tiền của {chính chủ thẻ}, bị rút {ngay sau giao dịch}, giới hạn trong {phạm vi số dư}. Thẻ tín dụng: chi tiêu tới một {hạn mức} nhất định và {thanh toán sau} một thời gian xác định, tiền {ngân hàng ứng trước}.'},
+  {h:'Ghi chú về thẻ tín dụng',t:'Thanh toán qua thẻ tín dụng chiếm khoảng {90%} tổng giá trị giao dịch qua Internet; nhà cung cấp thẻ nổi tiếng: {Visa}, {MasterCard}, {American Express}, EuroPay, {JCB}.'}],
+  x:[{t:'sort',q:'Thẻ ghi nợ hay thẻ tín dụng?',buckets:['Thẻ ghi nợ','Thẻ tín dụng'],items:[['Chi tiêu theo số dư tài khoản',0],['Tiền bị trừ ngay sau giao dịch',0],['Chi tiêu tới một hạn mức',1],['Thanh toán sau một thời gian',1],['Tiền ngân hàng ứng trước',1],['Tiền của chính chủ thẻ',0]]}]},
+ {id:'t4-6', sec:'lt', title:'Ưu, hạn chế, xử lý sự cố', cards:[
+  {h:'Ưu điểm và hạn chế',t:'Ưu: {nhanh chóng}, tiện lợi; tiết kiệm chi phí, thời gian; {không lo tiêu quá} số tiền mình có. Hạn chế: rủi ro {gian lận}, {lộ thông tin thẻ}; {lỗi kỹ thuật} (bị trừ tiền hai lần); nhiều người vẫn quen dùng {tiền mặt}.'},
+  {h:'Xử lý sự cố',t:'Thẻ bị dùng trái phép: gọi ngân hàng {khóa thẻ} và {tra soát}; người mua hủy đơn: ngân hàng {hoàn tiền} cho khách và hoàn phí cho người bán; ngân hàng lưu dữ liệu thẻ trên {máy tính độc lập} không truy cập trực tiếp được từ Internet.'}], x:[]},
+ {id:'t4-v1', sec:'vd', title:'Anh Nam trả 800.000 đồng', cards:[
+  {h:'Bước 1 – 3',t:'Anh Nam mua giày {800.000 đồng} trên bitis.com.vn bằng thẻ ghi nợ {Vietcombank}. (1) Anh nhập số thẻ, tên, thời hạn, mã số an toàn. (2) Thông tin đi qua {cổng thanh toán} đến ngân hàng thanh toán của Biti\'s; {máy chủ Biti\'s không giữ số thẻ}. (3) Vietcombank kiểm tra thẻ còn hiệu lực và tài khoản {còn đủ tiền}.'},
+  {h:'Bước 4 – 5',t:'(4) Biti\'s nhận kết quả {chấp nhận thanh toán}; 800.000 đồng {bị trừ ngay} khỏi tài khoản anh Nam. (5) Website báo {Thanh toán thành công}, anh Nam nhận {tin nhắn báo số dư}, Biti\'s tiến hành giao hàng.'}], x:[]}
+]},
+{id:'t5', color:'#e2a100', title:'Câu 5 · Séc điện tử', lessons:[
+ {id:'t5-1', sec:'lt', title:'Thanh toán điện tử · 8 hình thức', cards:[
+  {h:'Thanh toán điện tử',t:'Thanh toán điện tử là việc thanh toán tiền thông qua các {thông điệp điện tử} thay thế cho việc {trao tay tiền mặt}. 8 hình thức chủ yếu: {thẻ thanh toán}; {ví điện tử}; {tiền điện tử}; thanh toán qua {điện thoại di động}; thanh toán tại các {kiot} bán hàng; {séc điện tử}; {thư tín dụng điện tử}; {chuyển tiền điện tử}.'}], x:[]},
+ {id:'t5-2', sec:'lt', title:'Khái niệm séc điện tử', cards:[
+  {h:'Séc điện tử',t:'Séc điện tử ({Electronic Check}) là {phiên bản điện tử} hoặc {yêu cầu xuất trình điện tử} đối với {séc giấy} thông thường. Quy trình vận hành {tương tự như séc giấy} và thực hiện qua phương tiện điện tử nên {nhanh hơn}, {ít chi phí hơn}.'}], x:[]},
+ {id:'t5-3', sec:'lt', title:'Cách 1 · Print & Pay', cards:[
+  {h:'Phương pháp Print & Pay',t:'Khách hàng cần {mua một phần mềm} cho phép {in ra những tấm séc} và chuyển séc đó đến {ngân hàng của khách hàng} để nhận tiền. Ưu: {giảm tiền phí giao dịch}. Hạn chế: {tốn kém nhân công} và {thời gian}.'}], x:[]},
+ {id:'t5-4', sec:'lt', title:'Cách 2 · Trung tâm giao dịch', cards:[
+  {h:'Qua trung tâm giao dịch',t:'Thông tin trên séc điện tử được {mã hóa} và {chuyển trực tiếp đến ngân hàng}, xử lý trong vòng {48 giờ}. Ưu: giao dịch thực hiện {ngay} nên {nhanh hơn} Print & Pay. Hạn chế (slide không nêu): phụ thuộc {hệ thống mã hóa} và kết nối ngân hàng; có {phí dịch vụ}.'}],
+  x:[{t:'sort',q:'Print & Pay hay trung tâm giao dịch?',buckets:['Print & Pay','Trung tâm giao dịch'],items:[['Mua phần mềm in séc',0],['Giảm phí giao dịch',0],['Tốn nhân công và thời gian',0],['Mã hóa, chuyển thẳng ngân hàng',1],['Xử lý trong 48 giờ',1],['Nhanh hơn',1]]}]},
+ {id:'t5-5', sec:'lt', title:'So với séc giấy', cards:[
+  {h:'Giống và khác séc giấy',t:'Giống: quy trình {tương tự}; vẫn là {lệnh yêu cầu ngân hàng} trích tiền từ tài khoản {người ký phát} trả cho {người thụ hưởng}. Khác: qua phương tiện điện tử nên nhanh hơn, ít chi phí hơn; thông tin được {mã hóa} khi truyền. Phù hợp thanh toán {B2B} giá trị lớn. Hạn chế chung: {bảo mật}, {lỗi kỹ thuật}, đòi hỏi {hạ tầng công nghệ}.'}], x:[]},
+ {id:'t5-v1', sec:'vd', title:'Biti\'s trả 500 triệu tiền nguyên liệu', cards:[
+  {h:'Hai cách trả tiền',t:'Biti\'s trả {500 triệu đồng} tiền nguyên liệu cho nhà cung cấp. Print & Pay: kế toán dùng phần mềm {in tấm séc} rồi chuyển đến ngân hàng; tiết kiệm phí nhưng {mất công in, chuyển séc}. Trung tâm giao dịch: lập séc điện tử, thông tin được {mã hóa} và {chuyển thẳng đến ngân hàng}, xử lý trong {48 giờ}, không cần in ấn hay đi lại.'}], x:[]}
+]},
+{id:'t6', color:'#e5487f', title:'Câu 6 · Phân đoạn thị trường trong marketing điện tử', lessons:[
+ {id:'t6-1', sec:'lt', title:'Khái niệm', cards:[
+  {h:'Marketing điện tử (Philip Kotler)',t:'Marketing điện tử là quá trình {lập kế hoạch} về {sản phẩm}, {giá}, {phân phối} và {xúc tiến} đối với sản phẩm, dịch vụ và ý tưởng để đáp ứng nhu cầu của tổ chức và cá nhân dựa trên các {phương tiện điện tử} và {Internet}.'},
+  {h:'Phân đoạn thị trường',t:'Phân đoạn thị trường là quá trình chia {thị trường tổng thể} thành những {nhóm khách hàng} có {đặc điểm}, {nhu cầu} hoặc {hành vi} tương đối giống nhau; sau đó doanh nghiệp chọn {thị trường mục tiêu}. Đây là một trong {bốn nội dung} ứng dụng marketing điện tử trong doanh nghiệp.'}], x:[]},
+ {id:'t6-2', sec:'lt', title:'Tiêu chí phân đoạn', cards:[
+  {h:'Tiêu chí truyền thống',t:'Vẫn dùng: {địa lý} (vùng, thành thị, nông thôn); {nhân khẩu học} (tuổi, giới tính, thu nhập, nghề nghiệp); {tâm lý} (lối sống, sở thích); {hành vi} (lý do mua, mức độ sử dụng, mức độ trung thành).'},
+  {h:'Tiêu chí bổ sung của TMĐT',t:'TMĐT bổ sung: mức độ sử dụng {Internet}, {thư điện tử}, các {dịch vụ trên web}. Làm được vì doanh nghiệp thu thập thông tin khách hàng qua Internet {dễ dàng hơn} (xem gì, mua gì, xem mà không mua gì), nên chia nhóm {chính xác hơn} và {cá biệt hóa} sản phẩm.'}], x:[]},
+ {id:'t6-3', sec:'lt', title:'3 nhóm khách theo hành vi', cards:[
+  {h:'Ngó – Soi – Chốt',t:'Người xem hàng hóa ({viewers}): website cần {ấn tượng để thu hút} bằng từ ngữ, hình ảnh, thông tin đặc biệt. Người tìm hiểu ({seekers}): website cần {công cụ so sánh} sản phẩm, {nhận xét của khách hàng}, gợi ý, tư vấn. Người mua ({shoppers}): thiết kế để mua hàng {thuận tiện nhất}, đặc biệt chú trọng {giỏ mua hàng}.'}],
+  x:[{t:'match',q:'Nối nhóm khách với điều website cần làm',pairs:[['Viewers (người xem)','Ấn tượng, thu hút'],['Seekers (người tìm hiểu)','Công cụ so sánh, nhận xét'],['Shoppers (người mua)','Giỏ mua hàng thuận tiện']]}]},
+ {id:'t6-4', sec:'lt', title:'Ý nghĩa', cards:[
+  {h:'Ý nghĩa của phân đoạn',t:'Giúp chọn đúng {thị trường mục tiêu}, marketing {có mục tiêu}, {tương tác 1-1} thay cho quảng cáo rộng rãi một chiều; là cơ sở để {định vị sản phẩm} và xây dựng chiến lược {marketing hỗn hợp (4P)}; {tiết kiệm chi phí} marketing, tăng cường {quan hệ khách hàng}.'}], x:[]},
+ {id:'t6-v1', sec:'vd', title:'Biti\'s phân đoạn khi bán trực tuyến', cards:[
+  {h:'Theo nhân khẩu học và mức dùng Internet',t:'Học sinh, sinh viên, người trẻ dùng mạng xã hội nhiều: giới thiệu giày thể thao {Hunter} bằng {video ngắn}, {livestream} trên {TikTok Shop}. Phụ huynh mua cho con: quảng cáo trên {Facebook}, {Zalo}, nhấn mạnh {độ bền}, {giá hợp lý}.'},
+  {h:'Theo hành vi',t:'Viewers: trang chủ, video đẹp, {bộ sưu tập mới}, câu chuyện thương hiệu. Seekers: {bảng chọn size}, {bộ lọc} giá và kiểu dáng, {đánh giá và ảnh thật}, chatbox tư vấn. Shoppers: {giỏ hàng gọn}, nhiều cách thanh toán, {mã giảm giá} áp ngay, theo dõi đơn hàng.'}], x:[]}
+]},
+{id:'t7', color:'#4b6bfb', title:'Câu 7 · Kỹ thuật mã hóa thông tin', lessons:[
+ {id:'t7-1', sec:'lt', title:'Vị trí và khái niệm', cards:[
+  {h:'Kế hoạch an ninh TMĐT',t:'Gồm: (1) biện pháp đảm bảo an toàn cho {giao dịch} TMĐT; (2) biện pháp đảm bảo an toàn cho {hệ thống} TMĐT ({tường lửa}, {mạng riêng ảo VPN}); (3) một số biện pháp khác. Mã hóa thông tin thuộc nhóm {(1)}.'},
+  {h:'Mã hóa thông tin',t:'Mã hóa thông tin là kỹ thuật {biến đổi các dữ liệu} thành các {thông tin bảo mật} thông qua các {khóa giải mã}, nhằm đảm bảo {tính an toàn} của thông tin. Hai kiểu: mã hóa bằng {khóa bí mật}; mã hóa bằng {khóa công cộng}.'}], x:[]},
+ {id:'t7-2', sec:'lt', title:'Khóa bí mật (đối xứng)', cards:[
+  {h:'Mã hóa bằng khóa bí mật',t:'Còn gọi là mã hóa {đối xứng}, mã hóa khóa riêng: dùng {một khóa giải mã duy nhất} cho cả mã hóa và giải mã. Mã hóa do {người gửi} thực hiện; giải mã do {người nhận} thực hiện. Ưu: {đơn giản}, tốc độ {nhanh}. Hạn chế: các bên phải {tin tưởng nhau}.'}], x:[]},
+ {id:'t7-3', sec:'lt', title:'Khóa công cộng (không đối xứng)', cards:[
+  {h:'Mã hóa bằng khóa công cộng',t:'Còn gọi là mã hóa {không đối xứng}: dùng {2 loại khóa}, một khóa để mã hóa ({khóa công cộng}) và một khóa để giải mã ({khóa riêng}). Ưu: đảm bảo {tính riêng tư}, {bảo mật} và {tính toàn vẹn} của thông điệp. Hạn chế: {phức tạp hơn}, tốc độ {chậm}.'}], x:[]},
+ {id:'t7-4', sec:'lt', title:'So sánh hai kỹ thuật', cards:[
+  {h:'Số khóa, loại khóa, quản lý',t:'Khóa bí mật: {một khóa đơn}, khóa bí mật, quản lý {đơn giản nhưng khó quản lý}. Khóa công cộng: {một cặp khóa} (một bí mật, một công khai), quản lý cần {chứng nhận điện tử} và {bên tin cậy thứ ba}.'},
+  {h:'Tốc độ, sử dụng',t:'Khóa bí mật: tốc độ {nhanh}, dùng mã hóa {dữ liệu lớn} (hàng loạt). Khóa công cộng: tốc độ {chậm}, dùng cho ứng dụng có nhu cầu mã hóa nhỏ hơn như mã hóa {tài liệu nhỏ} hoặc {ký các thông điệp}.'}],
+  x:[{t:'sort',q:'Khóa bí mật hay khóa công cộng?',buckets:['Khóa bí mật','Khóa công cộng'],items:[['Một khóa đơn',0],['Một cặp khóa',1],['Nhanh, đơn giản',0],['Chậm, phức tạp',1],['Mã hóa dữ liệu lớn',0],['Ký các thông điệp',1],['Các bên phải tin nhau',0],['Cần bên tin cậy thứ ba',1]]}]},
+ {id:'t7-5', sec:'lt', title:'Biện pháp an toàn hệ thống (viết thêm)', cards:[
+  {h:'Tường lửa (Firewall)',t:'Tường lửa là thành phần của mạng, gồm {phần mềm}, {phần cứng} hoặc cả hai, cho phép người dùng của tổ chức {truy cập tài nguyên mạng khác}, đồng thời {ngăn cấm người không được phép} từ bên ngoài; mọi luồng thông tin {ra vào đều phải đi qua}, chỉ luồng {được phép} mới đi qua.'},
+  {h:'Mạng riêng ảo (VPN)',t:'VPN là {kết nối được mã hóa} qua Internet từ thiết bị đến mạng, giúp dữ liệu nhạy cảm được {truyền an toàn}, ngăn {nghe lén} và cho phép {làm việc từ xa}; truy cập cần tài khoản {được xác thực}.'}], x:[]},
+ {id:'t7-v1', sec:'vd', title:'An – Bình, ngân hàng và chữ ký số', cards:[
+  {h:'Khóa bí mật: An và Bình',t:'An và Bình thống nhất trước {một mật mã chung}; An dùng mật mã đó khóa tệp báo giá rồi gửi, Bình dùng {đúng mật mã đó} để mở. Nhanh, đơn giản nhưng hai bên phải {tin nhau}; nếu mật mã {lộ} thì ai cũng mở được.'},
+  {h:'Khóa công cộng: ngân hàng',t:'Ngân hàng {công bố khóa công cộng}; khách dùng khóa đó {mã hóa thông tin thẻ}; chỉ ngân hàng có {khóa riêng} mới giải mã được, người lạ chặn được cũng không đọc được. Ứng dụng: {chữ ký số} trong HĐĐT, chống {kẻ trộm trên mạng} (sniffer).'}], x:[]}
+]}
+];
+
+UNITS.forEach(u => u.subj = 'qtdvh'); KUNITS.forEach(u => u.subj = 'kds'); SUNITS.forEach(u => u.subj = 'scm'); TUNITS.forEach(u => u.subj = 'tmdt');
+const ALLU = UNITS.concat(KUNITS, SUNITS, TUNITS);
 const LES = [];
 ALLU.forEach((u, ui) => {
   u.pool = [...new Set(u.lessons.flatMap(l => l.cards.flatMap(c => kws(c.t))))];
@@ -726,7 +995,8 @@ ALLU.forEach((u, ui) => {
   }
 });
 
-const KEY = 'qtdvh-theory-v1';
+let SES = null; try { SES = JSON.parse(localStorage.getItem('theory-ses') || 'null'); } catch (e) {}
+const KEY = 'theory-gh:' + (SES ? SES.u : 'khach');
 let S = {};
 try { S = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
 S.best = S.best || {}; S.err = S.err || {}; S.xp = S.xp || 0; S.days = S.days || [];
@@ -737,7 +1007,7 @@ if (!S.v2) {
   const err = {};
   for (const [k, v] of Object.entries(S.err)) { const m = k.match(/^(u\d)\.(\d+)\.(\d+)$/); if (!m) { err[k] = v; continue; }
     const old = m[1] + '-' + m[2]; const nk = SPLIT[old] ? SPLIT[old][+m[3]] + '.0' : old + '.' + m[3]; err[nk] = (err[nk] || 0) + v; }
-  S.err = err; S.v2 = 1; try { localStorage.setItem('qtdvh-theory-v1', JSON.stringify(S)); } catch (e) {}
+  S.err = err; S.v2 = 1; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
 }
 if (!S.v3) {
   /* câu 3, câu 5 tách nhỏ: điểm cũ của mỗi phong cách/mô hình chép sang các bài con */
@@ -749,7 +1019,7 @@ if (!S.v3) {
     else { mv(o + '.0', b + '-lt.0'); mv(o + '.1', b + '-lt.1'); mv(o + '.2', b + '-uu.0'); mv(o + '.2', b + '-nh.0'); }
     [0, 1, 2].forEach(c => delete S.err[o + '.' + c]);
   });
-  S.v3 = 1; try { localStorage.setItem('qtdvh-theory-v1', JSON.stringify(S)); } catch (e) {}
+  S.v3 = 1; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
 }
 function MERGE(r) {
   const tl = S.t || 0, tr = r.t || 0;
@@ -757,34 +1027,36 @@ function MERGE(r) {
   if (tr > tl) { S.err = r.err || {}; if (r.subj) S.subj = r.subj; }
   S.xp = Math.max(S.xp || 0, r.xp || 0); S.days = [...new Set([...S.days, ...(r.days || [])])];
   S.v2 = S.v2 || r.v2; S.v3 = S.v3 || r.v3; S.t = Math.max(tl, tr);
+  S.nap = Object.assign({}, r.nap || {}, S.nap || {});
+  const ga = (r.napG || {}), gb = (S.napG = S.napG || {}); for (const k in ga) { const low = k === 'match' || k === 'mem'; if (gb[k] === undefined || (low ? ga[k] < gb[k] : ga[k] > gb[k])) gb[k] = ga[k]; }
 }
-function AFTER() { if (!$('home').classList.contains('hide')) home(); }
-/* đồng bộ tiến độ qua tài khoản Claude: học máy nào cũng thấy */
+function AFTER() { if (!$('home').classList.contains('hide')) home(); else if (!$('nap').classList.contains('hide')) drawNap(); }
+/* đồng bộ tiến trình qua tài khoản (Firestore REST) */
+const FB = {apiKey: 'AIzaSyAZEQwLGahvQgdMLuMzNhv4gPryIYz29vg', projectId: 'ontaphocphan'};
 const CLOUD = (() => {
-  let ref = null, busy = false, again = false, tm = null;
+  let url = null, busy = false, again = false, tm = null;
   const say = t => { const el = document.getElementById('sync'); if (el) el.textContent = t; };
   const localSave = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
-  const pull = async () => { const snap = await ref.get(); if (snap.exists) { let r = null; try { r = JSON.parse(snap.data().json || 'null'); } catch (e) {} if (r) MERGE(r); } };
+  const pull = async () => { const r = await fetch(url); if (r.status === 404) return; if (!r.ok) throw new Error(r.status);
+    const d = await r.json(); let x = null; try { x = JSON.parse(d.fields.json.stringValue); } catch (e) {} if (x) MERGE(x); };
   const push = async () => {
-    if (!ref) return; if (busy) { again = true; return; } busy = true; say('☁ Đang lưu…');
-    try { await pull(); localSave(); await ref.set({json: JSON.stringify(S), t: Date.now()}); say('☁ Đã lưu'); }
+    if (!url) return; if (busy) { again = true; return; } busy = true; say('☁ Đang lưu…');
+    try { await pull(); localSave();
+      const r = await fetch(url, {method: 'PATCH', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({fields: {json: {stringValue: JSON.stringify(S)}, t: {integerValue: String(Date.now())}}})});
+      if (!r.ok) throw new Error(r.status); say('☁ Đã lưu'); }
     catch (e) { say('⚠ Lưu tạm trên máy'); }
     busy = false; if (again) { again = false; push(); }
   };
-  say('☁ …');
   (async () => {
-    try {
-      if (!window.claude || !window.claude.use) throw 0;
-      const [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
-      if (!db || !user) throw 0;
-      const id = await user.id(); if (!id) throw 0;
-      ref = db.doc(`data/users/${id}/progress`);
-      await Promise.race([pull(), new Promise((_, j) => setTimeout(() => j(new Error('timeout')), 10000))]);
-      localSave(); AFTER(); say('☁ Đã đồng bộ'); push();
-    } catch (e) { if (!ref) say('Chỉ lưu trên máy'); else say('⚠ Chưa tải được'); }
+    if (!SES || !FB.apiKey || !FB.projectId) { say('Chỉ lưu trên máy'); return; }
+    url = `https://firestore.googleapis.com/v1/projects/${FB.projectId}/databases/(default)/documents/progress/${SES.d}?key=${FB.apiKey}`;
+    say('☁ …');
+    try { await Promise.race([pull(), new Promise((_, j) => setTimeout(() => j(new Error('timeout')), 10000))]);
+      localSave(); AFTER(); say('☁ Đã đồng bộ'); push(); }
+    catch (e) { say('⚠ Chưa tải được'); }
   })();
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && tm) { clearTimeout(tm); tm = null; push(); } });
-  return {kick() { if (!ref) return; clearTimeout(tm); tm = setTimeout(() => { tm = null; push(); }, 2000); }, localSave};
+  return {kick() { if (!url) return; clearTimeout(tm); tm = setTimeout(() => { tm = null; push(); }, 2000); }, localSave};
 })();
 const save = () => { S.t = Date.now(); CLOUD.localSave(); CLOUD.kick(); };
 const dkey = d => d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
@@ -792,12 +1064,338 @@ function streak() { let n = 0; const d = new Date(); const has = x => S.days.inc
 
 /* ---------- home ---------- */
 const PLAN = [['Ngày 1', 'Câu 1 + Câu 2', [0, 1]], ['Ngày 2', 'Câu 3 + Câu 4, ôn nhanh', [2, 3]], ['Ngày 3', 'Câu 5 + 5 bài tổng ôn', [4]]];
-function show(id) { ['home', 'play', 'end'].forEach(x => $(x).classList.toggle('hide', x !== id)); window.scrollTo(0, 0); }
+function show(id) { ['home', 'play', 'end', 'nap'].forEach(x => $(x).classList.toggle('hide', x !== id)); window.scrollTo(0, 0); }
 const passed = l => (S.best[l.id] || 0) >= 90;
 const SUBJS = {qtdvh: ['Quản trị đa văn hoá'], kds: ['Kinh doanh số', 'Kinh doanh số · 6 câu tự luận', 'Mỗi câu có 2 phần: Lý thuyết và Ví dụ. Ôn dần từng bài nhỏ, đạt từ 90% là qua; cuối mỗi phần có bài tổng ôn tự viết lại.'], scm: ['Quản trị chuỗi cung ứng', 'Chuỗi cung ứng · thẻ công ty + 10 câu tự luận', 'Thuộc thẻ Vinamilk và Viettel Post trước (số liệu dùng cho mọi câu), rồi học từng câu: phần Lý thuyết và phần Ví dụ riêng, đạt từ 90% là qua.']};
-let SUBJ = SUBJS[location.hash.slice(1)] ? location.hash.slice(1) : (SUBJS[S.subj] ? S.subj : 'qtdvh');
+SUBJS.tmdt = ['Thương mại điện tử', 'Thương mại điện tử · 7 câu tự luận', 'Mỗi câu có 2 phần: Lý thuyết và Ví dụ (Biti\'s). Ôn từng bài nhỏ, đạt từ 90% là qua; cuối mỗi phần có bài tổng ôn tự viết lại.'];
+const OPEN = ['tmdt', 'scm'];
+let SUBJ = OPEN.includes(location.hash.slice(1)) ? location.hash.slice(1) : (OPEN.includes(S.subj) ? S.subj : 'tmdt');
 const SU = () => ALLU.filter(u => u.subj === SUBJ);
 $('subj').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (!b) return; SUBJ = b.dataset.s; S.subj = SUBJ; save(); history.replaceState(null, '', '#' + SUBJ); home(); });
+/* ---------- Câu III · 8 quốc gia · nạp nhanh ---------- */
+const PTS = [
+  ['🗣️', 'Nói', 'Ngôn ngữ'], ['👋', 'Chào', 'Chào hỏi'], ['🪪', 'Thiếp', 'Trao danh thiếp'], ['🎁', 'Quà', 'Tặng quà'],
+  ['👔', 'Áo', 'Trang phục'], ['⏰', 'Giờ', 'Thời gian hẹn'], ['🍜', 'Ăn', 'Dùng bữa'], ['💬', 'Chuyện', 'Chủ đề nên / tránh']
+];
+const NATIONS = [
+  {k: 'cn', f: '🇨🇳', n: 'Trung Quốc', c: '#e8453c', vibe: 'Thể diện và thứ bậc: làm bạn trước, ký hợp đồng sau.',
+    p: ['Tiếng Trung phổ thông, nên có phiên dịch, tài liệu song ngữ. Nói gián tiếp, ít khi từ chối thẳng để giữ thể diện. Không giơ ngón tay út.',
+      'Chào người cao tuổi, chức cao nhất trước. Bắt tay nhẹ, hơi cúi người. Giới thiệu ai thì dùng cả bàn tay ngửa, không chỉ một ngón.',
+      'Coi danh thiếp như một lời chào. Trao và nhận bằng hai tay, đọc qua rồi mới cất.',
+      'Thích quà phong thủy, ý nghĩa tốt lành. KHÔNG tặng đồng hồ vì "tặng đồng hồ" đồng âm với "đi đưa tang". Không mở quà trước mặt người tặng.',
+      'Nam vest sẫm màu, cà vạt, không mặc quần bò. Nữ chỉn chu, không lòe loẹt.',
+      'Đúng giờ, tốt nhất đến sớm khoảng 5 phút.',
+      'Người lớn, chức cao ngồi giữa và ăn trước. Không chỉ đũa, không cắm đũa vào bát (giống đám tang). Không tự rót rượu: cấp trên rót cho cấp dưới, nam rót cho nữ.',
+      'Nên: thời tiết, ẩm thực, phong tục; khen vừa phải. Tránh: chính trị, chê văn hóa địa phương.'],
+    sum: 'Tôn trọng thứ bậc, giữ thể diện, kiên nhẫn xây quan hệ.',
+    hot: ['Tặng đồng hồ = "đi đưa tang"', 'Không giơ ngón tay út', 'Cấp trên rót rượu cho cấp dưới, nam rót cho nữ', 'Giới thiệu người khác bằng cả bàn tay ngửa'], hi: [3, 0, 6, 1]},
+  {k: 'th', f: '🇹🇭', n: 'Thái Lan', c: '#2d4a9e', vibe: 'Xứ Phật giáo và Hoàng gia: nhẹ nhàng, mỉm cười, giữ hòa khí.',
+    p: ['Tiếng Thái; tiếng Anh chưa phổ biến nên nói chậm, rõ. Nói nhẹ nhàng, thêm "khrap/kha" cuối câu. Nụ cười chưa chắc là đồng ý.',
+      'Chào "wai": chắp hai tay trước ngực, cúi nhẹ, nói "Sawasdee". Người nhỏ chào trước. Gọi "Khun" + tên. Không chạm vào đầu, không chỉ bằng chân.',
+      'Trao bằng tay phải, cho người chức cao nhất trước. In một mặt tiếng Anh, một mặt tiếng Thái.',
+      'Quà nhỏ (đặc sản, bánh kẹo, trái cây), giấy gói màu tươi sáng. Tránh giấy đen vì gắn với tang lễ. Trao tay phải, họ không mở ngay.',
+      'Lịch sự, kín đáo, áo che vai. Tránh mặc toàn màu đen.',
+      'Mình đúng giờ. Họ có thể trễ (Bangkok hay tắc đường) thì kiên nhẫn, không tỏ ra khó chịu.',
+      'Thìa tay phải, nĩa tay trái để đẩy thức ăn vào thìa; đũa chỉ dùng cho món mì. Chờ chủ tiệc mời; người mời thường là người trả tiền.',
+      'Nên: ẩm thực, du lịch, thể thao, gia đình. Tuyệt đối không chê Hoàng gia; tránh chỉ trích Phật giáo, chính trị; không nổi nóng.'],
+    sum: 'Nhã nhặn, tôn trọng Hoàng gia và tôn giáo, giữ không khí vui vẻ.',
+    hot: ['Chào "wai", nói "Sawasdee"', 'Gọi đối tác là "Khun" + tên', 'Không chạm vào đầu người khác', 'Ăn bằng thìa + nĩa, đũa chỉ cho món mì', 'Tránh giấy gói quà màu đen'], hi: [1, 1, 1, 6, 3]},
+  {k: 'in', f: '🇮🇳', n: 'Ấn Độ', c: '#f08a24', vibe: 'Đa tôn giáo, trọng thứ bậc: tay phải cho mọi thứ, kiên nhẫn với thời gian.',
+    p: ['Tiếng Anh là ngôn ngữ kinh doanh. "Vâng" có thể là "không biết", nói "vâng" mà ngập ngừng có khi là "không", nên hỏi lại để xác nhận.',
+      'Bắt tay nhẹ (chặt quá là thiếu lịch sự) hoặc chào "Namaste": chắp tay trước ngực, hơi cúi đầu.',
+      'Trao và nhận bằng tay phải (tay may mắn, sạch sẽ); không dùng tay trái.',
+      'Quà mang tính dân tộc của người tặng (đặc sản, đồ thủ công Việt Nam), trao tay phải. Không tặng rượu, không đồ làm từ da bò vì bò linh thiêng với người Hindu.',
+      'Mặc com-lê quanh năm vì phòng điều hòa của họ rất lạnh, chỉ khoảng 18°C. Nữ kín đáo.',
+      'Họ trễ 15 phút là bình thường, có khi cả tiếng. Nhưng mình trễ thì bị coi là thiếu tôn trọng, nên mình đến đúng giờ và kiên nhẫn chờ.',
+      'Không dùng rượu. Ăn và chuyền món bằng tay phải. Nhiều người ăn chay; Hindu không ăn bò, Hồi giáo không ăn lợn. Ăn tráng miệng xong thì cáo từ.',
+      'Nên: cricket, lịch sử, văn hóa Ấn Độ. Tránh: nghèo đói, hệ thống giai cấp, nhập cư.'],
+    sum: 'Tôn trọng tôn giáo, dùng tay phải, kiên nhẫn về giờ giấc, luôn xác nhận lại thỏa thuận.',
+    hot: ['"Vâng" chưa chắc là đồng ý', 'Mặc com-lê cả mùa hè vì phòng lạnh 18°C', 'Họ trễ 15 phút vẫn bình thường', 'Ăn tráng miệng xong là nên về', 'Nói chuyện cricket là ghi điểm', 'Không tặng đồ làm từ da bò'], hi: [0, 4, 5, 6, 7, 3]},
+  {k: 'us', f: '🇺🇸', n: 'Mỹ', c: '#3c5bd6', vibe: 'Văn hóa ngữ cảnh thấp: thẳng, nhanh, đúng giờ, tôn trọng riêng tư.',
+    p: ['Tiếng Anh. Nói thẳng, đi thẳng vào vấn đề. Nhìn vào mắt và dùng cử chỉ tay chân khi nói.',
+      'Bắt tay chặt bằng cả bàn tay: nhiệt tình, thân thiện, tự tin.',
+      'Danh thiếp không quan trọng: họ nhìn lướt rồi cho vào túi, mình đừng phật ý.',
+      'Tặng quà không phải tập quán, dễ làm họ bối rối vì không có quà đáp lại. Nếu tặng thì quà nhỏ lưu niệm; quà đắt dễ bị coi là hối lộ.',
+      'Com-lê sẫm màu, cà vạt; mùa hè hoặc dịp ít trang trọng có thể mặc màu sáng. Gọn gàng quan trọng hơn kiểu cách.',
+      'Rất đúng giờ. Trễ bị hiểu là coi thường đối tác hoặc kém sắp xếp thời gian.',
+      'Muốn gọi phục vụ thì giơ tay lên cao, không vẫy, không chỉ ngón trỏ. Có thể bàn công việc ngay trong bữa ăn.',
+      'Nên: thành tựu sự nghiệp, du lịch, thể thao. Tránh: tuổi tác, hôn nhân, gia đình, thu nhập.'],
+    sum: 'Thẳng thắn, đúng giờ, số liệu rõ ràng, tôn trọng riêng tư.',
+    hot: ['Bắt tay chặt bằng cả bàn tay', 'Danh thiếp nhìn lướt rồi cho vào túi', 'Gọi phục vụ thì giơ tay lên cao', 'Bàn công việc ngay trong bữa ăn', 'Đừng hỏi tuổi, lương, hôn nhân'], hi: [1, 2, 6, 6, 7]},
+  {k: 'jp', f: '🇯🇵', n: 'Nhật Bản', c: '#c8102e', vibe: 'Ngữ cảnh cao: chỉn chu từng chi tiết, đúng giờ tuyệt đối, quyết định tập thể.',
+    p: ['Tiếng Nhật, nhiều kính ngữ. Nói ẩn ý, tránh nói "không" thẳng; nên có phiên dịch. Khum ngón cái và ngón trỏ thành vòng tròn nghĩa là "tiền".',
+      'Cúi chào: đối phương càng cao thì mình càng cúi thấp. Không nhìn chằm chằm vào mắt. Nếu họ bắt tay thì bắt nhẹ.',
+      'Rất coi trọng. In 2 mặt Nhật – Anh; đưa bằng hai tay, mặt tiếng Nhật ngửa lên, kèm cúi chào. Nhận xong đọc kỹ, đặt ngay ngắn trên bàn.',
+      'Tặng quà là một nghệ thuật: gói cẩn thận, trao bằng hai tay, tránh số lượng 4 và 9, không mở trước mặt người tặng.',
+      'Kín đáo, tinh tế, sạch, không nhàu: vest tối, sơ mi trắng. Đi tất lành lặn vì có thể phải tháo giày.',
+      'Tuyệt đối đúng giờ, đến sớm 5–10 phút. Họ rất mất cảm tình với người trễ hẹn.',
+      'Cảm ơn trước và sau khi ăn. Ăn sạch đến hạt cơm cuối cùng. Không cắn đôi thức ăn, không cắm đũa vào bát, không gắp chuyền từ đũa sang đũa.',
+      'Nên: lịch sử, văn hóa, nghệ thuật, ẩm thực Nhật. Tránh: chiến tranh thế giới, tranh luận gay gắt, phản bác thẳng.'],
+    sum: 'Đúng giờ tuyệt đối, chỉn chu từng chi tiết, kiên nhẫn vì họ quyết định tập thể.',
+    hot: ['Khum ngón tay thành vòng tròn = "tiền"', 'Đối phương càng cao, mình càng cúi thấp', 'Đặt danh thiếp ngay ngắn trên bàn', 'Đi tất lành lặn vì có thể phải tháo giày', 'Ăn sạch đến hạt cơm cuối cùng', 'Tránh quà số lượng 4 và 9'], hi: [0, 1, 2, 4, 6, 3]},
+  {k: 'kr', f: '🇰🇷', n: 'Hàn Quốc', c: '#0f64cd', vibe: 'Nho giáo: tuổi tác, thứ bậc, kính ngữ trong từng cử chỉ.',
+    p: ['Dùng kính ngữ với người lớn tuổi, cấp trên; gọi họ kèm chức danh. Đứng thẳng, tránh cử chỉ quá thân mật.',
+      'Cúi đầu chào trước rồi mới bắt tay. Chào người lớn tuổi, chức cao trước.',
+      'Trao và nhận bằng hai tay (hoặc tay phải, tay trái đỡ cổ tay). In một mặt Anh, một mặt Hàn. Không viết tên người khác bằng mực đỏ.',
+      'Không cần đắt nhưng phải gói đẹp; trao và nhận hai tay, không mở ngay. Tránh bộ 4 món (số 4 đồng âm "tử") và vật sắc nhọn như dao, kéo.',
+      'Nam vest tối, sơ mi sáng, cà vạt. Nữ kín đáo, màu nhã, không lòe loẹt.',
+      'Rất đúng giờ; có việc đột xuất phải báo trước.',
+      'Người lớn, cấp trên ăn trước. Không cắm đũa vào bát. Rót rượu cho người khác, không tự rót; nhận ly bằng hai tay.',
+      'Nên: công việc, văn hóa, du lịch, ẩm thực Hàn. Tránh: chính trị (nhất là Hàn – Triều), tôn giáo, thu nhập, chuyện riêng.'],
+    sum: 'Tôn kính người lớn tuổi, chức vụ cao, chú trọng lễ nghi trong từng cử chỉ.',
+    hot: ['Không viết tên người khác bằng mực đỏ', 'Số 4 đồng âm với "tử"', 'Cúi chào trước rồi mới bắt tay', 'Tránh nhắc quan hệ Hàn – Triều', 'Gọi đối tác kèm chức danh'], hi: [2, 3, 1, 7, 0]},
+  {k: 'nl', f: '🇳🇱', n: 'Hà Lan', c: '#e8761c', vibe: 'Bình đẳng, thẳng thắn: có là có, không là không; kế hoạch là trên hết.',
+    p: ['Tiếng Hà Lan nhưng doanh nhân nói tiếng Anh rất tốt. Nói rất thẳng, phản biện trực tiếp: đó là trung thực, không phải thiếu lịch sự, nên mình cũng trả lời rõ ràng.',
+      'Bắt tay chắc, nhanh, nhìn vào mắt, tự giới thiệu họ tên; bắt tay từng người cả lúc đến và lúc về.',
+      'Trao đơn giản ở đầu buổi gặp, không có nghi thức; tiếng Anh là đủ, ghi rõ chức danh, học vị.',
+      'Không phổ biến. Nếu tặng thì quà nhỏ, giản dị (sô-cô-la, hoa, sách), thường sau khi ký hợp đồng; quà đắt dễ bị coi là hối lộ. Họ mở quà ngay.',
+      'Giản dị nhưng chỉn chu, không phô trương; vest tối khi đàm phán, ít trang sức đắt tiền.',
+      'Cực kỳ đúng giờ, làm việc theo lịch. Trễ vài phút cũng phải gọi báo và xin lỗi.',
+      'Dao nĩa kiểu châu Âu, chờ chủ nhà mời, ăn hết phần. Không nói rõ là mời thì ai trả phần nấy.',
+      'Nên: bóng đá, du lịch, công việc, thời sự. Tránh: thu nhập, tài sản, tôn giáo, chuyện riêng, khoe khoang.'],
+    sum: 'Đúng giờ, chuẩn bị kỹ số liệu, nói thẳng nói thật, giữ đúng cam kết.',
+    hot: ['Có là có, không là không', 'Bắt tay từng người cả lúc đến lẫn lúc về', 'Mở quà ngay khi nhận', 'Đi ăn: ai trả phần nấy nếu không nói rõ là mời', 'Nói chuyện bóng đá'], hi: [0, 1, 3, 6, 7]},
+  {k: 'sg', f: '🇸🇬', n: 'Singapore', c: '#d6213a', vibe: 'Đa sắc tộc (Hoa, Mã Lai, Ấn): kỷ luật, luật nghiêm, tôn trọng khác biệt.',
+    p: ['4 ngôn ngữ chính thức: Anh, Hoa, Mã Lai, Tamil; tiếng Anh dùng trong kinh doanh. Nói ngắn gọn, hiệu quả nhưng giữ thể diện, không phản bác gay gắt trước đông người.',
+      'Bắt tay nhẹ; chào người lớn, chức cao trước; gọi kèm Mr./Ms. hoặc chức danh. Với phụ nữ Hồi giáo thì chờ họ đưa tay trước, không thì gật đầu mỉm cười.',
+      'Trao ngay sau khi giới thiệu, bằng hai tay, mặt chữ hướng về người nhận. Đọc kỹ rồi cất; không viết lên, không nhét túi quần sau.',
+      'Luật chống tham nhũng rất nghiêm nên chỉ tặng quà nhỏ, tốt nhất tặng chung cả nhóm. Chọn theo sắc tộc: người Hoa tránh đồng hồ, dao kéo, số 4; người Mã Lai tránh rượu, đồ từ lợn; người Ấn tránh đồ da bò.',
+      'Trời nóng: sơ mi dài tay, quần âu, cà vạt (vest cho dịp trang trọng). Nữ kín đáo, gọn gàng.',
+      'Rất đúng giờ, hẹn trước; đến muộn bị coi là thiếu tôn trọng.',
+      'Chờ chủ tiệc mời. Người Hoa dùng đũa, người Mã Lai và Ấn ăn bằng tay phải; không cắm đũa vào bát. Hồi giáo kiêng lợn, rượu; Hindu kiêng bò.',
+      'Nên: ẩm thực, du lịch, kinh tế, sự phát triển của Singapore. Tránh: tôn giáo, sắc tộc, chính trị, chê luật nước họ.'],
+    sum: 'Chuyên nghiệp, đúng giờ, minh bạch, tôn trọng khác biệt tôn giáo và sắc tộc.',
+    hot: ['4 ngôn ngữ chính thức', 'Phụ nữ Hồi giáo: chờ họ đưa tay trước', 'Luật chống tham nhũng nghiêm, quà tặng chung cả nhóm', 'Không nhét danh thiếp vào túi quần sau', 'Chọn quà theo sắc tộc của đối tác'], hi: [0, 1, 3, 2, 3]}
+];
+const CMP = [
+  [['Nói thẳng', 'us nl'], ['Nói vòng, giữ thể diện', 'cn jp th sg'], ['Kính ngữ', 'jp kr'], ['"Vâng" / nụ cười chưa chắc là đồng ý', 'in th']],
+  [['Cúi chào', 'jp kr'], ['Chắp tay: wai / Namaste', 'th in'], ['Bắt tay chặt', 'us nl'], ['Bắt tay nhẹ', 'cn in sg'], ['Chào người lớn, chức cao trước', 'cn kr sg']],
+  [['Hai tay', 'cn jp kr sg'], ['Tay phải', 'in th'], ['Không có nghi thức', 'us nl'], ['In 2 mặt ngôn ngữ', 'jp kr th']],
+  [['Kiêng số 4 (Nhật còn kiêng 9)', 'jp kr sg'], ['Kiêng đồ vật: đồng hồ / dao kéo / da bò / giấy đen', 'cn kr in th sg'], ['Quà nhỏ vì sợ bị coi là hối lộ', 'us nl sg'], ['Mở quà ngay', 'nl'], ['Không mở trước mặt', 'cn jp kr th']],
+  [['Vest sẫm, cà vạt', 'cn us jp kr'], ['Com-lê quanh năm (phòng 18°C)', 'in'], ['Tất lành lặn (tháo giày)', 'jp'], ['Sơ mi dài tay vì nóng', 'sg'], ['Tránh toàn đen', 'th'], ['Giản dị, không phô trương', 'nl']],
+  [['Đúng giờ tuyệt đối', 'jp nl us kr sg'], ['Đến sớm 5 phút', 'cn'], ['Họ trễ được, mình vẫn đúng giờ', 'in th']],
+  [['Không cắm đũa vào bát', 'cn jp kr sg'], ['Không tự rót rượu', 'cn kr'], ['Không rượu, tay phải', 'in'], ['Thìa + nĩa', 'th'], ['Dao nĩa, ai trả phần nấy', 'nl'], ['Ăn sạch hạt cơm cuối', 'jp'], ['Bàn việc ngay trong bữa', 'us']],
+  [['Tránh chính trị', 'cn th kr sg'], ['Tránh chiến tranh', 'jp'], ['Tránh Hoàng gia', 'th'], ['Tránh nghèo đói, giai cấp', 'in'], ['Tránh tuổi, lương, hôn nhân', 'us'], ['Tránh thu nhập, khoe khoang', 'nl'], ['Nên: cricket / bóng đá', 'in nl']]
+];
+const INTRO = {"cn": "Trung Quốc là nền văn hóa trọng thứ bậc, thể diện và các mối quan hệ.", "th": "Thái Lan là đất nước Phật giáo, trọng thứ bậc, sự hòa nhã và “giữ thể diện”.", "in": "Ấn Độ là đất nước đa tôn giáo, trọng thứ bậc và có khoảng cách quyền lực cao.", "us": "Hoa Kỳ là nền văn hóa ngữ cảnh thấp, đề cao cá nhân, thời gian và hiệu quả công việc.", "jp": "Nhật Bản là nền văn hóa ngữ cảnh cao, trọng thứ bậc, sự hòa hợp và chuẩn mực trong từng chi tiết.", "kr": "Hàn Quốc chịu ảnh hưởng sâu của Nho giáo, rất trọng tuổi tác, thứ bậc và lễ nghi.", "nl": "Hà Lan là nền văn hóa ngữ cảnh thấp, bình đẳng, thẳng thắn và rất coi trọng kế hoạch.", "sg": "Singapore là xã hội đa sắc tộc (Hoa, Mã Lai, Ấn Độ), kỷ luật, coi trọng pháp luật và hiệu quả."};
+const TRAIT = {"cn": "Trọng thứ bậc, thể diện và các mối quan hệ", "th": "Đất nước Phật giáo, trọng sự hòa nhã", "in": "Đa tôn giáo, khoảng cách quyền lực cao", "us": "Ngữ cảnh thấp, đề cao cá nhân, thời gian và hiệu quả", "jp": "Ngữ cảnh cao, trọng hòa hợp và chuẩn mực trong từng chi tiết", "kr": "Chịu ảnh hưởng sâu của Nho giáo, trọng tuổi tác và lễ nghi", "nl": "Ngữ cảnh thấp, bình đẳng, rất coi trọng kế hoạch", "sg": "Đa sắc tộc, kỷ luật, coi trọng pháp luật"};
+NATIONS.forEach(x => { x.intro = INTRO[x.k]; x.trait = TRAIT[x.k]; });
+const mobai = x => `Trong bối cảnh hội nhập kinh tế quốc tế, mỗi quốc gia có những nét văn hóa giao tiếp kinh doanh riêng; hiểu và tôn trọng sự khác biệt đó là chìa khóa để buổi đàm phán thành công. <mark>${esc(x.intro)}</mark> Vì vậy, khi chuẩn bị đàm phán đơn hàng xuất khẩu với đối tác ${x.n}, công ty cần lưu ý 8 điểm sau: ngôn ngữ, chào hỏi, trao danh thiếp, tặng quà, trang phục, thời gian hẹn, dùng bữa và chủ đề giao tiếp.`;
+const ketbai = x => `Tóm lại, với đối tác ${x.n} cần <mark>${esc(x.sum[0].toLowerCase() + x.sum.slice(1, -1))}</mark>. Chuẩn bị kỹ những điểm trên sẽ giúp doanh nghiệp tạo thiện cảm, xây dựng lòng tin và tăng khả năng đàm phán thành công.`;
+const ptl = pi => pi < 0 ? '📝 Mở bài' : PTS[pi][0] + ' ' + PTS[pi][2];
+const detail = (k, pi) => pi < 0 ? NBY[k].intro : NBY[k].p[pi];
+const NBY = Object.fromEntries(NATIONS.map(x => [x.k, x]));
+let napTab = 'nuoc', napN = null, napStep = 0, napPt = 0, napQ = null, napStreak = 0;
+function openNap() { S.nap = S.nap || {}; napN = null; drawNap(); ['home', 'play', 'end'].forEach(x => $(x).classList.add('hide')); $('nap').classList.remove('hide'); window.scrollTo(0, 0); }
+function closeNap() { $('nap').classList.add('hide'); home(); }
+function drawNap() {
+  const done = NATIONS.filter(x => S.nap && S.nap[x.k]).length;
+  $('napTabs').querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === napTab));
+  const box = $('napBody');
+  if (napTab === 'nuoc' && napN) return drawNation(box);
+  if (napTab === 'nuoc') {
+    box.innerHTML = `<p class="napP">Đã nạp <b>${done}/8</b> nước. Mỗi nước: mở bài → 8 bước của buổi gặp → kết bài, mỗi lần chạm hiện một phần.</p>
+      <details class="khung" open><summary>📝 Dạng đề và khung bài 3 điểm (đọc trước)</summary>
+      <p class="de">“Giả sử bạn làm việc tại phòng xuất nhập khẩu của một doanh nghiệp Việt Nam. Công ty bạn đang chuẩn bị cho buổi đàm phán với một công ty của <b>[quốc gia]</b> về đơn hàng xuất khẩu sắp tới. Bạn cần lưu ý những gì khi giao tiếp với các đối tác <b>[quốc gia]</b>?”</p>
+      <ol><li><b>Mở bài (2–3 câu):</b> bối cảnh hội nhập, hiểu khác biệt văn hóa là chìa khóa → <mark>1 câu đặc trưng văn hóa của nước đó</mark> → “cần lưu ý 8 điểm sau”.</li>
+      <li><b>Thân bài:</b> NÓI → CHÀO → THIẾP → QUÀ → ÁO → GIỜ → ĂN → CHUYỆN, mỗi điểm 2–3 ý.</li>
+      <li><b>Kết bài (1–2 câu):</b> “Tóm lại, với đối tác … cần <mark>…</mark>” + lợi ích: tạo thiện cảm, xây dựng lòng tin, đàm phán thành công.</li></ol>
+      <p class="tip2">Câu đầu và câu cuối của mở bài, kết bài dùng chung cho mọi nước. Em chỉ cần thuộc phần <mark>tô màu</mark> riêng của từng nước.</p></details>
+      <div class="ngrid">${NATIONS.map(x => `<button class="nc" data-n="${x.k}" style="--c:${x.c}"><span class="fl">${x.f}</span><b>${x.n}</b><small>${esc(x.vibe.split(':')[0])}</small>${S.nap[x.k] ? '<i class="tick">✓</i>' : ''}</button>`).join('')}</div>`;
+    return;
+  }
+  if (napTab === 'so') {
+    const [ic, , name] = PTS[napPt];
+    box.innerHTML = `<div class="ptabs">${PTS.map((p, i) => `<button data-p="${i}" aria-pressed="${i === napPt}">${p[0]} ${p[1]}</button>`).join('')}</div>
+      <h3 class="pth">${ic} ${name}: ai giống ai?</h3>
+      <div class="grp">${CMP[napPt].map(([t, ks]) => `<div class="gi"><span>${esc(t)}</span><span class="fls">${ks.split(' ').map(k => `<span title="${NBY[k].n}">${NBY[k].f}</span>`).join('')}</span></div>`).join('')}</div>
+      <div class="rows">${NATIONS.map(x => `<div class="row" style="--c:${x.c}"><span class="fl">${x.f}</span><div><b>${x.n}</b><p>${esc(x.p[napPt])}</p></div></div>`).join('')}</div>`;
+    return;
+  }
+  return drawGame(box);
+}
+function newQ() {
+  const old = napQ; let f, tries = 0;
+  do { f = FACTS[Math.random() * FACTS.length | 0]; } while (old && f.fact === old.fact && ++tries < 5);
+  napQ = {...f};
+}
+function drawNation(box) {
+  const x = NBY[napN], end = napStep >= 9;
+  const items = [{ic: '📝', t: 'Mở bài', b: mobai(x)}, ...x.p.map((t, i) => ({ic: PTS[i][0], t: `${i + 1}. ${PTS[i][2]}`, b: esc(t)}))];
+  const nextLab = napStep < 8 ? `Bước tiếp ▸ ${PTS[napStep][0]} ${PTS[napStep][1]}` : 'Kết bài ▸';
+  box.innerHTML = `<div class="nhead" style="--c:${x.c}"><span class="fl big2">${x.f}</span><div><b>${x.n}</b><p>${esc(x.vibe)}</p></div></div>
+    <div class="dots">${items.map((it, i) => `<span class="${i < napStep ? 'on' : ''} ${i === napStep ? 'cur' : ''}">${it.ic}</span>`).join('')}</div>
+    <div class="steps">${items.slice(0, Math.min(napStep + 1, 9)).map((it, i) => `<div class="st ${i === napStep ? 'now' : ''} ${i === 0 ? 'intro' : ''}" style="--c:${x.c}"><span class="si">${it.ic}</span><div><b>${it.t}</b><p>${it.b}</p></div></div>`).join('')}</div>
+    ${end ? `<div class="sum" style="--c:${x.c}"><b>🏁 Kết bài</b><p>${ketbai(x)}</p><b>🔥 Khắc sâu</b><ul>${x.hot.map(h => `<li>${esc(h)}</li>`).join('')}</ul></div>` : ''}
+    <div class="nbtn">${end ? `<button class="big" id="nNext">${NATIONS.findIndex(n => n.k === napN) < 7 ? 'Nước tiếp theo ▸' : 'Xong cả 8 nước 🎉'}</button><button id="nAgain">Xem lại từ đầu</button>` : `<button class="big" id="nStep">${nextLab}</button>`}</div>`;
+  const now = box.querySelector('.st.now'); if (now && napStep) now.scrollIntoView({block: 'nearest', behavior: 'smooth'});
+}
+document.addEventListener('click', e => {
+  if ($('nap').classList.contains('hide')) { const o = e.target.closest('#napOpen'); if (o) openNap(); return; }
+  const t = e.target.closest('button'); if (!t) return;
+  if (napTab === 'doan' && gClick(t)) return;
+  if (t.id === 'napBack') { if (napTab === 'doan' && NG) { stopG(); NG = null; drawNap(); return; } if (napN) { napN = null; drawNap(); window.scrollTo(0, 0); } else closeNap(); return; }
+  if (t.dataset.t) { stopG(); NG = null; $('nap').classList.remove('ingame'); napTab = t.dataset.t; napN = null; drawNap(); return; }
+  if (t.dataset.n) { napN = t.dataset.n; napStep = 0; drawNap(); window.scrollTo(0, 0); return; }
+  if (t.dataset.p) { napPt = +t.dataset.p; drawNap(); return; }
+  if (t.id === 'nStep') { napStep++; if (napStep >= 9) { S.nap[napN] = 1; save(); } drawNap(); if (napStep >= 9) setTimeout(() => document.querySelector('.sum')?.scrollIntoView({block: 'center', behavior: 'smooth'}), 50); return; }
+  if (t.id === 'nAgain') { napStep = 0; drawNap(); window.scrollTo(0, 0); return; }
+  if (t.id === 'nNext') { const i = NATIONS.findIndex(n => n.k === napN); napN = i < 7 ? NATIONS[i + 1].k : null; napStep = 0; drawNap(); window.scrollTo(0, 0); return; }
+  if (t.dataset.g && napQ && !napQ.done) {
+    const ok = napQ.ok.includes(t.dataset.g), x = NBY[ok ? t.dataset.g : napQ.k]; napQ.done = true; napStreak = ok ? napStreak + 1 : 0; if (ok) setBest('doan', napStreak);
+    t.classList.add(ok ? 'gok' : 'gbad'); if (!ok) document.querySelector(`[data-g="${napQ.k}"]`).classList.add('gok');
+    $('gres').innerHTML = `<div class="gr ${ok ? 'y' : 'n'}"><b>${ok ? 'Chuẩn! ' : 'Là '}${x.f} ${x.n}</b><p>${ptl(napQ.pi).split(' ')[0]} ${esc(detail(napQ.k, napQ.pi))}</p>${napQ.ok.length > 1 ? `<p>Chi tiết này cũng đúng với: ${napQ.ok.map(k => NBY[k].f + ' ' + NBY[k].n).join(', ')}</p>` : ''}<button class="big" id="gNext">Câu khác ▸</button></div>`;
+    $('gres').scrollIntoView({block: 'nearest', behavior: 'smooth'});
+    return;
+  }
+  if (t.id === 'gNext') { newQ(); drawNap(); }
+});
+
+/* ---------- minigame 8 quốc gia ---------- */
+const ALSO = {'cn|0': ['sg'], 'in|5': ['sg'], 'jp|1': ['kr'], 'kr|2': ['jp'], 'kr|1': ['jp', 'cn', 'sg'], 'kr|4': ['sg'], 'us|0': ['nl'], 'us|4': ['nl', 'kr']};
+const FACTS = NATIONS.flatMap(x => [...x.hot.map((f, i) => ({k: x.k, fact: f, pi: x.hi[i], ok: [x.k, ...(ALSO[x.k + '|' + i] || [])]})), {k: x.k, fact: x.trait, pi: -1, ok: [x.k]}]);
+const ODD = [
+  {q: 'Đúng giờ tuyệt đối', ins: 'jp nl us', out: 'in', why: 'Người Ấn trễ 15 phút vẫn bình thường (nhưng mình thì phải đúng giờ).'},
+  {q: 'Trao danh thiếp bằng hai tay, trịnh trọng', ins: 'cn jp kr', out: 'us', why: 'Người Mỹ không coi trọng danh thiếp: nhìn lướt rồi cho vào túi.'},
+  {q: 'Không cắm đũa vào bát cơm', ins: 'cn jp kr', out: 'nl', why: 'Hà Lan dùng dao nĩa kiểu châu Âu.'},
+  {q: 'Nói gián tiếp, giữ thể diện', ins: 'cn jp th', out: 'nl', why: 'Người Hà Lan nói rất thẳng: có là có, không là không.'},
+  {q: 'Kiêng số 4 khi tặng quà', ins: 'jp kr sg', out: 'us', why: 'Mỹ không kiêng số; tặng quà còn không phải tập quán.'},
+  {q: 'Chỉ tặng quà nhỏ vì sợ bị coi là hối lộ', ins: 'us nl sg', out: 'jp', why: 'Ở Nhật tặng quà là một nghệ thuật, chú trọng cách gói và số lượng.'},
+  {q: 'Không mở quà trước mặt người tặng', ins: 'cn jp kr', out: 'nl', why: 'Người Hà Lan mở quà ngay khi nhận.'},
+  {q: 'Chào người lớn tuổi, chức cao trước', ins: 'cn kr sg', out: 'us', why: 'Người Mỹ bắt tay chặt, thân thiện, không nặng thứ bậc.'},
+  {q: 'Tránh nói chuyện chính trị', ins: 'cn th kr', out: 'us', why: 'Với Mỹ cần tránh tuổi, lương, hôn nhân.'},
+  {q: 'Mặc vest sẫm màu, cà vạt', ins: 'cn us kr', out: 'sg', why: 'Singapore nóng nên mặc sơ mi dài tay, quần âu (vest khi trang trọng).'},
+  {q: 'Cúi chào', ins: 'jp kr cn', out: 'nl', why: 'Hà Lan bắt tay chắc, nhanh, nhìn thẳng vào mắt. (Trung Quốc: bắt tay kèm hơi cúi.)'},
+];
+const PICK_SKIP = ['Bắt tay nhẹ', 'Vest sẫm, cà vạt', 'Đúng giờ tuyệt đối', 'Chào người lớn, chức cao trước', 'Cúi chào'];
+const PICK = CMP.flatMap((g, pi) => g.filter(([lab, ks]) => { const n = ks.split(' ').length; return n >= 2 && n <= 5 && !PICK_SKIP.includes(lab); }).map(([lab, ks]) => ({pi, lab, ks: ks.split(' ')})));
+const GAMES8 = [
+  ['doan', '🎯', 'Đoán nước', 'Đọc chi tiết, chạm đúng lá cờ'],
+  ['tf', '⚡', 'Đúng / Sai 60 giây', 'Trả lời càng nhiều càng tốt'],
+  ['match', '🧩', 'Ghép cặp bấm giờ', 'Nối lá cờ với chi tiết của nước đó'],
+  ['mem', '🃏', 'Lật thẻ trí nhớ', 'Lật 2 thẻ, tìm cặp cờ – chi tiết'],
+  ['odd', '🕵️', 'Ai khác biệt?', '3 nước giống nhau, tìm nước còn lại'],
+  ['pick', '✅', 'Chọn đủ nước', 'Chọn tất cả nước thuộc một nhóm']
+];
+let NG = null;
+const bestOf = k => (S.napG || {})[k];
+function setBest(k, v, lower) { S.napG = S.napG || {}; const o = S.napG[k]; if (o === undefined || (lower ? v < o : v > o)) { S.napG[k] = v; save(); return true; } return false; }
+const flagBtn = (k, attr) => `<button ${attr}><span class="fl">${NBY[k].f}</span>${NBY[k].n}</button>`;
+function stopG() { if (NG && NG.iv) clearInterval(NG.iv); }
+function drawGame(box) {
+  $('nap').classList.toggle('ingame', !!NG);
+  if (!NG) {
+    const fmt = {tf: v => v + ' câu', match: v => v.toFixed(1) + ' giây', mem: v => v + ' lượt', odd: v => '🔥 ' + v, pick: v => v + '/8', doan: v => '🔥 ' + v};
+    box.innerHTML = `<p class="napP">Chọn trò để chơi. Trò nào cũng chỉ cần chạm, không phải gõ hay sắp xếp.</p>
+      <div class="gmenu">${GAMES8.map(([k, ic, n, d]) => `<button data-gm="${k}"><span class="gic">${ic}</span><b>${n}</b><small>${d}</small>${bestOf(k) !== undefined ? `<em>Kỷ lục: ${fmt[k](bestOf(k))}</em>` : ''}</button>`).join('')}</div>`;
+    return;
+  }
+  const head = `<div class="ghead"><button id="gMenu">← Chọn trò khác</button><span id="gStat"></span></div>`;
+  ({doan: gDoan, tf: gTF, match: gMatch, mem: gMem, odd: gOdd, pick: gPick})[NG.k](box, head);
+}
+function gDoan(box, head) {
+  if (!napQ) newQ();
+  box.innerHTML = head + `<div class="qcard"><small>${ptl(napQ.pi)}</small><div>${esc(napQ.fact)}</div></div>
+    <div class="fgrid">${NATIONS.map(x => flagBtn(x.k, `data-g="${x.k}"`)).join('')}</div><div id="gres"></div>`;
+  $('gStat').textContent = `🔥 ${napStreak}`;
+}
+function tfNew() {
+  const f = FACTS[Math.random() * FACTS.length | 0], truth = Math.random() < .5;
+  let k = f.k; if (!truth) { const others = NATIONS.map(x => x.k).filter(x => !f.ok.includes(x)); k = others[Math.random() * others.length | 0]; }
+  NG.cur = {f, k, truth};
+}
+function gTF(box, head) {
+  if (NG.over) {
+    const rec = setBest('tf', NG.score);
+    box.innerHTML = head + `<div class="gend"><b>${NG.score}</b>câu đúng trong 60 giây${rec ? '<p>🏆 Kỷ lục mới!</p>' : `<p>Kỷ lục: ${bestOf('tf')} câu</p>`}${NG.miss.length ? `<div class="gmiss"><b>Xem lại câu sai</b>${NG.miss.map(m => `<p>${NBY[m.f.k].f} <b>${NBY[m.f.k].n}</b>: ${esc(m.f.fact)}</p>`).join('')}</div>` : ''}<button class="big" data-gm="tf">Chơi lại</button></div>`;
+    return;
+  }
+  if (!NG.cur) { tfNew(); NG.t0 = Date.now(); NG.score = 0; NG.miss = []; NG.iv = setInterval(() => { const l = 60 - (Date.now() - NG.t0) / 1000; if (l <= 0) { stopG(); NG.over = true; drawNap(); } else if ($('gStat')) $('gStat').textContent = `⏱ ${Math.ceil(l)}s · ✓ ${NG.score}`; }, 200); }
+  const c = NG.cur, x = NBY[c.k];
+  box.innerHTML = head + `<div class="qcard tfc" style="--c:${x.c}"><small>${ptl(c.f.pi)}</small><div><span class="fl">${x.f}</span> ${x.n}</div><p>${esc(c.f.fact)}</p></div>
+    <div class="tfb2"><button data-tf="0">✗ Sai</button><button data-tf="1">✓ Đúng</button></div><div id="gres" class="tfres">${NG.flash || ''}</div>`;
+}
+function pairs6() {
+  const ks = shuf(NATIONS.map(x => x.k)).slice(0, 6);
+  return ks.map(k => { const fs = FACTS.filter(f => f.k === k && f.ok.length === 1); return fs[Math.random() * fs.length | 0]; });
+}
+function gMatch(box, head) {
+  if (!NG.tiles) { NG.ps = pairs6(); NG.tiles = shuf(NG.ps.flatMap((p, i) => [{i, flag: 1}, {i, flag: 0}])); NG.t0 = Date.now(); NG.pen = 0; NG.left = 6; NG.iv = setInterval(() => { if ($('gStat') && NG.left) $('gStat').textContent = `⏱ ${((Date.now() - NG.t0) / 1000 + NG.pen).toFixed(1)}s`; }, 100); }
+  if (!NG.left) {
+    const sec = NG.sec, rec = setBest('match', sec, true);
+    box.innerHTML = head + `<div class="gend"><b>${sec.toFixed(1)} giây</b>${NG.pen ? `có ${NG.pen} giây phạt vì ghép nhầm` : 'không ghép nhầm lần nào ✨'}${rec ? '<p>🏆 Kỷ lục mới!</p>' : `<p>Kỷ lục: ${bestOf('match').toFixed(1)} giây</p>`}<div class="gmiss">${NG.ps.map(p => `<p>${NBY[p.k].f} <b>${NBY[p.k].n}</b>: ${esc(p.fact)}</p>`).join('')}</div><button class="big" data-gm="match">Ván mới</button></div>`;
+    return;
+  }
+  box.innerHTML = head + `<div class="gmg">${NG.tiles.map((t, n) => { const p = NG.ps[t.i]; return `<button data-mt="${n}" class="${t.flag ? 'mf' : ''} ${t.done ? 'mdone' : ''} ${NG.sel === n ? 'msel' : ''}">${t.flag ? `<span class="fl">${NBY[p.k].f}</span>${NBY[p.k].n}` : esc(p.fact)}</button>`; }).join('')}</div>`;
+}
+function gMem(box, head) {
+  if (!NG.cards) { NG.ps = pairs6(); NG.cards = shuf(NG.ps.flatMap((p, i) => [{i, flag: 1}, {i, flag: 0}])); NG.open = []; NG.moves = 0; NG.found = 0; }
+  if (NG.found === 6) {
+    const rec = setBest('mem', NG.moves, true);
+    box.innerHTML = head + `<div class="gend"><b>${NG.moves} lượt</b>để lật hết 6 cặp${rec ? '<p>🏆 Kỷ lục mới!</p>' : `<p>Kỷ lục: ${bestOf('mem')} lượt</p>`}<div class="gmiss">${NG.ps.map(p => `<p>${NBY[p.k].f} <b>${NBY[p.k].n}</b>: ${esc(p.fact)}</p>`).join('')}</div><button class="big" data-gm="mem">Ván mới</button></div>`;
+    return;
+  }
+  box.innerHTML = head + `<div class="gmg mem">${NG.cards.map((c, n) => { const p = NG.ps[c.i], up = c.done || NG.open.includes(n); return `<button data-mc="${n}" class="${up ? 'up' : 'down'} ${c.done ? 'mdone2' : ''}">${up ? (c.flag ? `<span class="fl">${NBY[p.k].f}</span>${NBY[p.k].n}` : esc(p.fact)) : '<span class="qm">?</span>'}</button>`; }).join('')}</div>`;
+  $('gStat').textContent = `Lượt: ${NG.moves} · Cặp: ${NG.found}/6`;
+}
+function gOdd(box, head) {
+  if (!NG.q || NG.next) { let q; do { q = ODD[Math.random() * ODD.length | 0]; } while (NG.q && q === NG.q && ODD.length > 1); NG.q = q; NG.opts = shuf([...q.ins.split(' '), q.out]); NG.next = false; NG.ans = null; }
+  const q = NG.q;
+  box.innerHTML = head + `<div class="qcard"><small>3 nước giống nhau ở điểm:</small><div>${esc(q.q)}</div><p>Nước nào <b>KHÁC</b>?</p></div>
+    <div class="fgrid f4">${NG.opts.map(k => `<button data-od="${k}" class="${NG.ans ? (k === q.out ? 'gok' : (k === NG.ans ? 'gbad' : '')) : ''}"><span class="fl">${NBY[k].f}</span>${NBY[k].n}</button>`).join('')}</div>
+    ${NG.ans ? `<div class="gr ${NG.ans === q.out ? 'y' : 'n'}"><b>${NG.ans === q.out ? 'Chuẩn!' : 'Chưa đúng'} Khác biệt là ${NBY[q.out].f} ${NBY[q.out].n}</b><p>${esc(q.why)}</p><button class="big" id="oNext">Câu khác ▸</button></div>` : ''}`;
+  $('gStat').textContent = `🔥 ${NG.streak || 0}`;
+}
+function gPick(box, head) {
+  if (!NG.list) { NG.list = shuf(PICK).slice(0, 8); NG.i = 0; NG.sel = []; NG.score = 0; NG.checked = false; }
+  if (NG.i >= NG.list.length) {
+    const rec = setBest('pick', NG.score);
+    box.innerHTML = head + `<div class="gend"><b>${NG.score}/8</b>nhóm chọn đúng hết${rec ? '<p>🏆 Kỷ lục mới!</p>' : `<p>Kỷ lục: ${bestOf('pick')}/8</p>`}<button class="big" data-gm="pick">Chơi lại</button></div>`;
+    return;
+  }
+  const g = NG.list[NG.i];
+  box.innerHTML = head + `<div class="qcard"><small>${PTS[g.pi][0]} ${PTS[g.pi][2]} · chọn TẤT CẢ nước:</small><div>${esc(g.lab)}</div></div>
+    <div class="fgrid">${NATIONS.map(x => { const on = NG.sel.includes(x.k), cls = NG.checked ? (g.ks.includes(x.k) ? (on ? 'gok' : 'gmissd') : (on ? 'gbad' : '')) : (on ? 'gon' : ''); return `<button data-pk="${x.k}" class="${cls}"><span class="fl">${x.f}</span>${x.n}</button>`; }).join('')}</div>
+    ${NG.checked ? `<div class="gr ${NG.lastOk ? 'y' : 'n'}"><b>${NG.lastOk ? 'Đủ và đúng!' : 'Đáp án: ' + g.ks.map(k => NBY[k].f + ' ' + NBY[k].n).join(', ')}</b><button class="big" id="pNext">${NG.i < 7 ? 'Nhóm tiếp ▸' : 'Xem kết quả ▸'}</button></div>` : `<button class="big" id="pCheck" style="margin-top:12px" ${NG.sel.length ? '' : 'disabled'}>Kiểm tra</button>`}`;
+  $('gStat').textContent = `Nhóm ${NG.i + 1}/8 · ✓ ${NG.score}`;
+}
+function gClick(t) {
+  if (t.dataset.gm) { stopG(); NG = {k: t.dataset.gm}; if (NG.k === 'doan') napQ = null; drawNap(); window.scrollTo(0, 0); return true; }
+  if (t.id === 'gMenu') { stopG(); NG = null; drawNap(); return true; }
+  if (!NG) return false;
+  if (t.dataset.tf !== undefined && NG.k === 'tf' && !NG.over) {
+    const c = NG.cur, ok = (t.dataset.tf === '1') === c.truth;
+    if (ok) { NG.score++; NG.flash = `<span class="fy">✓ Đúng</span>`; }
+    else { NG.miss.push(c); NG.flash = `<span class="fn">✗ ${esc(c.f.fact)} → ${NBY[c.f.k].f} ${NBY[c.f.k].n}</span>`; }
+    tfNew(); drawNap(); return true;
+  }
+  if (t.dataset.mt !== undefined && NG.k === 'match') {
+    const n = +t.dataset.mt, tl = NG.tiles[n]; if (tl.done) return true;
+    if (NG.sel === undefined || NG.sel === null) { NG.sel = n; drawNap(); return true; }
+    if (NG.sel === n) { NG.sel = null; drawNap(); return true; }
+    const a = NG.tiles[NG.sel];
+    if (a.i === tl.i && a.flag !== tl.flag) { a.done = tl.done = true; NG.left--; if (!NG.left) { NG.sec = (Date.now() - NG.t0) / 1000 + NG.pen; stopG(); } }
+    else { NG.pen++; t.classList.add('mbad'); const s = NG.sel; NG.sel = null; setTimeout(() => { if (NG && NG.k === 'match') drawNap(); }, 350); document.querySelector(`[data-mt="${s}"]`)?.classList.add('mbad'); return true; }
+    NG.sel = null; drawNap(); return true;
+  }
+  if (t.dataset.mc !== undefined && NG.k === 'mem') {
+    const n = +t.dataset.mc, c = NG.cards[n]; if (c.done || NG.open.includes(n) || NG.open.length >= 2) return true;
+    NG.open.push(n); drawNap();
+    if (NG.open.length === 2) {
+      NG.moves++; const [a, b] = NG.open.map(i => NG.cards[i]);
+      if (a.i === b.i && a.flag !== b.flag) { a.done = b.done = true; NG.found++; NG.open = []; setTimeout(() => NG && NG.k === 'mem' && drawNap(), 250); }
+      else setTimeout(() => { if (NG && NG.k === 'mem') { NG.open = []; drawNap(); } }, 1100);
+    }
+    return true;
+  }
+  if (t.dataset.od && NG.k === 'odd' && !NG.ans) { NG.ans = t.dataset.od; NG.streak = NG.ans === NG.q.out ? (NG.streak || 0) + 1 : 0; if (NG.ans === NG.q.out) setBest('odd', NG.streak); drawNap(); return true; }
+  if (t.id === 'oNext') { NG.next = true; drawNap(); return true; }
+  if (t.dataset.pk && NG.k === 'pick' && !NG.checked) { const k = t.dataset.pk; NG.sel = NG.sel.includes(k) ? NG.sel.filter(x => x !== k) : [...NG.sel, k]; drawNap(); return true; }
+  if (t.id === 'pCheck') { const g = NG.list[NG.i]; NG.checked = true; NG.lastOk = NG.sel.length === g.ks.length && g.ks.every(k => NG.sel.includes(k)); if (NG.lastOk) NG.score++; drawNap(); return true; }
+  if (t.id === 'pNext') { NG.i++; NG.sel = []; NG.checked = false; drawNap(); window.scrollTo(0, 0); return true; }
+  return false;
+}
+
 function home() {
   $('xp').textContent = S.xp; $('streak').textContent = streak();
   $('subj').querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.s === SUBJ));
@@ -818,22 +1416,26 @@ function home() {
   }
   const lesBtn = (u, l, li) => { const b = S.best[l.id];
       return `<button class="les ${passed(l) ? 'pass' : ''} ${l.final ? 'final' : ''}" data-les="${l.id}"><span class="n" style="background:${u.color}">${passed(l) ? '✓' : l.final ? '★' : li + 1}</span><span>${esc(l.title)}<small>${b === undefined ? 'Chưa học' : passed(l) ? 'Đã qua · ' + b + '%' : 'Tốt nhất ' + b + '% · cần 90%'}</small></span></button>`; };
-  $('units').innerHTML = SU().map(u => { const ui = ALLU.indexOf(u);
-    const head = `<div class="uhead" style="background:${u.color}"><b>${esc(u.title)}<small>${u.lessons.filter(passed).length}/${u.lessons.length} bài đã qua</small></b><button data-read="${ui}">Đọc ${u.subj === 'qtdvh' ? 'lý thuyết' : 'cả câu'}</button></div>`;
+  const exBtn = (us, whole) => { const l = examLesson(us, whole), b = S.best[l.id]; return `<button class="exam${whole ? ' whole' : ''}" data-exam="${whole ? '*' : us[0].id}"><span class="n">${whole ? '🏆' : '👑'}</span><span><b>${esc(l.title)}</b><small>${whole ? 'Đề dài toàn môn · đúng/sai, câu hỏi lý thuyết, ví dụ, tự diễn đạt' : 'Bài ẩn đã mở · không bắt buộc · luyện như đi thi'}${b === undefined ? '' : ' · điểm cao nhất ' + (Math.round(b / 5) / 2) + '/10'}</small></span></button>`; };
+  $('units').innerHTML = SU().map(u => { const ui = ALLU.indexOf(u), gold = unitDone(u);
+    const head = `<div class="uhead" style="background:${gold ? 'linear-gradient(135deg,#ffc800,#ff9600)' : u.color}"><b>${gold ? '👑 ' : ''}${esc(u.title)}<small>${gold ? 'Đã qua hết · mở khoá bài kiểm tra ẩn' : u.lessons.filter(passed).length + '/' + u.lessons.length + ' bài đã qua'}</small></b><button data-read="${ui}">Đọc ${u.subj === 'qtdvh' ? 'lý thuyết' : 'cả câu'}</button></div>`;
     if (!u.lessons.some(l => l.sec)) {
-      if (!u.lessons.some(l => l.grp)) return `<div class="unit">${head}<div class="lessons">${u.lessons.map((l, li) => lesBtn(u, l, li)).join('')}</div></div>`;
+      if (!u.lessons.some(l => l.grp)) return `<div class="unit${gold ? ' gold' : ''}">${head}<div class="lessons">${u.lessons.map((l, li) => lesBtn(u, l, li)).join('')}</div>${gold ? exBtn([u]) : ''}</div>`;
       let html = '', cur;
       u.lessons.forEach((l, li) => { const g = l.grp || (l.final ? 'Tổng ôn' : li ? 'Phân biệt, ôn tập chung' : 'Mở đầu');
         if (g !== cur) { html += (cur !== undefined ? '</div>' : '') + `<p class="sec">${esc(g)}</p><div class="lessons">`; cur = g; }
         html += lesBtn(u, l, li); });
-      return `<div class="unit">${head}${html}</div></div>`;
+      return `<div class="unit${gold ? ' gold' : ''}">${head}${html}</div>${gold ? exBtn([u]) : ''}</div>`;
     }
     const part = (sec, name) => { const ls = u.lessons.filter(l => l.sec === sec); return `<p class="sec">${name}</p><div class="lessons">${ls.map((l, li) => lesBtn(u, l, li)).join('')}</div>`; };
-    return `<div class="unit">${head}${part('lt', 'Phần 1 · Lý thuyết')}${part('vd', 'Phần 2 · Ví dụ')}</div>`; }).join('');
+    return `<div class="unit${gold ? ' gold' : ''}">${head}${part('lt', 'Phần 1 · Lý thuyết')}${part('vd', 'Phần 2 · Ví dụ')}${gold ? exBtn([u]) : ''}</div>`; }).join('');
+  if (SUBJ !== 'qtdvh' && SU().every(unitDone)) $('units').insertAdjacentHTML('afterbegin', exBtn(SU(), true));
+  if (SUBJ === 'qtdvh') { const nd = NATIONS.filter(x => S.nap && S.nap[x.k]).length; $('units').insertAdjacentHTML('afterbegin', `<button class="napban" id="napOpen"><span class="fls">🇨🇳🇯🇵🇰🇷<br>🇺🇸🇮🇳🇹🇭<br>🇳🇱🇸🇬</span><span><b>Câu III · 8 quốc gia · Nạp nhanh</b><small>Liên hệ thực tiễn, 3 điểm. Không điền từ, chỉ đọc theo buổi gặp, so sánh và đoán nước. Đã nạp ${nd}/8.</small></span></button>`); }
   show('home');
 }
 $('units').addEventListener('click', e => {
   const l = e.target.closest('[data-les]'); if (l) return startLesson(LES.find(x => x.id === l.dataset.les));
+  const x = e.target.closest('[data-exam]'); if (x) return startLesson(x.dataset.exam === '*' ? examLesson(SU(), true) : examLesson([ALLU.find(u => u.id === x.dataset.exam)]));
   const r = e.target.closest('[data-read]'); if (r) openRead([ALLU[+r.dataset.read]]);
 });
 function openRead(us) {
@@ -885,7 +1487,153 @@ function genBuild(c, u) {
 }
 function genCloze(c) { return kws(c.t).length ? {t: 'cloze', card: c.id, h: c.h, text: c.t} : null; }
 
+/* ---------- trò tương tác mới ---------- */
+function genDrag(c, u) {
+  const K = kws(c.t); if (!K.length) return null;
+  const idx = shuf(K.map((_, i) => i).filter(i => K[i].length <= 40)).slice(0, Math.min(3, K.length)).sort((a, b) => a - b); if (!idx.length) return null;
+  const want = idx.map(i => K[i]); const own = new Set(K.map(norm));
+  const P = norm(plain(c.t)); const d = distract(u, c, 6, want[0]).filter(x => !own.has(norm(x)) && !P.includes(norm(x))).slice(0, 2);
+  return {t: 'drag', card: c.id, h: c.h, text: c.t, blanks: idx, bank: shuf([...want, ...d])};
+}
+function genHunt(c, u) {
+  const K = [...new Set(kws(c.t))]; if (K.length < 2) return null;
+  const keys = shuf(K).slice(0, Math.min(5, K.length)); const own = new Set(K.map(norm));
+  const P = norm(plain(c.t)); const d = distract(u, c, 8).filter(x => !own.has(norm(x)) && !P.includes(norm(x))).slice(0, 3); if (d.length < 2) return null;
+  return {t: 'hunt', card: c.id, h: c.h, text: c.t, keys, bank: shuf([...keys, ...d])};
+}
+function genScr(c, u) {
+  const K = kws(c.t); const cand = K.map((k, i) => i).filter(i => { const n = K[i].split(' ').length; return n >= 2 && n <= 6; }); if (!cand.length) return null;
+  const i = cand[rnd(cand.length)], words = K[i].split(' ');
+  const other = shuf(u.pool.filter(k => norm(k) !== norm(K[i]))).map(k => k.split(' ')).flat().filter(w => !words.includes(w));
+  return {t: 'scr', card: c.id, s: blankText(c.t, i, '___'), words, extra: other.slice(0, 1)};
+}
+function genSwipe(cards, u) {
+  const list = shuf(cards).slice(0, 5).map(c => genTF(c, u)).filter(Boolean); if (list.length < 3) return null;
+  return {t: 'swipe', list};
+}
+/* âm thanh nhỏ khi trả lời */
+let AC = null;
+function beep(ok) {
+  if (S.mute) return;
+  try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const t = AC.currentTime;
+    (ok ? [660, 880] : [220, 180]).forEach((f, i) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = ok ? 'triangle' : 'sawtooth'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t + i * .09); g.gain.exponentialRampToValueAtTime(ok ? .18 : .08, t + i * .09 + .02); g.gain.exponentialRampToValueAtTime(0.0001, t + i * .09 + .16);
+      o.connect(g).connect(AC.destination); o.start(t + i * .09); o.stop(t + i * .09 + .2); }); } catch (e) {}
+}
+function render2(ex) {
+  const st = $('stage');
+  if (ex.t === 'drag') {
+    const K = kws(ex.text), fill = {}; let i = -1, dragEl = null, dragIdx = null, moved = false, sx = 0, sy = 0, skipClick = false;
+    const html = esc(ex.text).replace(/\{([^}]+)\}/g, (m, k) => { i++; return ex.blanks.includes(i) ? `<span class="slot" data-s="${i}"></span>` : `<b class="kwp">${k}</b>`; });
+    const draw = () => {
+      st.querySelectorAll('.slot').forEach(s => { const j = fill[s.dataset.s]; s.textContent = j === undefined ? '' : ex.bank[j]; s.classList.toggle('full', j !== undefined); });
+      const used = new Set(Object.values(fill)); st.querySelectorAll('.dchip').forEach(c => c.classList.toggle('used', used.has(+c.dataset.d)));
+      ready(Object.keys(fill).length === ex.blanks.length);
+    };
+    const place = (j, slot) => { if (!slot) slot = [...st.querySelectorAll('.slot')].find(s => fill[s.dataset.s] === undefined); if (!slot) return;
+      for (const k in fill) if (fill[k] === j) delete fill[k]; fill[slot.dataset.s] = j; slot.classList.add('pop'); setTimeout(() => slot.classList.remove('pop'), 300); draw(); };
+    return {html: `<div class="q">${esc(ex.h)}</div><div class="sent dragtext">${html}</div><div class="q small">Kéo từ vào ô trống (hoặc chạm từ để điền vào ô trống đầu tiên).</div><div class="dbank">${ex.bank.map((w, j) => `<button class="dchip" data-d="${j}">${esc(w)}</button>`).join('')}</div>`,
+      bind() {
+        draw();
+        st.querySelectorAll('.slot').forEach(s => s.onclick = () => { if (G.state !== 'ask') return; delete fill[s.dataset.s]; draw(); });
+        st.querySelectorAll('.dchip').forEach(c => {
+          c.onpointerdown = e => { if (G.state !== 'ask' || c.classList.contains('used')) return; e.preventDefault(); dragIdx = +c.dataset.d; moved = false; sx = e.clientX; sy = e.clientY; c.setPointerCapture(e.pointerId); };
+          c.onpointermove = e => { if (dragIdx === null) return; if (!moved && Math.hypot(e.clientX - sx, e.clientY - sy) > 6) { moved = true; dragEl = c.cloneNode(true); dragEl.className = 'dchip ghostdrag'; document.body.appendChild(dragEl); c.classList.add('lift'); }
+            if (moved) { dragEl.style.left = e.clientX + 'px'; dragEl.style.top = e.clientY + 'px'; st.querySelectorAll('.slot').forEach(s => s.classList.remove('over')); const el = document.elementFromPoint(e.clientX, e.clientY); const sl = el && el.closest && el.closest('.slot'); if (sl) sl.classList.add('over'); } };
+          c.onpointerup = e => { if (dragIdx === null) return; const j = dragIdx; dragIdx = null; c.classList.remove('lift');
+            if (moved) { skipClick = true; setTimeout(() => skipClick = false, 400); dragEl.remove(); dragEl = null; st.querySelectorAll('.slot').forEach(s => s.classList.remove('over')); const el = document.elementFromPoint(e.clientX, e.clientY); const sl = el && el.closest && el.closest('.slot'); if (sl) place(j, sl); }
+          };
+          c.onclick = () => { if (skipClick || G.state !== 'ask' || c.classList.contains('used')) return; place(+c.dataset.d); };
+          c.onpointercancel = () => { dragIdx = null; if (dragEl) { dragEl.remove(); dragEl = null; } c.classList.remove('lift'); };
+        });
+      },
+      key(k) { const c = st.querySelectorAll('.dchip')[k - 1]; if (c && !c.classList.contains('used')) place(+c.dataset.d); },
+      check() { let bad = 0; st.querySelectorAll('.slot').forEach(s => { const ok = norm(ex.bank[fill[s.dataset.s]] || '') === norm(K[+s.dataset.s]); s.classList.add(ok ? 'good' : 'wrong'); if (!ok) { bad++; s.textContent = K[+s.dataset.s]; } s.onclick = null; });
+        st.querySelectorAll('.dchip').forEach(c => c.disabled = true);
+        return {ok: bad === 0, sol: plain(ex.text)}; }};
+  }
+  if (ex.t === 'hunt') {
+    const sel = new Set(); let i = -1; const keyN = new Set(ex.keys.map(norm));
+    const html = esc(ex.text).replace(/\{([^}]+)\}/g, (m, k) => keyN.has(norm(k)) ? '<span class="hole">?</span>' : k);
+    return {html: `<div class="q">${esc(ex.h)}</div><div class="sent huntext">${html}</div><div class="q small">🎯 Chạm vào TẤT CẢ bong bóng là từ khoá của đoạn này (${ex.keys.length} từ). Có bong bóng bẫy!</div><div class="bubbles">${ex.bank.map((w, j) => `<button class="bub" data-b="${j}" style="--d:${(j % 5) * .35}s">${esc(w)}</button>`).join('')}</div>`,
+      bind() { st.querySelectorAll('.bub').forEach(b => b.onclick = () => { if (G.state !== 'ask') return; const j = +b.dataset.b; sel.has(j) ? sel.delete(j) : sel.add(j); b.classList.toggle('on'); ready(sel.size > 0); }); },
+      key(k) { const b = st.querySelectorAll('.bub')[k - 1]; if (b) b.click(); },
+      check() { let ok = true; st.querySelectorAll('.bub').forEach(b => { const j = +b.dataset.b, isK = keyN.has(norm(ex.bank[j])), on = sel.has(j); b.disabled = true; b.classList.remove('on');
+          if (isK) b.classList.add(on ? 'good' : 'missd'); else if (on) b.classList.add('wrong'); if (isK !== on) ok = false; });
+        let n = -1; st.querySelector('.huntext').innerHTML = esc(ex.text).replace(/\{([^}]+)\}/g, (m, k) => `<mark>${k}</mark>`);
+        return {ok, sol: 'Từ khoá đúng: ' + ex.keys.join(' · ')}; }};
+  }
+  if (ex.t === 'scr') {
+    const tiles = shuf([...ex.words, ...ex.extra]); const picked = [];
+    const draw = () => { st.querySelector('#scA').textContent = picked.map(j => tiles[j]).join(' ') || '…';
+      st.querySelectorAll('.stile').forEach(b => b.classList.toggle('used', picked.includes(+b.dataset.t))); ready(picked.length === ex.words.length); };
+    return {html: `<div class="q sent">${esc(ex.s).replace('___', '<span class="blank scrA" id="scA">…</span>')}</div><div class="q small">🧩 Chạm các chữ theo đúng thứ tự để ghép thành từ khoá (có 1 chữ thừa). Chạm vào chỗ trống để xoá chữ vừa chọn.</div><div class="dbank">${tiles.map((w, j) => `<button class="stile dchip" data-t="${j}">${esc(w)}</button>`).join('')}</div>`,
+      bind() { draw(); st.querySelectorAll('.stile').forEach(b => b.onclick = () => { if (G.state !== 'ask' || picked.includes(+b.dataset.t) || picked.length >= ex.words.length) return; picked.push(+b.dataset.t); draw(); });
+        $('scA').onclick = () => { if (G.state !== 'ask') return; picked.pop(); draw(); }; },
+      key(k) { const b = st.querySelectorAll('.stile')[k - 1]; if (b) b.click(); },
+      check() { const got = picked.map(j => tiles[j]).join(' '), ok = norm(got) === norm(ex.words.join(' ')); $('scA').classList.add(ok ? 'good' : 'wrong'); st.querySelectorAll('.stile').forEach(b => b.disabled = true);
+        return {ok, sol: ex.words.join(' ')}; }};
+  }
+  if (ex.t === 'swipe') {
+    let k = 0, sx = null, dx = 0; const res = [];
+    const drawCard = () => { const box = $('swc'); if (k >= ex.list.length) { box.innerHTML = `<div class="swdone">Xong ${ex.list.length} thẻ! Bấm Kiểm tra để xem kết quả.</div>`; ready(true); return; }
+      box.innerHTML = `<div class="swcard" id="swk"><small>Thẻ ${k + 1}/${ex.list.length}</small><p>${esc(ex.list[k].s)}</p><div class="swhint"><span>⬅ Sai</span><span>Đúng ➡</span></div></div>`;
+      const c = $('swk'); c.onpointerdown = e => { if (G.state !== 'ask') return; sx = e.clientX; dx = 0; c.setPointerCapture(e.pointerId); c.style.transition = 'none'; };
+      c.onpointermove = e => { if (sx === null) return; dx = e.clientX - sx; c.style.transform = `translateX(${dx}px) rotate(${dx / 18}deg)`; c.classList.toggle('yes', dx > 40); c.classList.toggle('no', dx < -40); };
+      c.onpointerup = () => { if (sx === null) return; sx = null; c.style.transition = ''; if (Math.abs(dx) > 90) answer(dx > 0); else { c.style.transform = ''; c.classList.remove('yes', 'no'); } }; };
+    const answer = v => { if (G.state !== 'ask' || k >= ex.list.length) return; const it = ex.list[k], ok = v === it.a; res.push({it, v, ok}); beep(ok);
+      const c = $('swk'); if (c) { c.style.transform = `translateX(${v ? 140 : -140}%) rotate(${v ? 20 : -20}deg)`; c.classList.add(ok ? 'yes' : 'no'); }
+      $('swl').insertAdjacentHTML('beforeend', `<span class="${ok ? 'g' : 'b'}">${ok ? '✓' : '✗'}</span>`); k++; setTimeout(drawCard, 260); };
+    return {html: `<div class="q">👆 Quẹt thẻ: phải là ĐÚNG, trái là SAI (hoặc bấm nút)</div><div class="swl" id="swl"></div><div class="swbox" id="swc"></div><div class="opts two"><button class="opt" id="swN">⬅ Sai</button><button class="opt" id="swY">Đúng ➡</button></div>`,
+      bind() { drawCard(); $('swN').onclick = () => answer(false); $('swY').onclick = () => answer(true); },
+      key(n) { if (n === 1) answer(false); if (n === 2) answer(true); },
+      check() { $('swN').disabled = $('swY').disabled = true; const bad = res.filter(r => !r.ok);
+        return {ok: !bad.length, sol: bad.map(r => `• ${r.it.s} → ${r.it.a ? 'Đúng' : 'Sai'}. ${r.it.a ? '' : r.it.why}`).join('\n') || 'Tất cả đều đúng.'}; }};
+  }
+  return null;
+}
+
+/* ---------- bài kiểm tra ẩn (mở khi qua hết bài của một câu) ---------- */
+const unitDone = u => u.lessons.every(passed);
+function examLesson(us, whole) {
+  const id = whole ? 'X-' + SUBJ : 'X-' + us[0].id;
+  return {id, exam: true, whole, units: us, unit: ALLU.indexOf(us[0]),
+    title: whole ? 'Thi thử toàn môn · ' + SUBJS[SUBJ][0] : 'Kiểm tra ẩn · ' + us[0].title.split(' · ')[0]};
+}
+function genWrite(c) { const K = [...new Set(kws(c.t))]; if (K.length < 2) return null; return {t: 'write', card: c.id, h: c.h, text: c.t}; }
+function genExam(us, whole) {
+  const n = whole ? {tf: 2, ex: 1, drag: 0, vd: 1, wr: 1} : {tf: 5, ex: 3, drag: 2, vd: 3, wr: 2};
+  const tf = [], th = [], vd = [], wr = [];
+  for (const u of us) {
+    const real = u.lessons.filter(l => !l.final && !l.mix);
+    const L = real.filter(l => l.sec !== 'vd').flatMap(l => l.cards), V = real.filter(l => l.sec === 'vd').flatMap(l => l.cards);
+    shuf(L).slice(0, n.tf).forEach(c => tf.push(genTF(c, u)));
+    shuf(V).slice(0, whole ? 0 : 2).forEach(c => tf.push(genTF(c, u)));
+    shuf(real.filter(l => l.sec !== 'vd').flatMap(l => l.x)).slice(0, n.ex).forEach(x => th.push(Object.assign({}, x)));
+    shuf(L).slice(0, n.drag).forEach(c => th.push(genDrag(c, u) || genFill(c, u)));
+    const vx = shuf(real.filter(l => l.sec === 'vd').flatMap(l => l.x)).slice(0, n.vd).map(x => Object.assign({}, x));
+    shuf(V).slice(0, n.vd - vx.length).forEach(c => vx.push(genDrag(c, u) || genFill(c, u)));
+    vd.push(...vx);
+    shuf(L.filter(c => new Set(kws(c.t)).size >= 3)).slice(0, n.wr).forEach(c => wr.push(genWrite(c)));
+  }
+  const cap = (a, k) => whole ? shuf(a.filter(Boolean)).slice(0, k) : shuf(a.filter(Boolean));
+  return [...cap(tf, 14), ...cap(th, 8), ...cap(vd, 7), ...(whole ? cap(wr, 6) : wr.filter(Boolean))];
+}
+const kwHit = (ans, k) => { const A = norm(ans), nk = norm(k); if (A.includes(nk)) return true;
+  const w = nk.split(' ').filter(x => x.length > 1); return w.length > 1 && w.filter(x => A.split(' ').includes(x)).length / w.length >= .7; };
+function renderWrite(ex) {
+  const K = [...new Set(kws(ex.text))];
+  return {html: `<div class="q">✍️ Trình bày bằng lời của em</div><div class="lead">${esc(ex.h)}</div><div class="q small">Viết như lúc làm bài thi, không cần đúng nguyên văn. Máy chấm theo các ý chính (${K.length} từ khoá), đạt từ 60% là qua.</div><textarea id="wr" rows="4" placeholder="Em nghĩ gì viết nấy…" spellcheck="false"></textarea><div id="wrRes"></div>`,
+    bind() { $('wr').oninput = () => ready($('wr').value.trim().split(/\s+/).length >= 3); $('wr').onkeydown = e => e.stopPropagation(); },
+    check() { const a = $('wr').value; $('wr').disabled = true; const hit = new Set(K.filter(k => kwHit(a, k)));
+      $('wrRes').innerHTML = `<div class="wrm"><b>Bài mẫu</b> · <span class="hk">xanh</span> = em đã có, <span class="mk">đỏ</span> = em còn thiếu<p>${esc(ex.text).replace(/\{([^}]+)\}/g, (m, k) => `<span class="${hit.has(k) ? 'hk' : 'mk'}">${k}</span>`)}</p></div>`;
+      setTimeout(() => $('wrRes').scrollIntoView({block: 'center', behavior: 'smooth'}), 50);
+      const pct = Math.round(hit.size / K.length * 100);
+      return {ok: pct >= 60, sol: `Em có ${hit.size}/${K.length} ý chính (${pct}%). Ý còn thiếu: ${K.filter(k => !hit.has(k)).join(', ') || 'không'}.`}; }};
+}
+
 function buildLesson(l) {
+  if (l.exam) return {learn: [], items: genExam(l.units, l.whole)};
   const u = ALLU[l.unit]; const items = [];
   if (l.final) {
     return {learn: [], items: l.cards.map(genCloze).filter(Boolean)};
@@ -893,19 +1641,20 @@ function buildLesson(l) {
   if (l.mix) {
     const cs = l.mix.flatMap(id => LES.find(x => x.id === id).cards);
     const its = [];
-    cs.forEach((c, i) => { its.push([genFill, genSpot, genTF][i % 3](c, u) || genFill(c, u)); its.push(genType(c, u)); });
+    cs.forEach((c, i) => { its.push([genDrag, genSpot, genHunt][i % 3](c, u) || genFill(c, u)); its.push(i % 2 ? genScr(c, u) || genType(c, u) : genType(c, u)); });
+    its.push(genSwipe(cs, u));
     return {learn: [], items: [...shuf(its.filter(Boolean)), ...l.x.map(x => Object.assign({}, x))]};
   }
   const rec = [], con = [], rcl = [];
-  l.cards.forEach(c => { rec.push(genFill(c, u), genSpot(c, u)); con.push(genBuild(c, u) || genType(c, u)); rcl.push(genType(c, u)); if (l.cards.length === 1) { rec.push(genFill(c, u), genTF(c, u), genSpot(c, u)); rcl.push(genType(c, u)); } });
-  if (l.cards.length) rec.push(genTF(l.cards[rnd(l.cards.length)], u));
+  l.cards.forEach(c => { rec.push(genDrag(c, u) || genFill(c, u), genHunt(c, u) || genSpot(c, u)); con.push(genBuild(c, u) || genScr(c, u) || genType(c, u)); rcl.push(genScr(c, u) || genType(c, u), genType(c, u)); if (l.cards.length === 1) { rec.push(genFill(c, u), genSpot(c, u)); } });
+  if (l.cards.length) { const pool = l.cards.length >= 3 ? l.cards : shuf(u.lessons.filter(x => !x.final).flatMap(x => x.cards)).slice(0, 5); rec.push(genSwipe(pool, u) || genTF(l.cards[rnd(l.cards.length)], u)); }
   else { const all = shuf(u.lessons.filter(x => !x.final).flatMap(x => x.cards)).slice(0, 4); all.forEach((c, i) => rec.push(i % 2 ? genTF(c, u) : genFill(c, u))); }
   const extra = l.x.map(x => Object.assign({}, x));
   return {learn: l.cards, items: [...shuf(rec.filter(Boolean)), ...extra, ...con.filter(Boolean), ...rcl.filter(Boolean), ...l.cards.map(genCloze).filter(Boolean)]};
 }
 
 /* ---------- engine ---------- */
-const KIND = {learn:'Đọc kỹ thẻ lý thuyết',mcq:'Chọn đáp án đúng',tf:'Đúng hay sai?',fill:'Chọn từ khoá đúng',type:'Gõ từ khoá còn thiếu',build:'Ghép lại đoạn lý thuyết',order:'Sắp xếp theo thứ tự',match:'Nối các cặp tương ứng',sort:'Xếp vào đúng nhóm',multi:'Chọn tất cả đáp án đúng',spot:'Chạm vào phần bị sai',cloze:'Tự điền lại toàn bộ từ khoá'};
+const KIND = {write:'Tự diễn đạt lý thuyết',drag:'Kéo từ vào ô trống',hunt:'Săn bong bóng từ khoá',scr:'Ghép chữ thành từ khoá',swipe:'Quẹt thẻ Đúng / Sai',learn:'Đọc kỹ thẻ lý thuyết',mcq:'Chọn đáp án đúng',tf:'Đúng hay sai?',fill:'Chọn từ khoá đúng',type:'Gõ từ khoá còn thiếu',build:'Ghép lại đoạn lý thuyết',order:'Sắp xếp theo thứ tự',match:'Nối các cặp tương ứng',sort:'Xếp vào đúng nhóm',multi:'Chọn tất cả đáp án đúng',spot:'Chạm vào phần bị sai',cloze:'Tự điền lại toàn bộ từ khoá'};
 const PRAISE = ['Tuyệt vời!','Chính xác!','Nhớ tốt lắm!','Quá đỉnh!','Đúng rồi!'];
 let G = null;
 function startLesson(l) { const b = buildLesson(l); run(l, b.items, b.learn); }
@@ -928,7 +1677,7 @@ function next() {
 const ready = v => { if (G.state === 'ask' && !G.cur.learn) $('check').disabled = !v; };
 
 function render(ex) {
-  const st = $('stage');
+  const st = $('stage'); if (ex.t === 'write') return renderWrite(ex); { const r2 = render2(ex); if (r2) return r2; }
   if (ex.t === 'learn') return {html: `<div class="q">Đọc to 2 lần, chú ý các từ tô màu – chúng sẽ được hỏi lại.</div><div class="card"><h3>${esc(ex.c.h)}</h3>${hl(ex.c.t)}</div>`};
   if (ex.t === 'mcq' || ex.t === 'fill' || ex.t === 'multi') {
     const order = shuf(ex.opts.map((_, i) => i)); let sel = ex.t === 'multi' ? new Set() : -1;
@@ -1018,18 +1767,33 @@ function doCheck() {
 }
 function grade(ok, sol) {
   const first = !G.cur.retry, ex = G.cur.ex;
-  if (ok) { G.combo++; G.done++; if (first) G.firstOk++;
+  if (ex.t !== 'swipe') beep(ok);
+  if (ok) { G.combo++; G.done++; if (first) G.firstOk++; if (G.combo && G.combo % 5 === 0) { try { confetti(); } catch (e) {} }
     $('foot').className = 'foot2 good'; $('fbT').textContent = PRAISE[rnd(PRAISE.length)];
-    $('fbS').textContent = ex.t === 'tf' || (ex.t === 'build' && sol.startsWith('Đủ ý')) ? sol : '';
+    $('fbS').textContent = ex.t === 'tf' || ex.t === 'write' || (ex.t === 'build' && sol.startsWith('Đủ ý')) ? sol : '';
   } else { G.combo = 0;
     if (first && ex.card) { S.err[ex.card] = (S.err[ex.card] || 0) + 1; }
-    G.queue.push({ex, retry: true});
-    $('foot').className = 'foot2 bad'; $('fbT').textContent = 'Chưa đúng rồi'; $('fbS').textContent = 'Đáp án:\n' + sol + '\nCâu này sẽ quay lại ở cuối bài.'; }
+    if (G.l.exam) G.done++; else G.queue.push({ex, retry: true});
+    $('foot').className = 'foot2 bad'; $('fbT').textContent = 'Chưa đúng rồi'; $('fbS').textContent = (ex.t === 'write' ? '' : 'Đáp án:\n') + sol + (G.l.exam ? '' : '\nCâu này sẽ quay lại ở cuối bài.'); }
   $('combo').textContent = G.combo >= 3 ? '🔥 ' + G.combo : '';
   $('pbar').style.width = (G.done / Math.max(1, G.total) * 100) + '%';
   $('check').textContent = 'Tiếp tục'; $('check').disabled = false; $('skip').classList.add('hide'); $('check').focus();
 }
+
+/* ---------- đăng nhập ---------- */
+const ACCOUNTS = {dauphu:'a84183c1952d68227f4b4488bd1d3fd8e824a997266fdf188eba053d82b25b1d',baduc:'d576895a903deed2ee3436a76f926984711afd8699a9f76d73feb484798a14b1'};
+const sha = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))].map(b => b.toString(16).padStart(2, '0')).join('');
+if (!SES) $('login').classList.remove('hide');
+$('lgF').onsubmit = async e => { e.preventDefault(); const u = $('lgU').value.trim().toLowerCase(), p = $('lgP').value;
+  if (!ACCOUNTS[u] || await sha(`theory-check:${u}:${p}`) !== ACCOUNTS[u]) { $('lgE').textContent = 'Sai tên đăng nhập hoặc mật khẩu.'; return; }
+  const d = await sha(`theory-data:${u}:${p}`);
+  try { localStorage.setItem('theory-ses', JSON.stringify({u, d})); } catch (x) {} location.reload(); };
+$('who').textContent = SES ? '👤 ' + SES.u + ' · Đăng xuất' : '';
+$('who').onclick = () => { if (!confirmOut()) return; try { localStorage.removeItem('theory-ses'); } catch (x) {} location.reload(); };
+function confirmOut() { const b = $('who'); if (b.dataset.sure) return true; b.dataset.sure = 1; b.textContent = 'Bấm lần nữa để đăng xuất'; setTimeout(() => { delete b.dataset.sure; b.textContent = '👤 ' + SES.u + ' · Đăng xuất'; }, 3000); return false; }
 $('check').onclick = doCheck;
+$('snd').textContent = S.mute ? '🔇' : '🔊';
+$('snd').onclick = () => { S.mute = !S.mute; $('snd').textContent = S.mute ? '🔇' : '🔊'; save(); };
 $('skip').onclick = () => { if (G.state !== 'ask' || G.cur.learn) return; G.state = 'fb'; const r = G.ui.check(); grade(false, r.sol); };
 $('quit').onclick = () => home();
 document.addEventListener('keydown', e => {
@@ -1047,10 +1811,12 @@ function finish() {
   $('medal').textContent = pass ? '🏆' : '💪';
   $('endT').textContent = pass ? 'Qua bài rồi!' : 'Gần được rồi!';
   $('endS').textContent = G.l.title + (pass ? ' · đạt yêu cầu 90%' : ` · cần 90%, em đạt ${pct}%. Học lại một lượt nữa nhé.`);
+  if (G.l.exam) { const d = (Math.round(pct / 5) / 2).toFixed(1).replace('.0', ''); $('medal').textContent = pct >= 80 ? '👑' : pct >= 50 ? '📝' : '💪';
+    $('endT').textContent = `Điểm thi thử: ${d}/10`; $('endS').textContent = G.l.title + (pct >= 80 ? ' · sẵn sàng đi thi rồi!' : pct >= 50 ? ' · khá ổn, xem lại các câu sai rồi làm lại nhé.' : ' · ôn lại các bài của câu này rồi thử lại nhé.'); if (pct >= 80) confetti(); }
   $('endCards').innerHTML = [['Điểm', pct + '%', pass ? '#58a700' : '#ea2b2b'], ['XP', '+' + xp, '#e2a100'], ['Thời gian', Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'), '#1cb0f6']]
     .map(([a, b, c]) => `<div class="res" style="border-color:${c}"><small style="background:${c}">${a}</small><b>${b}</b></div>`).join('');
   const i = LES.indexOf(G.l); $('nextL').classList.toggle('hide', !(i >= 0 && i < LES.length - 1));
-  show('end'); if (pass) confetti();
+  show('end'); if (pass && !G.l.exam) confetti();
 }
 function confetti() {
   if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
