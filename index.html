@@ -1508,7 +1508,7 @@ function genScr(c, u) {
   return {t: 'scr', card: c.id, s: blankText(c.t, i, '___'), words, extra: other.slice(0, 1)};
 }
 function genSwipe(cards, u) {
-  const list = [], seen = new Set(); if (!cards.length) return null;
+  const list = [], seen = new Set(); if (!cards.length) return null; cards = shuf(cards);
   for (let k = 0; k < 30 && list.length < 5; k++) { const x = genTF(cards[k % cards.length], u); if (x && !seen.has(x.s)) { seen.add(x.s); list.push(x); } }
   if (list.length < 3) return null;
   return {t: 'swipe', list: shuf(list)};
@@ -1638,19 +1638,18 @@ function buildLesson(l) {
   if (l.exam) return {learn: [], items: genExam(l.units, l.whole)};
   const u = ALLU[l.unit]; const items = [];
   if (l.final) {
-    return {learn: [], items: l.cards.map(genCloze).filter(Boolean)};
+    const sw = [genSwipe(l.cards, u), l.cards.length >= 6 ? genSwipe(l.cards, u) : null].filter(Boolean);
+    return {learn: [], items: [...sw, ...l.cards.map(genCloze).filter(Boolean)]};
   }
   if (l.mix) {
     const cs = l.mix.flatMap(id => LES.find(x => x.id === id).cards);
     const its = [];
     cs.forEach((c, i) => { its.push([genDrag, genSpot, genHunt][i % 3](c, u) || genFill(c, u)); its.push(i % 2 ? genScr(c, u) || genType(c, u) : genType(c, u)); });
-    its.push(genSwipe(cs, u));
     return {learn: [], items: [...shuf(its.filter(Boolean)), ...l.x.map(x => Object.assign({}, x))]};
   }
   const rec = [], con = [], rcl = [];
   l.cards.forEach(c => { rec.push(genDrag(c, u) || genFill(c, u), genHunt(c, u) || genSpot(c, u)); con.push(genBuild(c, u) || genScr(c, u) || genType(c, u)); rcl.push(genScr(c, u) || genType(c, u), genType(c, u)); if (l.cards.length === 1) { rec.push(genFill(c, u), genSpot(c, u)); } });
-  if (l.cards.length) { rec.push(genSwipe(l.cards, u) || genTF(l.cards[rnd(l.cards.length)], u)); }
-  else { const all = shuf(u.lessons.filter(x => !x.final).flatMap(x => x.cards)).slice(0, 4); all.forEach((c, i) => rec.push(i % 2 ? genTF(c, u) : genFill(c, u))); }
+  if (!l.cards.length) { const all = shuf(u.lessons.filter(x => !x.final).flatMap(x => x.cards)).slice(0, 4); all.forEach(c => rec.push(genFill(c, u))); }
   const extra = l.x.map(x => Object.assign({}, x));
   return {learn: l.cards, items: [...shuf(rec.filter(Boolean)), ...extra, ...con.filter(Boolean), ...rcl.filter(Boolean), ...l.cards.map(genCloze).filter(Boolean)]};
 }
