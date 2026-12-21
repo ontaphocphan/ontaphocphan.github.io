@@ -1508,8 +1508,10 @@ function genScr(c, u) {
   return {t: 'scr', card: c.id, s: blankText(c.t, i, '___'), words, extra: other.slice(0, 1)};
 }
 function genSwipe(cards, u) {
-  const list = shuf(cards).slice(0, 5).map(c => genTF(c, u)).filter(Boolean); if (list.length < 3) return null;
-  return {t: 'swipe', list};
+  const list = [], seen = new Set(); if (!cards.length) return null;
+  for (let k = 0; k < 30 && list.length < 5; k++) { const x = genTF(cards[k % cards.length], u); if (x && !seen.has(x.s)) { seen.add(x.s); list.push(x); } }
+  if (list.length < 3) return null;
+  return {t: 'swipe', list: shuf(list)};
 }
 /* âm thanh nhỏ khi trả lời */
 let AC = null;
@@ -1647,7 +1649,7 @@ function buildLesson(l) {
   }
   const rec = [], con = [], rcl = [];
   l.cards.forEach(c => { rec.push(genDrag(c, u) || genFill(c, u), genHunt(c, u) || genSpot(c, u)); con.push(genBuild(c, u) || genScr(c, u) || genType(c, u)); rcl.push(genScr(c, u) || genType(c, u), genType(c, u)); if (l.cards.length === 1) { rec.push(genFill(c, u), genSpot(c, u)); } });
-  if (l.cards.length) { const pool = l.cards.length >= 3 ? l.cards : shuf(u.lessons.filter(x => !x.final).flatMap(x => x.cards)).slice(0, 5); rec.push(genSwipe(pool, u) || genTF(l.cards[rnd(l.cards.length)], u)); }
+  if (l.cards.length) { rec.push(genSwipe(l.cards, u) || genTF(l.cards[rnd(l.cards.length)], u)); }
   else { const all = shuf(u.lessons.filter(x => !x.final).flatMap(x => x.cards)).slice(0, 4); all.forEach((c, i) => rec.push(i % 2 ? genTF(c, u) : genFill(c, u))); }
   const extra = l.x.map(x => Object.assign({}, x));
   return {learn: l.cards, items: [...shuf(rec.filter(Boolean)), ...extra, ...con.filter(Boolean), ...rcl.filter(Boolean), ...l.cards.map(genCloze).filter(Boolean)]};
